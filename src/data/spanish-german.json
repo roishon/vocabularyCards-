@@ -1,0 +1,50 @@
+[
+  {
+    "id": "es-de-ir-gehen",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "ir", "verbForms": ["va", "fue", "vaya"] },
+    "originSide": { "language": "DE", "word": "gehen" }
+  },
+  {
+    "id": "es-de-tener-haben",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "tener", "verbForms": ["tiene", "tuvo", "tenga"] },
+    "originSide": { "language": "DE", "word": "haben" }
+  },
+  {
+    "id": "es-de-hacer-machen",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "hacer", "verbForms": ["hace", "hizo", "haga"] },
+    "originSide": { "language": "DE", "word": "machen" }
+  },
+  {
+    "id": "es-de-comer-essen",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "comer", "verbForms": ["come", "comió", "coma"] },
+    "originSide": { "language": "DE", "word": "essen" }
+  },
+  {
+    "id": "es-de-mesa-tisch",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "mesa", "article": "la" },
+    "originSide": { "language": "DE", "word": "Tisch", "article": "der" }
+  },
+  {
+    "id": "es-de-ventana-fenster",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "ventana", "article": "la" },
+    "originSide": { "language": "DE", "word": "Fenster", "article": "das" }
+  },
+  {
+    "id": "es-de-hermoso-schoen",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "hermoso" },
+    "originSide": { "language": "DE", "word": "schön" }
+  },
+  {
+    "id": "es-de-rapidamente-schnell",
+    "wordType": "ADVERB",
+    "targetSide": { "language": "ES", "word": "rápidamente" },
+    "originSide": { "language": "DE", "word": "schnell" }
+  }
+]
