@@ -14,6 +14,8 @@ Web, Android und iOS teilen sich eine Codebasis mit React und TypeScript. Capaci
 
 Die Webanwendung verwendet IndexedDB, die mobilen Apps verwenden SQLite. Repository-Interfaces trennen die Geschäftslogik von der jeweiligen Datenbank.
 
+Im Browser implementiert `IndexedDbRepositories` die vier Repository-Schnittstellen über Dexie und die lokale IndexedDB-Datenbank `vocabulary-cards`. Die Methode `transaction` fasst zusammengehörige Schreibvorgänge zusammen. Fehler müssen den Callback verlassen, damit alle Änderungen zurückgerollt werden. Der Callback darf nur auf Datenbankoperationen warten.
+
 ## 4. Schichten und Datenmodelle
 
 React-Komponenten übernehmen Darstellung und Eingaben. Services enthalten die Geschäftslogik und greifen über Repositories auf die Daten zu. Das MVP verwendet gemeinsame TypeScript-Domänenmodelle ohne separate DTO-Schicht. DTOs und Mapper können später an der REST-Schnittstelle ergänzt werden.
@@ -160,4 +162,4 @@ Die gemeinsame Übersicht wertet alle Lernversuche aus. Bei Auswahl einer Spielr
 
 ## Fortsetzung
 
-Die Architekturplanung für das MVP ist abgeschlossen. Die Implementierung steht noch aus. Jeweils einen Punkt diskutieren und vor dem nächsten Punkt die Zustimmung abwarten. Bei der späteren Implementierung neue React-Konzepte kurz mit Bezug zu Java erklären.
+Die Architekturplanung für das MVP ist abgeschlossen. Den aktuellen Umsetzungsstand enthält der [Entwicklungsplan](implementation-plan.md). Jeweils einen Punkt diskutieren und vor dem nächsten Punkt die Zustimmung abwarten. Bei der späteren Implementierung neue React-Konzepte kurz mit Bezug zu Java erklären.
