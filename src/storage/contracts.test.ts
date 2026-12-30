@@ -91,11 +91,16 @@ describe.each(['SQLite', 'IndexedDB'])('%s', backend => {
 
   test('Nur neue Seed-IDs ergänzen den Stapel', async () => {
     const seeds = spanishGerman as SeedCard[]
-    await new SettingsService(store, seeds.slice(0, 1)).saveLanguages('ES', ['DE'])
+    const initial = seeds.slice(0, 8)
+    await new SettingsService(store, initial).saveLanguages('ES', ['DE'])
     await new SettingsService(store, seeds).initialize()
     expect(await store.cards.list()).toHaveLength(seeds.length)
-    expect((await store.progress.list(directions[0])).map(p => p.position))
-      .toEqual(seeds.map((_, index) => index + 1))
+    const expected = [...seeds.slice(initial.length), ...initial]
+    for (const direction of directions) {
+      const progress = await store.progress.list(direction)
+      expect(progress.map(p => p.cardId)).toEqual(expected.map(seed => seed.id))
+      expect(progress.map(p => p.position)).toEqual(seeds.map((_, index) => index + 1))
+    }
   })
 
   test('AK-03: 100 Karten, getrennte Positionen, Richtung und Einstellungen', async () => {
