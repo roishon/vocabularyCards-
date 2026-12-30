@@ -14,6 +14,12 @@ export function detectLanguage(preferences: readonly string[]): Language {
 }
 
 const de = {
+  newCard: 'Neue Karte', word: 'Zielwort', translationLanguage: 'Übersetzungssprache',
+  article: 'Artikel', wordType: 'Wortart', optional: 'Optional',
+  saveCard: 'Karte speichern', card: 'Karte', requiredWords: 'Bitte gib ein Wort und eine Übersetzung ein.',
+  NOUN: 'Nomen (Substantiv)', VERB: 'Verb', ADJECTIVE: 'Adjektiv',
+  ADVERB: 'Adverb', PRONOUN: 'Pronomen', PREPOSITION: 'Präposition',
+  CONJUNCTION: 'Konjunktion', ARTICLE: 'Artikel', OTHER: 'Sonstiges',
   title: 'Vokabelkarten', ui: 'Sprache der Oberfläche', dark: 'Dunkelmodus', light: 'Hellmodus',
   DE: 'Deutsch', EN: 'Englisch', ES: 'Spanisch', HE: 'Hebräisch',
   loading: 'Sprachen werden geladen …',
@@ -33,6 +39,12 @@ const de = {
 
 type Messages = typeof de
 const en: Messages = {
+  newCard: 'New card', word: 'Word', translationLanguage: 'Translation language',
+  article: 'Article', wordType: 'Part of speech', optional: 'Optional',
+  saveCard: 'Save card', card: 'Card', requiredWords: 'Enter a word and a translation.',
+  NOUN: 'Noun', VERB: 'Verb', ADJECTIVE: 'Adjective',
+  ADVERB: 'Adverb', PRONOUN: 'Pronoun', PREPOSITION: 'Preposition',
+  CONJUNCTION: 'Conjunction', ARTICLE: 'Article', OTHER: 'Other',
   title: 'Vocabulary cards', ui: 'Interface language', dark: 'Dark mode', light: 'Light mode',
   DE: 'German', EN: 'English', ES: 'Spanish', HE: 'Hebrew',
   loading: 'Loading languages…',
@@ -51,6 +63,12 @@ const en: Messages = {
 }
 
 const es: Messages = {
+  newCard: 'Nueva tarjeta', word: 'Palabra', translationLanguage: 'Idioma de traducción',
+  article: 'Artículo', wordType: 'Categoría gramatical', optional: 'Opcional',
+  saveCard: 'Guardar tarjeta', card: 'Tarjeta', requiredWords: 'Escribe una palabra y su traducción.',
+  NOUN: 'Sustantivo', VERB: 'Verbo', ADJECTIVE: 'Adjetivo',
+  ADVERB: 'Adverbio', PRONOUN: 'Pronombre', PREPOSITION: 'Preposición',
+  CONJUNCTION: 'Conjunción', ARTICLE: 'Artículo', OTHER: 'Otros',
   title: 'Tarjetas de vocabulario', ui: 'Idioma de la interfaz', dark: 'Modo oscuro', light: 'Modo claro',
   DE: 'Alemán', EN: 'Inglés', ES: 'Español', HE: 'Hebreo',
   loading: 'Cargando idiomas…',
@@ -69,6 +87,12 @@ const es: Messages = {
 }
 
 const he: Messages = {
+  newCard: 'כרטיסייה חדשה', word: 'מילה', translationLanguage: 'שפת התרגום',
+  article: 'תווית יידוע', wordType: 'חלק דיבר', optional: 'לא חובה',
+  saveCard: 'שמירת כרטיסייה', card: 'כרטיסייה', requiredWords: 'יש להזין מילה ותרגום.',
+  NOUN: 'שם עצם', VERB: 'פועל', ADJECTIVE: 'שם תואר',
+  ADVERB: 'תואר הפועל', PRONOUN: 'כינוי גוף', PREPOSITION: 'מילת יחס',
+  CONJUNCTION: 'מילת קישור', ARTICLE: 'תווית יידוע', OTHER: 'אחר',
   title: 'כרטיסיות מילים', ui: 'שפת הממשק', dark: 'מצב כהה', light: 'מצב בהיר',
   DE: 'גרמנית', EN: 'אנגלית', ES: 'ספרדית', HE: 'עברית',
   loading: 'השפות בטעינה…',

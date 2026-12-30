@@ -27,7 +27,7 @@ body {
   background: var(--page);
   font-family: system-ui, sans-serif;
 }
-main { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; }
+main { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
 header { display: flex; align-items: center; gap: 10px; padding: 24px 5vw; }
 h1 { margin: 0; font-size: 1.3rem; letter-spacing: -.04em; }
 .example { width: min(84vw, 540px); margin: auto; padding: 16px 0 15vh; text-align: center; }
@@ -184,4 +184,39 @@ header { flex-wrap: wrap; }
   .preferences { gap: 5px; }
   .preferences select { padding: 0 6px; font-size: .9rem; }
   .preferences button { padding: 0 10px; }
+}
+
+.card-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.card-actions .primary { flex: 0 0 auto; }
+.stack strong { overflow-wrap: anywhere; min-width: 0; padding-block: 20px; }
+.part { margin-bottom: 16px; color: var(--muted); }
+.editor h2 { margin: 0 0 22px; font-size: clamp(1.8rem, 5vw, 2.4rem); }
+.editor fieldset { display: flex; flex-direction: column; }
+.editor .side {
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.side-heading { display: flex; align-items: center; gap: 12px; font-weight: 650; min-height: 44px; }
+.editor .words { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; margin-top: 12px; }
+.editor label { display: grid; gap: 6px; color: var(--muted); font-weight: 600; font-size: .9rem; }
+.editor input, .editor select {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--surface);
+  min-width: 0;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 10px;
+  min-height: 44px;
+}
+.editor .side-heading select { width: auto; }
+.editor input { font-weight: 400; }
+.editor .controls { margin-top: 24px; }
+@media (max-width: 420px) {
+  .editor .words { grid-template-columns: minmax(0, 1fr); }
+  .editor .controls { flex-wrap: wrap; }
 }
