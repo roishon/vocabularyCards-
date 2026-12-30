@@ -160,6 +160,12 @@ Für jede Karte zählt die Statistik alle Lernversuche mit `rating` von 1 bis 3 
 
 Die gemeinsame Übersicht wertet alle Lernversuche aus. Bei Auswahl einer Spielrichtung werden die Lernversuche vor der Berechnung anhand von `Review.direction` gefiltert. Für die Tagesanzeige zählt jede Karte in der gewählten Ansicht höchstens einmal. Die Gesamtzahl der gespeicherten Karten ist vom Filter unabhängig.
 
+## 10. Offline-Betrieb und mobile Laufzeit
+
+Im Web erstellt der Produktionsbuild aus den gebündelten Dateien eine lokale Cache-Liste. Der Service Worker bedient ausschließlich die bekannten App-Dateien. Nutzerdaten bleiben in IndexedDB. Capacitor liefert die Oberfläche aus dem installierten App-Paket und verwendet den SQLite-Treiber auf dem Gerät.
+
+Der SQLite-Speicher führt Aufträge auf einer Verbindung nacheinander aus. Innerhalb einer Transaktion verwenden alle beteiligten Repositories dieselbe Verbindung. Die Verschiebung der dazwischenliegenden Karten erfolgt über ein gemeinsames UPDATE je Spielrichtung.
+
 ## Fortsetzung
 
 Die Architekturplanung für das MVP ist abgeschlossen. Den aktuellen Umsetzungsstand enthält der [Entwicklungsplan](implementation-plan.md). Jeweils einen Punkt diskutieren und vor dem nächsten Punkt die Zustimmung abwarten. Bei der späteren Implementierung neue React-Konzepte kurz mit Bezug zu Java erklären.

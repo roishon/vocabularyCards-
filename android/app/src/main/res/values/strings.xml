@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Vokabelkarten</string>
+    <string name="title_activity_main">Vokabelkarten</string>
+    <string name="package_name">app.vocabularycards.practice</string>
+    <string name="custom_url_scheme">app.vocabularycards.practice</string>
+</resources>

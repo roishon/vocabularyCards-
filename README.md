@@ -4,7 +4,13 @@ Beim ersten Start wählst du eine Zielsprache und die Sprachen für deine Übers
 
 Wähle mindestens eine Übersetzungssprache, um über „+ Neue Karte“ eine Vokabel zu speichern. Gib das Zielwort und die Übersetzung ein. Artikel und Wortart sind optional. Die Daten bleiben im aktuellen Browserprofil in IndexedDB.
 
-Bis zur ersten eigenen Karte siehst du eine Beispielkarte. Danach zeigt die Vorschau die zuletzt gespeicherte Karte. Klicke oder tippe darauf, um sie umzudrehen. Die Kartenliste folgt in AP 09.
+## Karten und Lernen
+
+- **Karten** zeigt den Stapel. Die Suche findet Wörter, Übersetzungen und zusätzliche Verbformen. Bei einem doppelten Zielwort kannst du die Karte trotzdem speichern. Beim Löschen entfallen auch die zugehörigen Bewertungen.
+- **Lernen** zeigt vor der ersten eigenen Karte ein Beispiel. Drehe eine eigene Karte um und bewerte deine Antwort von 1 bis 5. Mit ⇄ wechselst du zwischen zwei unabhängigen Lernreihenfolgen.
+- **Statistik** zeigt Tageswerte, Bewertungsverteilung und häufige Fehler. Der Filter schränkt die Auswertung auf eine Spielrichtung ein.
+
+Bei der Wortart „Verb“ kannst du je Seite zusätzlich zur Grundform bis zu drei Formen eingeben. Die Eingabereihenfolge bleibt erhalten.
 
 ## Sprache und Darstellung
 
@@ -27,5 +33,15 @@ In Codespaces im Reiter **Ports** den von Vite angezeigten Port (normalerweise 5
 - `npm run typecheck` prüft die TypeScript-Typen.
 - `npm run build` prüft die Typen und erstellt die Produktionsversion unter `dist/`.
 - `npm run preview` zeigt den letzten Build im Browser.
+
+## Offline-Test im Browser
+
+Mit `npm run build` und anschließend `npm run preview` die Produktionsversion auf localhost öffnen. Für eine andere Adresse ist HTTPS erforderlich. Nach der ersten vollständigen Installation des Service Workers kann der Browser die App auch bei gestopptem Server unter derselben Adresse öffnen. Der Entwicklungsserver registriert keinen Service Worker. Verschiedene Ports haben getrennte Browserdaten.
+
+## Android und iOS
+
+Nach `npm ci` den Befehl `npm run mobile:sync` ausführen. Er erstellt das Webpaket und kopiert es in beide Capacitor-Projekte. Dann mit `npx cap open android` in Android Studio oder `npx cap open ios` auf einem Mac in Xcode öffnen. Der lokale Test erfordert keine Veröffentlichung im Store. Beide Apps verwenden SQLite. Es gibt keine Synchronisierung oder Datensicherung. Beim Löschen der App-Daten gehen die lokalen Karten verloren.
+
+Die [Abnahmematrix](docs/acceptance.md) zeigt den Prüfstand je Plattform.
 
 [Entwicklungsplan](docs/implementation-plan.md) · [Anforderungen](docs/requirements.md) · [Architektur](docs/architecture.md)

@@ -7,9 +7,15 @@
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "postbuild": "node scripts/offline.mjs",
+    "mobile:sync": "npm run build && cap sync"
   },
   "dependencies": {
+    "@capacitor-community/sqlite": "^9.0.0",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
     "dexie": "^4.4.7",
     "i18next": "^27.2.17",
     "react": "^19.3.1",
@@ -17,6 +23,7 @@
     "react-i18next": "^18.0.5"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.4",

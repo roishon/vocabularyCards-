@@ -10,6 +10,7 @@ export interface CardRepository {
 export interface CardProgressRepository {
   get(cardId: string, direction: Direction): Promise<CardProgress | undefined>
   list(direction: Direction): Promise<CardProgress[]>
+  shiftForward(direction: Direction, through: number): Promise<void>
   save(progress: CardProgress): Promise<void>
 }
 
@@ -28,4 +29,8 @@ export interface Repositories {
   progress: CardProgressRepository
   reviews: ReviewRepository
   settings: SettingsRepository
+}
+
+export interface TransactionalStore extends Repositories {
+  transaction<T>(work: (repositories: Repositories) => Promise<T>): Promise<T>
 }

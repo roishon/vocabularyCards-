@@ -1,3 +1,7 @@
+import { Library } from './Library'
+import { Statistics } from './Statistics'
+import { ratings, type LearningService } from './services/LearningService'
+import type { Review, Rating } from './domain/models'
 import { CardForm } from './CardForm'
 import type { CardService } from './services/CardService'
 import { I18nextProvider, useTranslation } from 'react-i18next'
@@ -21,13 +25,25 @@ function initialAppearance(): Appearance {
   }
 }
 
-export default function App({ service, cardService }: { service: SettingsService; cardService: CardService }) {
+export default function App({ service, cardService, learning }: {
+  service: SettingsService
+  cardService: CardService
+  learning: LearningService
+}) {
   const [draft, setDraft] = useState(initialAppearance)
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
   const [settings, setSettings] = useState<Settings>()
+  const [page, setPage] = useState<'learn' | 'library' | 'stats'>('learn')
+  const [cards, setCards] = useState<Card[]>([])
+  const [editing, setEditing] = useState<Card>()
+  const [history, setHistory] = useState<Review[]>([])
   const [card, setCard] = useState<Card>()
   const [status, setStatus] = useState<'loading' | 'editing' | 'creating' | 'ready' | 'error'>('loading')
+
+  useLayoutEffect(() => {
+    if (window.scrollY) window.scrollTo(0, 0)
+  }, [page, status])
 
   const { uiLanguage, theme } = settings ?? draft
   const i18n = useMemo(() => createTranslations(uiLanguage), [uiLanguage])
@@ -56,6 +72,30 @@ export default function App({ service, cardService }: { service: SettingsService
     } finally {
       setSaving(false)
     }
+  }
+
+  async function perform(action: () => Promise<void>) {
+    if (saving) return
+    setSaving(true)
+    setFailed(false)
+    try { await action() }
+    catch { setFailed(true) }
+    finally { setSaving(false) }
+  }
+
+  async function navigate(next: typeof page) {
+    await perform(async () => {
+      if (next === 'learn' && settings) setCard(await cardService.first(settings.learningDirection))
+      if (next !== 'learn') setCards(await cardService.list())
+      if (next === 'stats') setHistory(await learning.history())
+      setPage(next)
+      setStatus('ready')
+    })
+  }
+
+  function edit(existing?: Card) {
+    setEditing(existing)
+    setStatus('creating')
   }
 
   useEffect(() => {
@@ -104,14 +144,37 @@ export default function App({ service, cardService }: { service: SettingsService
           setSettings(value)
           setStatus('ready')
         }} />}
-        {status === 'creating' && settings && <CardForm settings={settings} service={cardService}
-          onCancel={() => setStatus('ready')}
-          onSaved={created => {
-            setCard(created)
+        {settings && status === 'creating' && <CardForm settings={settings} existing={editing}
+          service={cardService} onCancel={() => setStatus('ready')}
+          onSaved={saved => {
+            if (editing) setCards(cards.map(c => c.id === saved.id ? saved : c))
+            else { setCard(saved); setPage('learn') }
             setStatus('ready')
           }} />}
-        {status === 'ready' && settings && <CardPreview settings={settings} card={card}
-          onCreate={() => setStatus('creating')} onEdit={() => setStatus('editing')} />}
+        {settings && status === 'ready' && <div>
+          {settings.originLanguages.length > 0 && <nav>
+            {(['learn', 'library', 'stats'] as const).map(item =>
+              <button key={item} disabled={saving} aria-current={page === item ? 'page' : undefined}
+                onClick={() => void navigate(item)}>{t(item)}</button>)}
+          </nav>}
+          {page === 'library' && <Library cards={cards} service={cardService} edit={edit} busy={saving}
+            remove={id => perform(async () => {
+              await cardService.remove(id)
+              setCards(cards.filter(c => c.id !== id))
+            })} />}
+          {page === 'stats' && <Statistics cards={cards} history={history} />}
+          {page === 'learn' && <CardPreview settings={settings} card={card} busy={saving}
+            onCreate={() => edit()} onEdit={() => setStatus('editing')}
+            onSwitch={() => perform(async () => {
+              const direction = settings.learningDirection === 'TARGET_TO_ORIGIN' ? 'ORIGIN_TO_TARGET' : 'TARGET_TO_ORIGIN'
+              const first = await cardService.first(direction)
+              setSettings(await learning.switchDirection(direction))
+              setCard(first)
+            })}
+            onRate={rating => perform(async () => {
+              if (card) setCard(await learning.rate(card.id, settings.learningDirection, rating))
+            })} />}
+        </div>}
       </main>
     </I18nextProvider>
   )
@@ -120,30 +183,40 @@ export default function App({ service, cardService }: { service: SettingsService
 interface PreviewProps {
   settings: Settings
   card?: Card
+  busy: boolean
+  onSwitch: () => Promise<void>
+  onRate: (rating: Rating) => Promise<void>
   onCreate: () => void
   onEdit: () => void
 }
 
-function CardPreview({ settings, card, onCreate, onEdit }: PreviewProps) {
+function CardPreview({ settings, card, onCreate, onEdit, busy, onSwitch, onRate }: PreviewProps) {
   const { t, i18n } = useTranslation()
   const [revealed, setRevealed] = useState(false)
   const target = settings.targetLanguage
   const origin = card?.originSide.language ?? settings.originLanguages[0]
-  const side = revealed ? card?.originSide : card?.targetSide
-  const visible = revealed ? origin : target
+  const reverse = settings.learningDirection === 'ORIGIN_TO_TARGET'
+  const side = revealed !== reverse ? card?.originSide : card?.targetSide
+  const prompt = reverse ? origin : target
+  const answer = reverse ? target : origin
+  const visible = revealed ? answer : prompt
 
   return (
     <section className="example">
       {origin && <>
-        <p className="pair">{t(target)} {i18n.dir() === 'rtl' ? '←' : '→'} {t(origin)}</p>
+        <button className="pair secondary" aria-label={t('switchDirection')} disabled={busy}
+          onClick={async () => { await onSwitch(); setRevealed(false) }}>
+          {t(prompt)} {i18n.dir() === 'rtl' ? '←' : '→'} {t(answer)}　⇄
+        </button>
         <div className="stack">
-          <button onClick={() => setRevealed(value => !value)}>
+          <button disabled={busy} onClick={() => setRevealed(value => !value)}>
             <span className="meta">
               {t(revealed ? 'translation' : card ? 'card' : 'example')}
-              <Flag code={origin} />
+              <span aria-label={t(answer)} role="img"><Flag code={answer} /></span>
             </span>
             <strong lang={visible.toLowerCase()} dir="auto" aria-live="polite">
               {side ? [side.article, side.word].filter(Boolean).join(' ') : languages[visible].word}
+              {side?.verbForms?.map((form, index) => <span className="verb-line" key={index}>{form}</span>)}
             </strong>
             {card?.wordType && <span className="part">{t(card.wordType)}</span>}
             <span className="action">
@@ -154,12 +227,18 @@ function CardPreview({ settings, card, onCreate, onEdit }: PreviewProps) {
             </span>
           </button>
         </div>
+        {card && revealed && <div className="ratings">
+          {t('rate')}
+          <div>{ratings.map(rating => <button key={rating} disabled={busy}
+            onClick={async () => { await onRate(rating); setRevealed(false) }}>{rating}</button>)}</div>
+          <small>{t('wrong')}</small><small>{t('correct')}</small>
+        </div>}
       </>}
       <p>{t('target', { name: t(target) })}</p>
       <p>{t('origins', { names: settings.originLanguages.map(code => t(code)).join(', ') || t('none') })}</p>
       <div className="card-actions">
-        {origin && <button className="primary" onClick={onCreate}>+ {t('newCard')}</button>}
-        <button className="secondary" onClick={onEdit}>{t('manage')}</button>
+        {origin && <button className="primary" disabled={busy} onClick={onCreate}>+ {t('newCard')}</button>}
+        <button className="secondary" disabled={busy} onClick={onEdit}>{t('manage')}</button>
       </div>
     </section>
   )

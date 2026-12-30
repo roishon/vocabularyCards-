@@ -1,17 +1,31 @@
-import { CardService } from './services/CardService'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Capacitor } from '@capacitor/core'
 import App from './App'
 import { IndexedDbRepositories } from './storage/indexedDb'
 import { SettingsService } from './services/SettingsService'
+import { CardService } from './services/CardService'
+import { LearningService } from './services/LearningService'
+import { createTranslations, detectLanguage } from './i18n'
 import './styles.css'
 
-const store = new IndexedDbRepositories()
-const service = new SettingsService(store)
-const cardService = new CardService(store.cards, store.progress)
+const root = createRoot(document.getElementById('root')!)
+async function start() {
+  const native = Capacitor.isNativePlatform()
+  const store = native ? await (await import('./storage/native')).nativeStore() : new IndexedDbRepositories()
+  root.render(
+    <StrictMode>
+      <App service={new SettingsService(store)} cardService={new CardService(store.cards, store.progress)}
+        learning={new LearningService(store)} />
+    </StrictMode>,
+  )
+  if (!native && import.meta.env.PROD && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(error => console.error('Offline cache', error))
+  }
+}
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App service={service} cardService={cardService} />
-  </StrictMode>,
-)
+start().catch(error => {
+  console.error(error)
+  const i18n = createTranslations(detectLanguage(navigator.languages))
+  root.render(<p role="alert" dir={i18n.dir()}>{i18n.t('loadError')}</p>)
+})
