@@ -17,6 +17,7 @@ Die Webanwendung verwendet IndexedDB, die mobilen Apps verwenden SQLite. Reposit
 ## 4. Schichten und Datenmodelle
 
 React-Komponenten übernehmen Darstellung und Eingaben. Services enthalten die Geschäftslogik und greifen über Repositories auf die Daten zu. Das MVP verwendet gemeinsame TypeScript-Domänenmodelle ohne separate DTO-Schicht. DTOs und Mapper können später an der REST-Schnittstelle ergänzt werden.
+Repository-Klassen implementieren ihre Schnittstellen explizit mit `implements`. Sie erhalten den Speicher über den Konstruktor. Services erhalten ihre Abhängigkeiten ebenfalls über den Konstruktor und verwenden die Repository-Interfaces.
 
 ## 5. Domänenmodell
 
