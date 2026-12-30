@@ -1,6 +1,6 @@
 # Entwicklungsplan für das Vokabelkarten-MVP
 
-**Stand** — AP 02 bis AP 07 abgeschlossen. Als Nächstes folgt AP 08. Bei AP 01 bleiben die Abrechnung und die mobilen Testumgebungen offen.
+**Stand** — AP 02 bis AP 17 umgesetzt. Für AP 18 bis AP 20 fehlen noch die nativen Tests. Das Abrechnungskontingent aus AP 01 ist weiterhin ungeprüft.
 
 Die [Anforderungen](requirements.md) definieren die Akzeptanzkriterien (AK). Die [Architektur](architecture.md) beschreibt die Datenmodelle, Speicherregeln und Tests. Die Reihenfolge unten ist ein Vorschlag. Zuerst entsteht eine im Browser nutzbare Lernanwendung, dann folgen die mobilen Apps mit derselben Geschäftslogik.
 
@@ -20,6 +20,9 @@ Die [Anforderungen](requirements.md) definieren die Akzeptanzkriterien (AK). Die
 - AP 05: AK-01 im Chromium-Profil geprüft. Spanisch bleibt nach einem Neustart festgelegt, Deutsch und nachträglich hinzugefügtes Hebräisch bleiben aktiv. Die Oberfläche wurde bei 1100 und 360 Pixeln Breite geprüft. Alle 13 Tests und der Produktionsbuild bestanden.
 - AP 06: AK-08 mit Chromium bei 1100 und 360 Pixeln geprüft. Die hebräische Oberfläche und der Dunkelmodus bleiben nach dem Neustart erhalten. Das spanische Wort und die hebräische Übersetzung haben jeweils die passende Schreibrichtung. Alle 18 Tests und der Produktionsbuild bestanden.
 - AP 07: AK-04 und AK-09 mit und ohne Wortart in Chromium geprüft (1100 und 360 Pixel). Nach erneutem Öffnen zeigt die Vorschau die zuletzt erstellte Karte. Der IndexedDB-Test prüft die erste Position in beiden Spielrichtungen. Alle 21 Tests und der Produktionsbuild bestanden.
+- AP 08–16: In Chromium mit 1100, 360 und 768 Pixeln getestet. Die App ließ sich nach dem Abschalten des Servers zweimal neu öffnen. Kartenverwaltung, Lernen in beiden Richtungen und Statistiken funktionierten offline.
+- AP 17: Beide Capacitor-Projekte mit SQLite-Plugin synchronisiert. Die gemeinsamen Repository-Tests bestanden mit IndexedDB und Node-SQLite. Der native Plugin-Aufruf ist noch ungeprüft.
+- AP 18–20: Im Codespace fehlen Android-SDK, Emulator, Xcode und iOS-Simulator. [Abnahme pro Plattform](acceptance.md).
 
 ## 1. Grundlage und Einrichtung
 
@@ -33,25 +36,25 @@ Die [Anforderungen](requirements.md) definieren die Akzeptanzkriterien (AK). Die
 ## 2. Karten verwalten
 
 - [x] **AP 07 – Erste Karte speichern.** Beide Seiten mit Sprache, Wort und optionalem Artikel erfassen. Das optionale Dropdown enthält die neun Wortarten. Neue Karten in beiden Richtungen vorne einfügen. **Prüfung:** Karten mit und ohne Wortart speichern und erneut öffnen. Die zuletzt erstellte Karte steht in beiden Richtungen vorn (AK-04, AK-09).
-- [ ] **AP 08 – Verbformen ergänzen.** Nur bei „Verb“ je Seite bis zu drei zusätzliche Formen zulassen. **Prüfung:** Eingabegrenze, Reihenfolge und unabhängige Eingabe auf beiden Seiten mit den Beispielen aus AK-10, AK-11 und AK-12 prüfen.
-- [ ] **AP 09 – Liste, Suche und Duplikatwarnung umsetzen.** In Zielwörtern und Übersetzungen suchen. Bei gleichem Zielwort vorhandene Übersetzungen zeigen. **Prüfung:** „Mesa“ zweimal anlegen, einmal abbrechen, dann mit anderer Übersetzung bestätigen. Beide Karten sind einzeln auffindbar. Die Flagge aus AK-02 folgt in AP 12.
-- [ ] **AP 10 – Bearbeiten und Löschen umsetzen.** Änderungen erhalten Positionen und Historie. Bestätigtes Löschen entfernt Karte, beide Fortschritte und alle Bewertungen gemeinsam. **Prüfung:** Mit vorhandenen Testbewertungen Bearbeiten, Abbrechen und Löschen prüfen. Stapelpositionen bleiben lückenlos. Die Statistik aus AK-05 folgt in AP 14.
+- [x] **AP 08 – Verbformen ergänzen.** Nur bei „Verb“ je Seite bis zu drei zusätzliche Formen zulassen. **Prüfung:** Eingabegrenze, Reihenfolge und unabhängige Eingabe auf beiden Seiten mit den Beispielen aus AK-10, AK-11 und AK-12 prüfen.
+- [x] **AP 09 – Liste, Suche und Duplikatwarnung umsetzen.** In Zielwörtern und Übersetzungen suchen. Bei gleichem Zielwort vorhandene Übersetzungen zeigen. **Prüfung:** „Mesa“ zweimal anlegen, einmal abbrechen, dann mit anderer Übersetzung bestätigen. Beide Karten sind einzeln auffindbar. Die Flagge aus AK-02 folgt in AP 12.
+- [x] **AP 10 – Bearbeiten und Löschen umsetzen.** Änderungen erhalten Positionen und Historie. Bestätigtes Löschen entfernt Karte, beide Fortschritte und alle Bewertungen gemeinsam. **Prüfung:** Mit vorhandenen Testbewertungen Bearbeiten, Abbrechen und Löschen prüfen. Stapelpositionen bleiben lückenlos. Die Statistik aus AK-05 folgt in AP 14.
 
 ## 3. Lernen
 
-- [ ] **AP 11 – Wiederholungsregeln testen und umsetzen.** Abstand und Erfolgsserie als reine Funktionen ohne React oder Datenbank entwickeln. **Prüfung:** Kleine Stapel, Rücksetzung der Serie und die Zehnergrenze einschließlich des dritten Erfolgs testen. Auch nach einer späteren 1 bleibt die Lernphase beendet (AK-13, AK-14).
-- [ ] **AP 12 – Karte anzeigen und aufdecken.** Richtung wechseln und speichern, erwartete Orgsprache vor dem Aufdecken per Flagge anzeigen, Karte durch Klick oder Antippen umdrehen. **Prüfung:** AK-02 vollständig durchspielen. Bei leerem Stapel ist keine Bewertung möglich.
-- [ ] **AP 13 – Selbstbewertung speichern.** Nach dem Aufdecken die Werte 1 bis 5 anbieten. Bewertung, Fortschritt und neue Reihenfolge atomar speichern und die nächste Karte laden. **Prüfung:** Eine 1 verschiebt die erste Karte bei 100 Karten nur in der aktiven Richtung auf Platz drei. Fortsetzen nach Neustart und Abbruch einer fehlerhaften Transaktion prüfen (AK-03, AK-14).
+- [x] **AP 11 – Wiederholungsregeln testen und umsetzen.** Abstand und Erfolgsserie als reine Funktionen ohne React oder Datenbank entwickeln. **Prüfung:** Kleine Stapel, Rücksetzung der Serie und die Zehnergrenze einschließlich des dritten Erfolgs testen. Auch nach einer späteren 1 bleibt die Lernphase beendet (AK-13, AK-14).
+- [x] **AP 12 – Karte anzeigen und aufdecken.** Richtung wechseln und speichern, erwartete Orgsprache vor dem Aufdecken per Flagge anzeigen, Karte durch Klick oder Antippen umdrehen. **Prüfung:** AK-02 vollständig durchspielen. Bei leerem Stapel ist keine Bewertung möglich.
+- [x] **AP 13 – Selbstbewertung speichern.** Nach dem Aufdecken die Werte 1 bis 5 anbieten. Bewertung, Fortschritt und neue Reihenfolge atomar speichern und die nächste Karte laden. **Prüfung:** Eine 1 verschiebt die erste Karte bei 100 Karten nur in der aktiven Richtung auf Platz drei. Fortsetzen nach Neustart und Abbruch einer fehlerhaften Transaktion prüfen (AK-03, AK-14).
 
 ## 4. Statistiken und Offline-Betrieb
 
-- [ ] **AP 14 – Kennzahlen berechnen.** Gesamtzahl, heute geübte unterschiedliche Karten, Durchschnitt, Verteilung und Fehlversuche je Karte berechnen. **Prüfung:** Mit festem Testdatum die Beispiele für Löschung, Durchschnitt, wiederholte Übungen und Bewertungen von 1 bis 3 nachstellen (AK-05, AK-07, AK-15, AK-16).
-- [ ] **AP 15 – Statistikansicht erstellen.** Zeitverlauf, häufig falsch beantwortete Vokabeln und Richtungsfilter ergänzen. **Prüfung:** Eine Karte mit 2 und 4 in verschiedenen Richtungen ergibt gemeinsam 3. Beim Filtern zählt sie weiterhin einmal. Die Gesamtzahl der Karten bleibt gleich (AK-17).
-- [ ] **AP 16 – Webanwendung offline öffnen.** Anwendungsdateien einschließlich lokaler Übersetzungen nach dem ersten Laden über einen Service Worker verfügbar halten. **Prüfung:** Produktionsbuild einmal öffnen, Netzwerk deaktivieren, Browser schließen und erneut starten. Karte erstellen, beide Richtungen üben und nach weiterem Neustart Statistiken prüfen (AK-06).
+- [x] **AP 14 – Kennzahlen berechnen.** Gesamtzahl, heute geübte unterschiedliche Karten, Durchschnitt, Verteilung und Fehlversuche je Karte berechnen. **Prüfung:** Mit festem Testdatum die Beispiele für Löschung, Durchschnitt, wiederholte Übungen und Bewertungen von 1 bis 3 nachstellen (AK-05, AK-07, AK-15, AK-16).
+- [x] **AP 15 – Statistikansicht erstellen.** Zeitverlauf, häufig falsch beantwortete Vokabeln und Richtungsfilter ergänzen. **Prüfung:** Eine Karte mit 2 und 4 in verschiedenen Richtungen ergibt gemeinsam 3. Beim Filtern zählt sie weiterhin einmal. Die Gesamtzahl der Karten bleibt gleich (AK-17).
+- [x] **AP 16 – Webanwendung offline öffnen.** Anwendungsdateien einschließlich lokaler Übersetzungen nach dem ersten Laden über einen Service Worker verfügbar halten. **Prüfung:** Produktionsbuild einmal öffnen, Netzwerk deaktivieren, Browser schließen und erneut starten. Karte erstellen, beide Richtungen üben und nach weiterem Neustart Statistiken prüfen (AK-06).
 
 ## 5. Mobile Apps und Abnahme
 
-- [ ] **AP 17 – SQLite und Capacitor verbinden.** Die Tabellen aus Architekturabschnitt 6 anlegen. Fremdschlüssel pro Verbindung aktivieren. Dieselben fachlichen Repository-Tests wie für IndexedDB ausführen. **Prüfung:** JSON-Sprachliste, getrennte Fortschritte, Abbruch einer Bewertung und vollständiges Löschen mit Historie auf SQLite prüfen.
+- [x] **AP 17 – SQLite und Capacitor verbinden.** Die Tabellen aus Architekturabschnitt 6 anlegen. Fremdschlüssel pro Verbindung aktivieren. Dieselben fachlichen Repository-Tests wie für IndexedDB ausführen. **Prüfung:** JSON-Sprachliste, getrennte Fortschritte, Abbruch einer Bewertung und vollständiges Löschen mit Historie auf SQLite prüfen.
 - [ ] **AP 18 – Android prüfen.** Die App lokal auf einem vorhandenen Gerät oder Emulator starten. **Prüfung:** Offline-Kaltstart, Touch-Bedienung, Richtungswechsel, hebräische Texte und persistente Daten testen (AK-06, AK-08).
 - [ ] **AP 19 – iOS prüfen.** Die App lokal mit Xcode im Simulator oder auf einem verfügbaren Gerät starten. **Prüfung:** Dieselben Abläufe wie auf Android nach vollständigem Schließen der App wiederholen (AK-06, AK-08).
 - [ ] **AP 20 – MVP abnehmen.** Alle 17 Akzeptanzkriterien auf Web, Android und iOS durchgehen. Im Browser zusätzlich Smartphone-, Tablet- und Desktop-Ansichten prüfen. **Prüfung:** Je Plattform und AK das Ergebnis als bestanden, fehlgeschlagen oder ungeprüft dokumentieren. Fehlende Testumgebungen als offene Punkte ausweisen.

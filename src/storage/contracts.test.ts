@@ -1,0 +1,139 @@
+// @vitest-environment node
+import 'fake-indexeddb/auto'
+import { DatabaseSync } from 'node:sqlite'
+import { mkdtempDisposableSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { expect, test, describe, beforeEach, afterEach } from 'vitest'
+import { IndexedDbRepositories } from './indexedDb'
+import { SqliteStore } from './sqlite'
+import type { TransactionalStore } from './repositories'
+import { SettingsService } from '../services/SettingsService'
+import { CardService } from '../services/CardService'
+import { LearningService } from '../services/LearningService'
+import { statistics } from '../services/statistics'
+import { directions, type Card } from '../domain/models'
+
+const now = new Date()
+const card: Card = {
+  id: 'ir', wordType: 'VERB', createdAt: now, updatedAt: now,
+  targetSide: { language: 'ES', word: 'ir', verbForms: ['va', 'fui', 'vaya'] },
+  originSide: { language: 'DE', word: 'gehen' },
+}
+
+function openSql(db: DatabaseSync) {
+  return SqliteStore.open({
+    async execute(sql) { db.exec(sql) },
+    async run(sql, values) { db.prepare(sql).run(...values) },
+    async rows<T>(sql: string, values: (string | number | null)[]) {
+      return db.prepare(sql).all(...values) as T[]
+    },
+    async begin() { db.exec('BEGIN') },
+    async commit() { db.exec('COMMIT') },
+    async rollback() { db.exec('ROLLBACK') },
+  })
+}
+
+describe.each(['SQLite', 'IndexedDB'])('%s', backend => {
+  let store: TransactionalStore
+  let close: () => void
+
+  beforeEach(async () => {
+    if (backend === 'SQLite') {
+      const db = new DatabaseSync(':memory:')
+      store = await openSql(db)
+      close = () => db.close()
+    } else {
+      const db = new IndexedDbRepositories(crypto.randomUUID())
+      store = db
+      close = () => db.close()
+    }
+  })
+  afterEach(() => close())
+
+  test('AK-03: 100 Karten, getrennte Positionen, Richtung und Einstellungen', async () => {
+    const settings = new SettingsService(store)
+    await settings.saveLanguages('ES', ['DE', 'HE'])
+    await store.transaction(async repos => {
+      for (let i = 0; i < 99; i++) await repos.cards.save({ ...card, id: String(i) })
+      await repos.cards.save(card)
+    })
+    expect(await store.cards.get(card.id)).toEqual(card)
+    const service = new LearningService(store)
+    expect((await service.rate(card.id, directions[0], 1))?.id).toBe('98')
+    expect((await store.progress.get(card.id, directions[0]))?.position).toBe(3)
+    expect((await store.progress.get(card.id, directions[1]))?.position).toBe(1)
+    await service.switchDirection(directions[1])
+    expect(await settings.load()).toMatchObject({ originLanguages: ['DE','HE'], learningDirection: directions[1] })
+  }, 20000)
+
+  test('AK-05: Bearbeiten bewahrt Bewertungen, Löschen korrigiert die Historie', async () => {
+    const yesterday = new Date(now.getTime() - 86400000)
+    for (const id of ['a','b']) {
+      await store.cards.save({ ...card, id })
+      await store.reviews.add({ id, cardId: id, direction: directions[0], reviewedAt: yesterday, rating: id === 'a' ? 1 : 5 })
+    }
+    await store.cards.save({ ...card, id: 'a', originSide: { language: 'DE', word: 'fahren' } })
+    expect((await store.progress.get('a', directions[0]))?.position).toBe(2)
+    expect(statistics(await store.reviews.list()).trend[0].average).toBe(3)
+    await store.cards.remove('a')
+    expect(statistics(await store.reviews.list()).trend[0].average).toBe(5)
+    for (const dir of directions) expect(await store.progress.get('a', dir)).toBeUndefined()
+  })
+
+  test('Abbruch verwirft Bewertung, Änderungen und Löschung', async () => {
+    await store.cards.save(card)
+    await expect(store.transaction(async repos => {
+      await repos.reviews.add({ id: 'test', cardId: card.id, rating: 4, reviewedAt: now, direction: directions[0] })
+      await repos.cards.save({ ...card, id: 'another' })
+      await repos.cards.remove(card.id)
+      throw new Error('rollback')
+    })).rejects.toThrow('rollback')
+    expect(await store.cards.list()).toEqual([card])
+    expect(await store.reviews.list()).toEqual([])
+    expect((await store.progress.get(card.id, directions[0]))?.position).toBe(1)
+  })
+
+  test('AK-10–12: Formen sind unabhängig und auf drei begrenzt', async () => {
+    const service = new CardService(store.cards, store.progress)
+    const settings = await new SettingsService(store).saveLanguages('ES', ['DE'])
+    const input = {
+      word: 'ir', article: '', translation: 'gehen', translationArticle: '', origin: 'DE', wordType: 'VERB',
+      originForms: ['geht', '', 'ging'],
+    } as const
+    const saved = await service.create(settings, { ...input, originForms: [...input.originForms] })
+    const reopened = await store.cards.get(saved.id)
+    expect(reopened?.originSide.verbForms).toEqual(['geht', 'ging'])
+    expect(reopened?.targetSide.verbForms).toBeUndefined()
+    await expect(service.create(settings, { ...input, originForms: ['1','2','3','4'] })).rejects.toThrow()
+    expect(await service.duplicates('IR')).toEqual([saved])
+    expect(service.matches(saved, 'GING')).toBe(true)
+  })
+})
+
+test('SQLite: Einstellungen, Formen und Bewertungen überstehen das Schließen der Datei', async () => {
+  using directory = mkdtempDisposableSync(join(tmpdir(), 'vocabulary-test-'))
+  const path = join(directory.path, 'cards.sqlite')
+  const writer = new DatabaseSync(path)
+  try {
+    const store = await openSql(writer)
+    await new SettingsService(store).saveLanguages('ES', ['DE', 'HE'])
+    await store.cards.save(card)
+    await new LearningService(store).rate(card.id, directions[1], 5)
+  } finally {
+    writer.close()
+  }
+
+  const reader = new DatabaseSync(path)
+  try {
+    const store = await openSql(reader)
+    expect(await store.cards.get(card.id)).toEqual(card)
+    expect((await store.settings.get())?.originLanguages).toEqual(['DE','HE'])
+    expect((await store.progress.get(card.id, directions[1]))?.consecutiveSuccesses).toBe(1)
+    expect(await store.reviews.list()).toHaveLength(1)
+    await store.cards.remove(card.id)
+    expect(await store.reviews.list()).toEqual([])
+  } finally {
+    reader.close()
+  }
+})

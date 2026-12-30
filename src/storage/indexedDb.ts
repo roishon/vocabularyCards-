@@ -4,6 +4,7 @@ import type {
   CardProgressRepository,
   CardRepository,
   Repositories,
+  TransactionalStore,
   ReviewRepository,
   SettingsRepository,
 } from './repositories'
@@ -77,6 +78,12 @@ class IndexedDbCardProgressRepository implements CardProgressRepository {
     return this.db.progress.where('direction').equals(direction).sortBy('position')
   }
 
+  async shiftForward(direction: Direction, through: number): Promise<void> {
+    await this.db.progress.where('direction').equals(direction)
+      .filter(entry => entry.position > 1 && entry.position <= through)
+      .modify(entry => { entry.position-- })
+  }
+
   async save(entry: CardProgress): Promise<void> {
     if (!Number.isInteger(entry.position) || entry.position < 1) throw new Error('Ungültige Position')
     await this.db.transaction('rw', this.db.progress, async () => {
@@ -114,7 +121,7 @@ class IndexedDbSettingsRepository implements SettingsRepository {
   }
 }
 
-export class IndexedDbRepositories implements Repositories {
+export class IndexedDbRepositories implements TransactionalStore {
   private readonly db: VocabularyDatabase
   readonly cards: CardRepository
   readonly progress: CardProgressRepository

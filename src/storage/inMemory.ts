@@ -3,6 +3,7 @@ import type {
   CardProgressRepository,
   CardRepository,
   Repositories,
+  TransactionalStore,
   ReviewRepository,
   SettingsRepository,
 } from './repositories'
@@ -65,6 +66,12 @@ class InMemoryCardProgressRepository implements CardProgressRepository {
     return structuredClone(entries.sort((a, b) => a.position - b.position))
   }
 
+  async shiftForward(direction: Direction, through: number): Promise<void> {
+    for (const entry of this.db.progress) {
+      if (entry.direction === direction && entry.position > 1 && entry.position <= through) entry.position--
+    }
+  }
+
   async save(entry: CardProgress): Promise<void> {
     const index = this.db.progress.findIndex(p => p.cardId === entry.cardId && p.direction === entry.direction)
     if (index < 0) throw new Error('Unbekannter Fortschrittseintrag')
@@ -99,14 +106,25 @@ class InMemorySettingsRepository implements SettingsRepository {
   }
 }
 
-export class InMemoryRepositories implements Repositories {
+export class InMemoryRepositories implements TransactionalStore {
   readonly cards: CardRepository
   readonly progress: CardProgressRepository
   readonly reviews: ReviewRepository
   readonly settings: SettingsRepository
 
+  async transaction<T>(work: (repositories: Repositories) => Promise<T>): Promise<T> {
+    const snapshot = structuredClone(this.db)
+    try { return await work(this) }
+    catch (error) {
+      Object.assign(this.db, snapshot)
+      throw error
+    }
+  }
+
+  private readonly db = new InMemoryDatabase()
+
   constructor() {
-    const db = new InMemoryDatabase()
+    const db = this.db
     this.cards = new InMemoryCardRepository(db)
     this.progress = new InMemoryCardProgressRepository(db)
     this.reviews = new InMemoryReviewRepository(db)

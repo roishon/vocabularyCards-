@@ -1,3 +1,4 @@
+import { LearningService } from './services/LearningService'
 import { CardService } from './services/CardService'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
@@ -17,17 +18,14 @@ afterEach(() => {
 
 function createServices() {
   const store = new InMemoryRepositories()
-  const service = new SettingsService({
-    settings: store.settings,
-    transaction: work => work(store),
-  })
-  return { service, cardService: new CardService(store.cards, store.progress) }
+  const service = new SettingsService(store)
+  return { service, cardService: new CardService(store.cards, store.progress), learning: new LearningService(store) }
 }
 
 test('Die Beispielkarte zeigt erst das Wort, dann die Übersetzung und wieder das Wort', async () => {
-  const { service, cardService } = createServices()
+  const { service, cardService, learning } = createServices()
   await service.saveLanguages('ES', ['DE'])
-  render(<App service={service} cardService={cardService} />)
+  render(<App service={service} cardService={cardService} learning={learning} />)
   const card = await screen.findByRole('button', { name: /Karte umdrehen/ })
   expect(card.textContent).toContain('la mesa')
   expect(screen.queryByText('der Tisch')).toBeNull()
@@ -39,8 +37,8 @@ test('Die Beispielkarte zeigt erst das Wort, dann die Übersetzung und wieder da
 })
 
 test('AK-01: Zielsprache bleibt fest, weitere Übersetzungssprachen sind nachträglich möglich', async () => {
-  const { service, cardService } = createServices()
-  const view = render(<App service={service} cardService={cardService} />)
+  const { service, cardService, learning } = createServices()
+  const view = render(<App service={service} cardService={cardService} learning={learning} />)
   expect((await screen.findAllByRole('radio'))).toHaveLength(4)
   fireEvent.click(screen.getByLabelText('Spanisch'))
   fireEvent.click(screen.getByText('Weiter'))
@@ -53,15 +51,15 @@ test('AK-01: Zielsprache bleibt fest, weitere Übersetzungssprachen sind nachtr�
   fireEvent.click(screen.getByText('Speichern'))
   await screen.findByText('Übersetzungen: Deutsch, Hebräisch')
   view.unmount()
-  render(<App service={service} cardService={cardService} />)
+  render(<App service={service} cardService={cardService} learning={learning} />)
   await screen.findByText('Zielsprache: Spanisch')
   expect(screen.getByText('Übersetzungen: Deutsch, Hebräisch')).toBeDefined()
   expect(screen.queryByRole('radio')).toBeNull()
 })
 
 test('Vor dem Speichern kann die Zielsprache korrigiert werden', async () => {
-  const { service, cardService } = createServices()
-  render(<App service={service} cardService={cardService} />)
+  const { service, cardService, learning } = createServices()
+  render(<App service={service} cardService={cardService} learning={learning} />)
   fireEvent.click(await screen.findByLabelText('Deutsch'))
   fireEvent.click(screen.getByText('Weiter'))
   fireEvent.click(screen.getByLabelText('Spanisch'))
@@ -89,15 +87,15 @@ test.each([
 })
 
 test('AK-08: Sprache und Dunkelmodus bleiben erhalten, die Zielsprache bleibt Spanisch', async () => {
-  const { service, cardService } = createServices()
+  const { service, cardService, learning } = createServices()
   await service.saveLanguages('ES', ['HE'])
-  const view = render(<App service={service} cardService={cardService} />)
+  const view = render(<App service={service} cardService={cardService} learning={learning} />)
   await screen.findByText('la mesa')
   fireEvent.change(screen.getByRole('combobox'), { target: { value: 'HE' } })
   fireEvent.click(await screen.findByRole('button', { name: 'מצב כהה' }))
   await screen.findByRole('button', { name: 'מצב בהיר' })
   view.unmount()
-  render(<App service={service} cardService={cardService} />)
+  render(<App service={service} cardService={cardService} learning={learning} />)
   const word = await screen.findByText('la mesa')
   expect(word.lang).toBe('es')
   expect(document.documentElement.lang).toBe('he')
@@ -154,4 +152,56 @@ test('AK-09: Übersetzungssprache wechseln und ohne Artikel oder Wortart speiche
   const saved = await services.cardService.first('TARGET_TO_ORIGIN')
   expect(saved?.wordType).toBeUndefined()
   expect(saved?.originSide).toEqual({ word: 'שולחן', language: 'HE' })
+})
+
+test('AK-10 und AK-11: Nur Verben haben je drei optionale Eingaben, Reihenfolge bleibt erhalten', async () => {
+  const services = createServices()
+  await services.service.saveLanguages('ES', ['DE'])
+  const view = render(<App {...services} />)
+  fireEvent.click(await screen.findByText(/Neue Karte/))
+  expect(screen.queryAllByLabelText(/Verbformen/)).toHaveLength(0)
+  fireEvent.change(screen.getByLabelText('Wortart'), { target: { value: 'VERB' } })
+  expect(screen.getAllByLabelText(/Verbformen/)).toHaveLength(6)
+  fireEvent.change(screen.getByLabelText('Zielwort'), { target: { value: 'ir' } })
+  fireEvent.change(screen.getByLabelText('Übersetzung'), { target: { value: 'gehen' } })
+  for (const [index, form] of ['va','fui','vaya'].entries()) {
+    fireEvent.change(screen.getByLabelText('Spanisch · Verbformen ' + (index + 1)), { target: { value: form } })
+  }
+  fireEvent.click(screen.getByText('Karte speichern'))
+  await screen.findByText('vaya')
+  view.unmount()
+  render(<App {...services} />)
+  const button = await screen.findByRole('button', { name: /Karte umdrehen/ })
+  expect([...button.querySelectorAll('.verb-line')].map(node => node.textContent)).toEqual(['va','fui','vaya'])
+  fireEvent.click(button)
+  expect(screen.getByText('gehen')).toBeDefined()
+  expect(button.querySelectorAll('.verb-line')).toHaveLength(0)
+})
+
+test('AK-02: Duplikat anzeigen, verwerfen, bewusst speichern und beide Sprachen durchsuchen', async () => {
+  const services = createServices()
+  const settings = await services.service.saveLanguages('ES', ['DE', 'HE'])
+  await services.cardService.create(settings, {
+    word: 'Mesa', article: '', translation: 'Tisch', translationArticle: '', origin: 'DE',
+  })
+  render(<App {...services} />)
+  expect(await screen.findByRole('img', { name: 'Deutsch' })).toBeDefined()
+  for (const action of ['Abbrechen', 'Trotzdem speichern']) {
+    fireEvent.click(await screen.findByText(/Neue Karte/))
+    fireEvent.change(screen.getByLabelText('Zielwort'), { target: { value: 'mesa' } })
+    fireEvent.change(screen.getByLabelText('Übersetzungssprache'), { target: { value: 'HE' } })
+    fireEvent.change(screen.getByLabelText('Übersetzung'), { target: { value: 'שולחן' } })
+    fireEvent.click(screen.getByText('Karte speichern'))
+    expect((await screen.findByRole('alert')).textContent).toContain('Tisch')
+    fireEvent.click(screen.getByText(action))
+  }
+  fireEvent.click(await screen.findByText('Karten'))
+  const search = await screen.findByRole('searchbox')
+  for (const query of ['Tisch', 'שולחן']) {
+    fireEvent.change(search, { target: { value: query } })
+    expect(screen.getByText(query)).toBeDefined()
+    expect(screen.getAllByText('Bearbeiten')).toHaveLength(1)
+  }
+  fireEvent.change(search, { target: { value: 'mesa' } })
+  expect(screen.getAllByText('Bearbeiten')).toHaveLength(2)
 })
