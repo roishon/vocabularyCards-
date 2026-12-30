@@ -1,7 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import type { Settings } from './domain/models'
+import { Flag, languages, LanguageSetup } from './LanguageSetup'
+import type { SettingsService } from './services/SettingsService'
 
-export default function App() {
-  const [revealed, setRevealed] = useState(false)
+export default function App({ service }: { service: SettingsService }) {
+  const [settings, setSettings] = useState<Settings>()
+  const [status, setStatus] = useState<'loading' | 'editing' | 'ready' | 'error'>('loading')
+
+  useEffect(() => {
+    let active = true
+    service.load().then(saved => {
+      if (!active) return
+      setSettings(saved)
+      setStatus(saved?.originLanguages.length ? 'ready' : 'editing')
+    }).catch(() => { if (active) setStatus('error') })
+    return () => { active = false }
+  }, [service])
 
   return (
     <main>
@@ -13,16 +27,35 @@ export default function App() {
         </svg>
         <h1>Vokabelkarten</h1>
       </header>
-      <section aria-label="Beispielkarte">
-        <p>Spanisch <span aria-hidden="true">→</span> Deutsch</p>
+      {status === 'loading' && <p role="status">Sprachen werden geladen …</p>}
+      {status === 'error' && <p role="alert">Lokaler Speicher nicht verfügbar. Bitte prüfe die Browsereinstellungen und lade die Seite neu.</p>}
+      {status === 'editing' && <LanguageSetup service={service} saved={settings} onDone={value => {
+        setSettings(value)
+        setStatus('ready')
+      }} />}
+      {status === 'ready' && settings && <Example settings={settings} onEdit={() => setStatus('editing')} />}
+    </main>
+  )
+}
+
+function Example({ settings, onEdit }: { settings: Settings; onEdit: () => void }) {
+  const [revealed, setRevealed] = useState(false)
+  const target = settings.targetLanguage
+  const origin = settings.originLanguages[0]
+  const visible = revealed ? origin : target
+
+  return (
+    <section className="example">
+      {origin && <>
+        <p className="pair">{languages[target].name} → {languages[origin].name}</p>
         <div className="stack">
           <button onClick={() => setRevealed(value => !value)}>
             <span className="meta">
-              <span>{revealed ? 'Übersetzung' : 'Beispielkarte'}</span>
-              <span role="img" aria-label="Zielsprache der Antwort Deutsch">🇩🇪</span>
+              {revealed ? 'Übersetzung' : 'Beispielkarte'}
+              <Flag code={origin} />
             </span>
-            <strong lang={revealed ? 'de' : 'es'} aria-live="polite">
-              {revealed ? 'der Tisch' : 'la mesa'}
+            <strong lang={visible.toLowerCase()} dir="auto" aria-live="polite">
+              {languages[visible].word}
             </strong>
             <span className="action">
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -32,7 +65,10 @@ export default function App() {
             </span>
           </button>
         </div>
-      </section>
-    </main>
+      </>}
+      <p>Zielsprache: {languages[target].name}</p>
+      <p>Übersetzungen: {settings.originLanguages.map(code => languages[code].name).join(', ') || 'Noch keine'}</p>
+      <button className="secondary" onClick={onEdit}>Sprachen verwalten</button>
+    </section>
   )
 }
