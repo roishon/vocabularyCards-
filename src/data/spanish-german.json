@@ -46,5 +46,179 @@
     "wordType": "ADVERB",
     "targetSide": { "language": "ES", "word": "rápidamente" },
     "originSide": { "language": "DE", "word": "schnell" }
+  },
+  {
+    "id": "es-de-aliviar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "aliviar", "verbForms": ["alivia", "alivió", "alivie"] },
+    "originSide": { "language": "DE", "word": "lindern" }
+  },
+  {
+    "id": "es-de-arrugas",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "arrugas", "article": "las" },
+    "originSide": { "language": "DE", "word": "Falten", "article": "die" }
+  },
+  {
+    "id": "es-de-repartir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "repartir", "verbForms": ["reparte", "repartió", "reparta"] },
+    "originSide": { "language": "DE", "word": "verteilen" }
+  },
+  {
+    "id": "es-de-payaso",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "payaso", "article": "el" },
+    "originSide": { "language": "DE", "word": "Clown", "article": "der" }
+  },
+  {
+    "id": "es-de-terapeuta",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "terapeuta", "article": "el / la" },
+    "originSide": { "language": "DE", "word": "Therapeut / die Therapeutin", "article": "der" }
+  },
+  {
+    "id": "es-de-viceversa",
+    "wordType": "ADVERB",
+    "targetSide": { "language": "ES", "word": "viceversa" },
+    "originSide": { "language": "DE", "word": "umgekehrt" }
+  },
+  {
+    "id": "es-de-fachada",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "fachada", "article": "la" },
+    "originSide": { "language": "DE", "word": "Fassade", "article": "die" }
+  },
+  {
+    "id": "es-de-rebelion",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "rebelión", "article": "la" },
+    "originSide": { "language": "DE", "word": "Rebellion", "article": "die" }
+  },
+  {
+    "id": "es-de-afirmar-aseverar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "afirmar / aseverar", "verbForms": ["afirma / asevera", "afirmó / aseveró", "afirme / asevere"] },
+    "originSide": { "language": "DE", "word": "behaupten / versichern" }
+  },
+  {
+    "id": "es-de-conejo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "conejo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Kaninchen", "article": "das" }
+  },
+  {
+    "id": "es-de-justificar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "justificar", "verbForms": ["justifica", "justificó", "justifique"] },
+    "originSide": { "language": "DE", "word": "rechtfertigen / begründen" }
+  },
+  {
+    "id": "es-de-me-quedo-con",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "me quedo con" },
+    "originSide": { "language": "DE", "word": "ich entscheide mich für" }
+  },
+  {
+    "id": "es-de-enganchado",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "enganchado" },
+    "originSide": { "language": "DE", "word": "süchtig / gefesselt" }
+  },
+  {
+    "id": "es-de-adicto",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "adicto" },
+    "originSide": { "language": "DE", "word": "abhängig / süchtig" }
+  },
+  {
+    "id": "es-de-aleatorio-casualmente",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "aleatorio / casualmente" },
+    "originSide": { "language": "DE", "word": "zufällig / zufälligerweise" }
+  },
+  {
+    "id": "es-de-deslizar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "deslizar", "verbForms": ["desliza", "deslizó", "deslice"] },
+    "originSide": { "language": "DE", "word": "gleiten lassen / schieben" }
+  },
+  {
+    "id": "es-de-sin-embargo",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "sin embargo / aun así / a pesar de ello" },
+    "originSide": { "language": "DE", "word": "jedoch / trotzdem / dennoch" }
+  },
+  {
+    "id": "es-de-recopilar-informacion",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "recopilar información", "verbForms": ["recopila información", "recopiló información", "recopile información"] },
+    "originSide": { "language": "DE", "word": "Informationen sammeln" }
+  },
+  {
+    "id": "es-de-recoger",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "recoger", "verbForms": ["recoge", "recogió", "recoja"] },
+    "originSide": { "language": "DE", "word": "abholen / aufsammeln" }
+  },
+  {
+    "id": "es-de-junta",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "junta", "article": "la" },
+    "originSide": { "language": "DE", "word": "Sitzung / Versammlung", "article": "die" }
+  },
+  {
+    "id": "es-de-empleo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "empleo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Beschäftigung / Anstellung", "article": "die" }
+  },
+  {
+    "id": "es-de-puesto-de-trabajo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "puesto de trabajo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Arbeitsplatz", "article": "der" }
+  },
+  {
+    "id": "es-de-bostezar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "bostezar", "verbForms": ["bosteza", "bostezó", "bostece"] },
+    "originSide": { "language": "DE", "word": "gähnen" }
+  },
+  {
+    "id": "es-de-lleno-de-expectativas",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "lleno de expectativas" },
+    "originSide": { "language": "DE", "word": "voller Erwartungen" }
+  },
+  {
+    "id": "es-de-tenso",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "tenso" },
+    "originSide": { "language": "DE", "word": "angespannt" }
+  },
+  {
+    "id": "es-de-iniciar-sesion",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "iniciar sesión", "verbForms": ["inicia sesión", "inició sesión", "inicie sesión"] },
+    "originSide": { "language": "DE", "word": "sich anmelden / einloggen" }
+  },
+  {
+    "id": "es-de-familia-extensa",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "familia extensa", "article": "la" },
+    "originSide": { "language": "DE", "word": "Großfamilie", "article": "die" }
+  },
+  {
+    "id": "es-de-plegar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "plegar", "verbForms": ["pliega", "plegó", "pliegue"] },
+    "originSide": { "language": "DE", "word": "falten / zusammenklappen" }
+  },
+  {
+    "id": "es-de-silla-plegable",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "silla plegable", "article": "la" },
+    "originSide": { "language": "DE", "word": "Klappstuhl", "article": "der" }
   }
 ]

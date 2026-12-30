@@ -100,7 +100,7 @@ export default function App({ service, cardService, learning }: {
 
   useEffect(() => {
     let active = true
-    service.load().then(async saved => {
+    service.initialize().then(async saved => {
       const first = saved && await cardService.first(saved.learningDirection)
       if (!active) return
       setCard(first)
@@ -140,7 +140,8 @@ export default function App({ service, cardService, learning }: {
         {failed && <p role="alert">{t('saveError')}</p>}
         {status === 'loading' && <p role="status">{t('loading')}</p>}
         {status === 'error' && <p role="alert">{t('loadError')}</p>}
-        {status === 'editing' && <LanguageSetup appearance={draft} service={service} saved={settings} onDone={value => {
+        {status === 'editing' && <LanguageSetup appearance={draft} service={service} saved={settings} onDone={async value => {
+          setCard(await cardService.first(value.learningDirection))
           setSettings(value)
           setStatus('ready')
         }} />}

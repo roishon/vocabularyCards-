@@ -12,6 +12,7 @@ export interface SqlDriver {
 }
 
 const schema = `
+CREATE TABLE IF NOT EXISTS seed_imports (id TEXT PRIMARY KEY NOT NULL);
 CREATE TABLE IF NOT EXISTS cards (
   id TEXT PRIMARY KEY NOT NULL, word_type TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL
 );
@@ -87,6 +88,29 @@ class SqlCards implements CardRepository {
   list() { return this.select() }
   async get(id: string) { return (await this.select(id))[0] }
 
+  processedSeedIds() {
+    return this.run(async db => (await db.rows<{ id: string }>('SELECT id FROM seed_imports', [])).map(row => row.id))
+  }
+
+  insertSeeds(additions: Card[], processedIds: string[]) {
+    return this.run(async db => {
+      if (additions.length) await db.run('UPDATE card_progress SET position=position+?', [additions.length])
+      for (const [index, card] of additions.entries()) {
+        await this.insert(db, card, index + 1)
+        await this.saveSides(db, card)
+      }
+      for (const id of processedIds) await db.run('INSERT INTO seed_imports VALUES (?)', [id])
+    })
+  }
+
+  private async insert(db: SqlDriver, card: Card, position: number) {
+    await db.run('INSERT INTO cards VALUES (?,?,?,?)',
+      [card.id, card.wordType ?? null, card.createdAt.toISOString(), card.updatedAt.toISOString()])
+    for (const direction of directions) {
+      await db.run('INSERT INTO card_progress(card_id,direction,position) VALUES (?,?,?)', [card.id, direction, position])
+    }
+  }
+
   save(card: Card) {
     return this.run(async db => {
       const exists = (await db.rows('SELECT id FROM cards WHERE id=?', [card.id])).length > 0
@@ -95,20 +119,20 @@ class SqlCards implements CardRepository {
           [card.wordType ?? null, card.updatedAt.toISOString(), card.id])
         await db.run('DELETE FROM card_sides WHERE card_id=?', [card.id])
       } else {
-        await db.run('INSERT INTO cards VALUES (?,?,?,?)',
-          [card.id, card.wordType ?? null, card.createdAt.toISOString(), card.updatedAt.toISOString()])
         await db.run('UPDATE card_progress SET position=position+1', [])
-        for (const direction of directions) {
-          await db.run('INSERT INTO card_progress(card_id,direction,position) VALUES (?,?,1)', [card.id, direction])
-        }
+        await this.insert(db, card, 1)
       }
-      for (const type of ['TARGET', 'ORIGIN']) {
-        const side = type === 'TARGET' ? card.targetSide : card.originSide
-        const forms = side.verbForms ?? []
-        await db.run('INSERT INTO card_sides(card_id,side_type,language,word,article,verb_form_1,verb_form_2,verb_form_3) VALUES (?,?,?,?,?,?,?,?)',
-          [card.id, type, side.language, side.word, side.article ?? null, forms[0] ?? null, forms[1] ?? null, forms[2] ?? null])
-      }
+      await this.saveSides(db, card)
     })
+  }
+
+  private async saveSides(db: SqlDriver, card: Card) {
+    for (const type of ['TARGET', 'ORIGIN']) {
+      const side = type === 'TARGET' ? card.targetSide : card.originSide
+      const forms = side.verbForms ?? []
+      await db.run('INSERT INTO card_sides(card_id,side_type,language,word,article,verb_form_1,verb_form_2,verb_form_3) VALUES (?,?,?,?,?,?,?,?)',
+        [card.id, type, side.language, side.word, side.article ?? null, forms[0] ?? null, forms[1] ?? null, forms[2] ?? null])
+    }
   }
 
   remove(id: string) {

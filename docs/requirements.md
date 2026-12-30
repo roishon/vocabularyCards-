@@ -116,6 +116,6 @@ Vor der Wiederholung erscheinen mindestens zwei andere Karten, sofern vorhanden.
 
 Sprachpakete, Offline-Wörterbücher, automatische Übersetzung, automatische Bewertung und Audioaussprache entfallen im MVP.
 
-Zum MVP gehören weder mehrere benutzerdefinierte Stapel noch Filter oder Sortierfunktionen für die Kartenliste, Import, Export oder eine eigene Datensicherung und Wiederherstellung. Vorgefertigte Vokabellisten, Bilder, Beispielsätze, persönliche Notizen, Lernserien und die tägliche Lernzeit sind ebenfalls nicht vorgesehen.
+Zum MVP gehören weder mehrere benutzerdefinierte Stapel noch Filter oder Sortierfunktionen für die Kartenliste, Import, Export oder eine eigene Datensicherung und Wiederherstellung. Bilder, Beispielsätze, persönliche Notizen, Lernserien und die tägliche Lernzeit sind ebenfalls nicht vorgesehen. Die mitgelieferte spanisch-deutsche Wortliste wird bei passender Sprachauswahl einmal pro Eintrag automatisch übernommen.
 
 Für eine spätere Version ist die Speicherung in der Cloud vorgesehen. Offen bleibt die Wahl zwischen einem Benutzerkonto mit Cloud-Speicherung und lokaler Speicherung mit optionaler Synchronisierung.

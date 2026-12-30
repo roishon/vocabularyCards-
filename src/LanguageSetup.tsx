@@ -40,7 +40,7 @@ interface Props {
   appearance: Appearance
   saved?: Settings
   service: SettingsService
-  onDone: (settings: Settings) => void
+  onDone: (settings: Settings) => Promise<void>
 }
 
 export function LanguageSetup({ appearance, saved, service, onDone }: Props) {
@@ -59,7 +59,7 @@ export function LanguageSetup({ appearance, saved, service, onDone }: Props) {
     }
     setSaving(true)
     try {
-      onDone(await service.saveLanguages(target, origins, appearance))
+      await onDone(await service.saveLanguages(target, origins, appearance))
     } catch {
       setFailed(true)
       setSaving(false)

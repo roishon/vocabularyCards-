@@ -1,5 +1,7 @@
 // @vitest-environment node
 import 'fake-indexeddb/auto'
+import spanishGerman from '../data/spanish-german.json'
+import type { SeedCard } from '../services/seed'
 import { DatabaseSync } from 'node:sqlite'
 import { mkdtempDisposableSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -50,6 +52,56 @@ describe.each(['SQLite', 'IndexedDB'])('%s', backend => {
     }
   })
   afterEach(() => close())
+
+  test('Seed erst bei passender Sprachkombination, auch bei späterer Freischaltung', async () => {
+    const service = new SettingsService(store, spanishGerman as SeedCard[])
+    await service.saveLanguages('ES', ['HE'])
+    expect(await store.cards.list()).toHaveLength(0)
+    await service.saveLanguages('ES', ['DE'])
+    const ids = spanishGerman.map(seed => seed.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const direction of directions) {
+      expect((await store.progress.list(direction)).map(p => p.cardId)).toEqual(ids)
+    }
+    await service.initialize()
+    expect(await store.cards.list()).toHaveLength(ids.length)
+  })
+
+  test('Seed beim Update bewahrt eigene Karten, Bewertungen, Änderungen und Löschungen', async () => {
+    await new SettingsService(store).saveLanguages('ES', ['DE'])
+    await store.cards.save({ ...card, id: 'my-card', targetSide: { language: 'ES', word: 'IR' } })
+    await new LearningService(store).rate('my-card', directions[0], 4)
+    const service = new SettingsService(store, spanishGerman as SeedCard[])
+    await service.initialize()
+    expect(await store.cards.list()).toHaveLength(spanishGerman.length)
+    expect(await store.cards.get('es-de-ir-gehen')).toBeUndefined()
+    expect((await store.cards.get('my-card'))?.targetSide.word).toBe('IR')
+    expect(await store.progress.get('my-card', directions[0])).toMatchObject({ lastRating: 4, consecutiveSuccesses: 1 })
+    expect(await store.reviews.list()).toHaveLength(1)
+
+    const mesa = (await store.cards.get('es-de-mesa-tisch'))!
+    await store.cards.save({ ...mesa, originSide: { language: 'DE', word: 'Esstisch' } })
+    await store.cards.remove('es-de-comer-essen')
+    const before = await store.progress.list(directions[0])
+    await service.initialize()
+    expect((await store.cards.get(mesa.id))?.originSide.word).toBe('Esstisch')
+    expect(await store.cards.get('es-de-comer-essen')).toBeUndefined()
+    expect(await store.progress.list(directions[0])).toEqual(before)
+  })
+
+  test('Nur neue Seed-IDs ergänzen den Stapel', async () => {
+    const seeds = spanishGerman as SeedCard[]
+    const initial = seeds.slice(0, 8)
+    await new SettingsService(store, initial).saveLanguages('ES', ['DE'])
+    await new SettingsService(store, seeds).initialize()
+    expect(await store.cards.list()).toHaveLength(seeds.length)
+    const expected = [...seeds.slice(initial.length), ...initial]
+    for (const direction of directions) {
+      const progress = await store.progress.list(direction)
+      expect(progress.map(p => p.cardId)).toEqual(expected.map(seed => seed.id))
+      expect(progress.map(p => p.position)).toEqual(seeds.map((_, index) => index + 1))
+    }
+  })
 
   test('AK-03: 100 Karten, getrennte Positionen, Richtung und Einstellungen', async () => {
     const settings = new SettingsService(store)
