@@ -3,9 +3,11 @@ export type Theme = 'LIGHT' | 'DARK'
 export const directions = ['TARGET_TO_ORIGIN', 'ORIGIN_TO_TARGET'] as const
 export type Direction = typeof directions[number]
 export type Rating = 1 | 2 | 3 | 4 | 5
-export type WordType =
-  | 'NOUN' | 'VERB' | 'ADJECTIVE' | 'ADVERB' | 'PRONOUN'
-  | 'PREPOSITION' | 'CONJUNCTION' | 'ARTICLE' | 'OTHER'
+export const wordTypes = [
+  'NOUN', 'VERB', 'ADJECTIVE', 'ADVERB', 'PRONOUN',
+  'PREPOSITION', 'CONJUNCTION', 'ARTICLE', 'OTHER',
+] as const
+export type WordType = typeof wordTypes[number]
 
 export interface CardSide {
   language: Language

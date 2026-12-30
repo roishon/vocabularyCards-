@@ -2,6 +2,7 @@
 import 'fake-indexeddb/auto'
 import Dexie from 'dexie'
 import { SettingsService } from '../services/SettingsService'
+import { CardService } from '../services/CardService'
 import { afterEach, beforeEach, expect, test } from 'vitest'
 import type { Card, Review, Settings } from '../domain/models'
 import { IndexedDbRepositories } from './indexedDb'
@@ -107,4 +108,22 @@ test('Zwei Verbindungen können die feste Zielsprache nicht überschreiben', asy
   } finally {
     second.close()
   }
+})
+
+test('Beide Stapel beginnen nach dem Neustart mit der zuletzt erstellten Karte', async () => {
+  const service = new CardService(store.cards, store.progress)
+  const first = await service.create(settings, {
+    word: 'espejo', article: 'el', translation: 'Spiegel', translationArticle: 'der', origin: 'DE', wordType: 'NOUN',
+  })
+  const second = await service.create(settings, {
+    word: 'mesa', article: '', translation: 'שולחן', translationArticle: '', origin: 'HE',
+  })
+  store.close()
+  store = new IndexedDbRepositories(name)
+  const reopened = new CardService(store.cards, store.progress)
+  expect(await store.cards.get(first.id)).toEqual(first)
+  expect(await reopened.first('TARGET_TO_ORIGIN')).toEqual(second)
+  expect(await reopened.first('ORIGIN_TO_TARGET')).toEqual(second)
+  expect(second.wordType).toBeUndefined()
+  expect((await store.cards.list())).toHaveLength(2)
 })

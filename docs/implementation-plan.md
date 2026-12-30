@@ -1,6 +1,6 @@
 # Entwicklungsplan für das Vokabelkarten-MVP
 
-**Stand** — AP 02 bis AP 06 abgeschlossen. Als Nächstes folgt AP 07. Bei AP 01 bleiben die Abrechnung und die mobilen Testumgebungen offen.
+**Stand** — AP 02 bis AP 07 abgeschlossen. Als Nächstes folgt AP 08. Bei AP 01 bleiben die Abrechnung und die mobilen Testumgebungen offen.
 
 Die [Anforderungen](requirements.md) definieren die Akzeptanzkriterien (AK). Die [Architektur](architecture.md) beschreibt die Datenmodelle, Speicherregeln und Tests. Die Reihenfolge unten ist ein Vorschlag. Zuerst entsteht eine im Browser nutzbare Lernanwendung, dann folgen die mobilen Apps mit derselben Geschäftslogik.
 
@@ -19,6 +19,7 @@ Die [Anforderungen](requirements.md) definieren die Akzeptanzkriterien (AK). Die
 - AP 04: Vier IndexedDB-Tests mit fake-indexeddb und alle sechs bestehenden Tests bestanden. Typprüfung und Produktionsbuild bestanden. Zusätzlich im Chromium-Testprofil über die Repository-Klassen geprüft, dass Karte und Einstellungen nach Browserneustart erhalten bleiben und ein Abbruch auch Positionsänderungen zurückrollt.
 - AP 05: AK-01 im Chromium-Profil geprüft. Spanisch bleibt nach einem Neustart festgelegt, Deutsch und nachträglich hinzugefügtes Hebräisch bleiben aktiv. Die Oberfläche wurde bei 1100 und 360 Pixeln Breite geprüft. Alle 13 Tests und der Produktionsbuild bestanden.
 - AP 06: AK-08 mit Chromium bei 1100 und 360 Pixeln geprüft. Die hebräische Oberfläche und der Dunkelmodus bleiben nach dem Neustart erhalten. Das spanische Wort und die hebräische Übersetzung haben jeweils die passende Schreibrichtung. Alle 18 Tests und der Produktionsbuild bestanden.
+- AP 07: AK-04 und AK-09 mit und ohne Wortart in Chromium geprüft (1100 und 360 Pixel). Nach erneutem Öffnen zeigt die Vorschau die zuletzt erstellte Karte. Der IndexedDB-Test prüft die erste Position in beiden Spielrichtungen. Alle 21 Tests und der Produktionsbuild bestanden.
 
 ## 1. Grundlage und Einrichtung
 
@@ -31,7 +32,7 @@ Die [Anforderungen](requirements.md) definieren die Akzeptanzkriterien (AK). Die
 
 ## 2. Karten verwalten
 
-- [ ] **AP 07 – Erste Karte speichern.** Beide Seiten mit Sprache, Wort und optionalem Artikel erfassen. Das optionale Dropdown enthält die neun Wortarten. Neue Karten in beiden Richtungen vorne einfügen. **Prüfung:** Karten mit und ohne Wortart speichern und erneut öffnen. Die zuletzt erstellte Karte steht in beiden Richtungen vorn (AK-04, AK-09).
+- [x] **AP 07 – Erste Karte speichern.** Beide Seiten mit Sprache, Wort und optionalem Artikel erfassen. Das optionale Dropdown enthält die neun Wortarten. Neue Karten in beiden Richtungen vorne einfügen. **Prüfung:** Karten mit und ohne Wortart speichern und erneut öffnen. Die zuletzt erstellte Karte steht in beiden Richtungen vorn (AK-04, AK-09).
 - [ ] **AP 08 – Verbformen ergänzen.** Nur bei „Verb“ je Seite bis zu drei zusätzliche Formen zulassen. **Prüfung:** Eingabegrenze, Reihenfolge und unabhängige Eingabe auf beiden Seiten mit den Beispielen aus AK-10, AK-11 und AK-12 prüfen.
 - [ ] **AP 09 – Liste, Suche und Duplikatwarnung umsetzen.** In Zielwörtern und Übersetzungen suchen. Bei gleichem Zielwort vorhandene Übersetzungen zeigen. **Prüfung:** „Mesa“ zweimal anlegen, einmal abbrechen, dann mit anderer Übersetzung bestätigen. Beide Karten sind einzeln auffindbar. Die Flagge aus AK-02 folgt in AP 12.
 - [ ] **AP 10 – Bearbeiten und Löschen umsetzen.** Änderungen erhalten Positionen und Historie. Bestätigtes Löschen entfernt Karte, beide Fortschritte und alle Bewertungen gemeinsam. **Prüfung:** Mit vorhandenen Testbewertungen Bearbeiten, Abbrechen und Löschen prüfen. Stapelpositionen bleiben lückenlos. Die Statistik aus AK-05 folgt in AP 14.

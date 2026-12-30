@@ -2,7 +2,9 @@
 
 Beim ersten Start wählst du eine Zielsprache und die Sprachen für deine Übersetzungen. Die Zielsprache bleibt nach dem Speichern in diesem Browserprofil für diese Webadresse festgelegt. Über „Sprachen verwalten“ kannst du später weitere Übersetzungssprachen hinzufügen.
 
-Die Beispielkarte verwendet die erste ausgewählte Übersetzungssprache. Eigene Karten und Lernfortschritt folgen in späteren Arbeitspaketen.
+Wähle mindestens eine Übersetzungssprache, um über „+ Neue Karte“ eine Vokabel zu speichern. Gib das Zielwort und die Übersetzung ein. Artikel und Wortart sind optional. Die Daten bleiben im aktuellen Browserprofil in IndexedDB.
+
+Bis zur ersten eigenen Karte siehst du eine Beispielkarte. Danach zeigt die Vorschau die zuletzt gespeicherte Karte. Klicke oder tippe darauf, um sie umzudrehen. Die Kartenliste folgt in AP 09.
 
 ## Sprache und Darstellung
 
