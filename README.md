@@ -1,6 +1,8 @@
 # Vokabelkarten
 
-Die Startansicht zeigt eine umdrehbare Beispielkarte. Die persönlichen Karten und der Lernfortschritt folgen in späteren Arbeitspaketen.
+Beim ersten Start wählst du eine Zielsprache und die Sprachen für deine Übersetzungen. Die Zielsprache bleibt nach dem Speichern in diesem Browserprofil für diese Webadresse festgelegt. Über „Sprachen verwalten“ kannst du später weitere Übersetzungssprachen hinzufügen.
+
+Die Beispielkarte verwendet die erste ausgewählte Übersetzungssprache. Eigene Karten und Lernfortschritt folgen in späteren Arbeitspaketen.
 
 ## Entwicklung
 

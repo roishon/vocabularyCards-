@@ -1,6 +1,7 @@
 // @vitest-environment node
 import 'fake-indexeddb/auto'
 import Dexie from 'dexie'
+import { SettingsService } from '../services/SettingsService'
 import { afterEach, beforeEach, expect, test } from 'vitest'
 import type { Card, Review, Settings } from '../domain/models'
 import { IndexedDbRepositories } from './indexedDb'
@@ -92,4 +93,18 @@ test('Fehlende Karten und doppelte Bewertungs-IDs werden abgewiesen', async () =
   await store.reviews.add(review)
   await expect(store.reviews.add(review)).rejects.toMatchObject({ name: 'ConstraintError' })
   expect(await store.reviews.list()).toEqual([review])
+})
+
+test('Zwei Verbindungen können die feste Zielsprache nicht überschreiben', async () => {
+  const second = new IndexedDbRepositories(name)
+  try {
+    const firstTab = new SettingsService(store)
+    const secondTab = new SettingsService(second)
+    await firstTab.saveLanguages('ES', ['DE'])
+    await expect(secondTab.saveLanguages('EN', ['HE'])).rejects.toThrow('Zielsprache')
+    await secondTab.saveLanguages('ES', ['HE', 'DE', 'ES'])
+    expect(await firstTab.load()).toMatchObject({ targetLanguage: 'ES', originLanguages: ['DE', 'HE'] })
+  } finally {
+    second.close()
+  }
 })

@@ -8,11 +8,11 @@ body {
 main { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; }
 header { display: flex; align-items: center; gap: 10px; padding: 24px 5vw; }
 h1 { margin: 0; font-size: 1.3rem; letter-spacing: -.04em; }
-section { width: min(84vw, 540px); margin: auto; padding: 16px 0 15vh; text-align: center; }
-p { font-weight: 600; margin: 0 0 36px; }
-p span { margin: 0 10px; color: #314fcc; }
+.example { width: min(84vw, 540px); margin: auto; padding: 16px 0 15vh; text-align: center; }
+.pair { font-weight: 600; margin: 0 0 36px; }
+
 .stack { position: relative; isolation: isolate; }
-.stack::before, .stack::after, button {
+.stack::before, .stack::after, .stack button {
   border-radius: 24px;
   box-shadow: 0 8px 26px #16296012;
 }
@@ -25,7 +25,7 @@ p span { margin: 0 10px; color: #314fcc; }
   transform: rotate(-5deg);
 }
 .stack::after { background: #9fb3ff; transform: rotate(4deg); }
-button {
+.stack button {
   background: white;
   border: none;
   color: inherit;
@@ -40,11 +40,101 @@ button {
 }
 button:focus-visible { outline: 4px solid #314fcc; outline-offset: 4px; }
 .meta { display: flex; justify-content: space-between; align-items: center; color: #556080; font-weight: 600; }
-.meta [role=img] { font-size: 1.5rem; }
+
 strong { font: 600 clamp(2.6rem, 10vw, 4.8rem) Georgia, serif; letter-spacing: -.05em; }
 .action { display: flex; align-items: center; justify-self: center; gap: 9px; color: #314fcc; font-weight: 600; }
 button:hover .action { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
   .action svg { transition: transform .3s; }
   button:hover .action svg { transform: rotate(180deg); }
+}
+main > p { margin: auto; max-width: 35ch; }
+button { font: inherit; border: 0; cursor: pointer; }
+button:disabled { cursor: default; }
+.example .stack { margin-bottom: 48px; }
+.example p:not(.pair) { margin: 6px; color: #475478; }
+.flag { width: 36px; border-radius: 5px; background: white; box-shadow: 0 0 0 1px #17244914; flex-shrink: 0; }
+.setup {
+  width: min(91%, 608px);
+  margin: auto;
+  padding: 22px 0 clamp(40px, 10vh, 108px);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #354fc5;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.steps { display: flex; gap: 5px; }
+.steps i { width: 34px; height: 5px; background: #d6dcf3; border-radius: 4px; }
+.steps i:first-child, .steps .filled { background: #405ad4; }
+h2 {
+  margin: 16px 0 12px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.hint { color: #536081; margin: 0 0 30px; line-height: 1.55; }
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: none;
+  padding: 0;
+  margin: 0;
+  gap: 14px;
+  min-width: 0;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #dfe3f1;
+  box-shadow: 0 3px 6px #223a7910;
+  cursor: pointer;
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+.choice:hover { border-color: #9baaf4; }
+.choice:has(:checked) {
+  border-color: #314fcc;
+  box-shadow: inset 0 0 0 1px #314fcc;
+  background: #edf0ff;
+}
+.choice:has(:disabled) { cursor: default; }
+.choice:has(:focus-visible) { outline: 3px solid #aebafa; outline-offset: 3px; }
+.choice input {
+  width: 20px;
+  height: 20px;
+  margin: 0 0 0 auto;
+  accent-color: #314fcc;
+  cursor: inherit;
+}
+.choice small { display: block; margin-top: 3px; font-size: .92rem; color: #586485; font-weight: 400; }
+.notice { display: flex; align-items: center; gap: 6px; margin: 24px 0; color: #536081; font-size: .9rem; }
+.notice svg { flex-shrink: 0; }
+.controls { display: flex; gap: 12px; }
+.primary, .secondary { padding: 15px 20px; font-weight: 650; border-radius: 14px; }
+.primary { flex: 1; background: #314fcc; color: white; }
+.primary span { margin-left: 12px; }
+.primary:disabled { background: #dce1f6; color: #526187; }
+.primary:enabled:hover { background: #243eaf; }
+.secondary { background: transparent; color: #314fcc; }
+.secondary:hover { background: #e4e9fb; }
+[role=alert] { color: #a42637; }
+@media (max-width: 580px) {
+  header { padding-block: 16px; }
+  .setup { padding: 14px 0 28px; }
+  fieldset { grid-template-columns: 1fr; gap: 10px; }
+  .choice { padding: 13px 18px; }
+  .hint { margin-bottom: 18px; }
+  .notice { margin: 18px 0; }
+  .primary, .secondary { padding: 14px; }
 }
