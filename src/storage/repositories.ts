@@ -1,0 +1,31 @@
+import type { Card, CardProgress, Direction, Review, Settings } from '../domain/models'
+
+export interface CardRepository {
+  get(id: string): Promise<Card | undefined>
+  list(): Promise<Card[]>
+  save(card: Card): Promise<void>
+  remove(id: string): Promise<void>
+}
+
+export interface CardProgressRepository {
+  get(cardId: string, direction: Direction): Promise<CardProgress | undefined>
+  list(direction: Direction): Promise<CardProgress[]>
+  save(progress: CardProgress): Promise<void>
+}
+
+export interface ReviewRepository {
+  add(review: Review): Promise<void>
+  list(): Promise<Review[]>
+}
+
+export interface SettingsRepository {
+  get(): Promise<Settings | undefined>
+  save(settings: Settings): Promise<void>
+}
+
+export interface Repositories {
+  cards: CardRepository
+  progress: CardProgressRepository
+  reviews: ReviewRepository
+  settings: SettingsRepository
+}
