@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { Card, Review, Settings } from '../domain/models'
-import { createInMemoryRepositories } from './inMemory'
+import { InMemoryRepositories } from './inMemory'
 
 const now = new Date('2026-12-29T12:00:00Z')
 const card: Card = {
@@ -10,7 +10,7 @@ const card: Card = {
 }
 
 test('Beide Kartenseiten werden als unabhängige Kopie gespeichert und geladen', async () => {
-  const { cards } = createInMemoryRepositories()
+  const { cards } = new InMemoryRepositories()
   const input = structuredClone(card)
   await cards.save(input)
   input.originSide.word = 'geändert'
@@ -21,7 +21,7 @@ test('Beide Kartenseiten werden als unabhängige Kopie gespeichert und geladen',
 })
 
 test('Beide Richtungen ändern ihren Lernstand unabhängig und behalten ihn beim Bearbeiten', async () => {
-  const { cards, progress } = createInMemoryRepositories()
+  const { cards, progress } = new InMemoryRepositories()
   await cards.save(card)
   const forward = await progress.get(card.id, 'TARGET_TO_ORIGIN')
   const reverse = await progress.get(card.id, 'ORIGIN_TO_TARGET')
@@ -36,7 +36,7 @@ test('Beide Richtungen ändern ihren Lernstand unabhängig und behalten ihn beim
 })
 
 test('Löschen entfernt nur die zugehörigen Bewertungen und schließt beide Positionslücken', async () => {
-  const { cards, reviews, progress } = createInMemoryRepositories()
+  const { cards, reviews, progress } = new InMemoryRepositories()
   await cards.save(card)
   await cards.save({ ...card, id: 'zweite' })
   const review: Review = { id: '1', cardId: card.id, direction: 'TARGET_TO_ORIGIN', rating: 4, reviewedAt: now }
@@ -53,12 +53,22 @@ test('Löschen entfernt nur die zugehörigen Bewertungen und schließt beide Pos
 })
 
 test('Einstellungen sind je Speicherinstanz getrennt', async () => {
-  const { settings } = createInMemoryRepositories()
+  const { settings } = new InMemoryRepositories()
   const value: Settings = {
     targetLanguage: 'ES', originLanguages: ['DE', 'HE'], uiLanguage: 'DE',
     theme: 'DARK', learningDirection: 'ORIGIN_TO_TARGET',
   }
   await settings.save(value)
   expect(await settings.get()).toEqual(value)
-  expect(await createInMemoryRepositories().settings.get()).toBeUndefined()
+  expect(await new InMemoryRepositories().settings.get()).toBeUndefined()
+})
+
+test('Nur Repositories derselben Instanz teilen Karten und Fortschritt', async () => {
+  const first = new InMemoryRepositories()
+  const second = new InMemoryRepositories()
+  await first.cards.save(card)
+
+  expect(await first.progress.get(card.id, 'TARGET_TO_ORIGIN')).toBeDefined()
+  expect(await second.cards.get(card.id)).toBeUndefined()
+  expect(await second.progress.list('TARGET_TO_ORIGIN')).toEqual([])
 })
