@@ -1,12 +1,13 @@
+import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import type { Language, Settings } from './domain/models'
-import type { SettingsService } from './services/SettingsService'
+import type { Appearance, SettingsService } from './services/SettingsService'
 
 export const languages = {
-  DE: { name: 'Deutsch', greeting: 'Hallo!', word: 'der Tisch' },
-  EN: { name: 'Englisch', greeting: 'Hello!', word: 'the table' },
-  ES: { name: 'Spanisch', greeting: '¡Hola!', word: 'la mesa' },
-  HE: { name: 'Hebräisch', greeting: 'שלום!', word: 'שולחן' },
+  DE: { greeting: 'Hallo!', word: 'der Tisch' },
+  EN: { greeting: 'Hello!', word: 'the table' },
+  ES: { greeting: '¡Hola!', word: 'la mesa' },
+  HE: { greeting: 'שלום!', word: 'שולחן' },
 }
 
 export function Flag({ code }: { code: Language }) {
@@ -36,12 +37,14 @@ export function Flag({ code }: { code: Language }) {
 }
 
 interface Props {
+  appearance: Appearance
   saved?: Settings
   service: SettingsService
   onDone: (settings: Settings) => void
 }
 
-export function LanguageSetup({ saved, service, onDone }: Props) {
+export function LanguageSetup({ appearance, saved, service, onDone }: Props) {
+  const { t, i18n } = useTranslation()
   const [target, setTarget] = useState(saved?.targetLanguage)
   const [choosingOrigins, setChoosingOrigins] = useState(Boolean(saved))
   const [origins, setOrigins] = useState<Language[]>(saved?.originLanguages ?? [])
@@ -56,7 +59,7 @@ export function LanguageSetup({ saved, service, onDone }: Props) {
     }
     setSaving(true)
     try {
-      onDone(await service.saveLanguages(target, origins))
+      onDone(await service.saveLanguages(target, origins, appearance))
     } catch {
       setFailed(true)
       setSaving(false)
@@ -66,14 +69,12 @@ export function LanguageSetup({ saved, service, onDone }: Props) {
   return (
     <section className="setup">
       <div className="eyebrow">
-        {saved ? 'Sprachen verwalten' : <>Schritt {choosingOrigins ? 2 : 1} von 2
+        {saved ? t('manage') : <>{t('step', { step: choosingOrigins ? 2 : 1 })}
           <span className="steps"><i /><i className={choosingOrigins ? 'filled' : ''} /></span>
         </>}
       </div>
-      <h2 id="question">{choosingOrigins ? 'Welche Sprachen kannst du schon?' : 'Welche Sprache möchtest du lernen?'}</h2>
-      <p className="hint">{choosingOrigins
-        ? 'Wähle die Sprachen für deine Übersetzungen. Du kannst später weitere hinzufügen.'
-        : 'Wähle eine Zielsprache für deine Vokabelkarten.'}</p>
+      <h2 id="question">{t(choosingOrigins ? 'originQuestion' : 'targetQuestion')}</h2>
+      <p className="hint">{t(choosingOrigins ? 'originHint' : 'targetHint')}</p>
       <form onSubmit={event => { event.preventDefault(); void submit() }}>
         <fieldset aria-labelledby="question" disabled={saving}>
           {(Object.keys(languages) as Language[]).map(code => {
@@ -82,11 +83,11 @@ export function LanguageSetup({ saved, service, onDone }: Props) {
             return (
               <label key={code} className="choice">
                 <Flag code={code} />
-                <span>{languages[code].name}
+                <span>{t(code)}
                   <small dir="auto" lang={code.toLowerCase()}>{languages[code].greeting}</small>
                 </span>
                 <input type={choosingOrigins ? 'checkbox' : 'radio'} name="language"
-                  aria-label={languages[code].name} checked={active}
+                  aria-label={t(code)} checked={active}
                   disabled={saved?.originLanguages.includes(code)}
                   onChange={() => {
                     if (choosingOrigins) {
@@ -104,18 +105,17 @@ export function LanguageSetup({ saved, service, onDone }: Props) {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <rect x="5" y="10" width="14" height="11" rx="3" /><path d="M8 10V7a4 4 0 0 1 8 0v3" />
           </svg>
-          {choosingOrigins && target ? 'Zielsprache ' + languages[target].name + ' · ' : 'Die Zielsprache ist '}
-          {saved ? 'festgelegt' : 'nach dem Speichern festgelegt.'}
+          {choosingOrigins && target ? t(saved ? 'locked' : 'confirm', { name: t(target) }) : t('lock')}
         </p>
-        {failed && <p role="alert">Speichern fehlgeschlagen. Bitte versuche es erneut oder lade die Seite neu.</p>}
+        {failed && <p role="alert">{t('saveError')}</p>}
         <div className="controls">
           {choosingOrigins && <button type="button" className="secondary" disabled={saving}
             onClick={() => saved ? onDone(saved) : setChoosingOrigins(false)}>
-            {saved ? 'Abbrechen' : 'Zurück'}
+            {t(saved ? 'cancel' : 'back')}
           </button>}
           <button className="primary" disabled={!target || saving}>
-            {saving ? 'Speichert …' : choosingOrigins ? 'Speichern' : 'Weiter'}
-            <span aria-hidden="true">→</span>
+            {t(saving ? 'saving' : choosingOrigins ? 'save' : 'next')}
+            <span aria-hidden="true">{i18n.dir() === 'rtl' ? '←' : '→'}</span>
           </button>
         </div>
       </form>

@@ -1,6 +1,8 @@
 import type { Language, Settings } from '../domain/models'
 import type { Repositories } from '../storage/repositories'
 
+export type Appearance = Pick<Settings, 'uiLanguage' | 'theme'>
+
 interface SettingsStore {
   settings: Repositories['settings']
   transaction<T>(work: (repositories: Repositories) => Promise<T>): Promise<T>
@@ -13,7 +15,21 @@ export class SettingsService {
     return this.store.settings.get()
   }
 
-  saveLanguages(target: Language, origins: Language[]): Promise<Settings> {
+  saveAppearance(change: Partial<Appearance>): Promise<Settings> {
+    return this.store.transaction(async ({ settings }) => {
+      const current = await settings.get()
+      if (!current) throw new Error('Missing settings')
+      const updated = {
+        ...current,
+        uiLanguage: change.uiLanguage ?? current.uiLanguage,
+        theme: change.theme ?? current.theme,
+      }
+      await settings.save(updated)
+      return updated
+    })
+  }
+
+  saveLanguages(target: Language, origins: Language[], initial?: Appearance): Promise<Settings> {
     // Read and write together so two open tabs cannot replace the first choice.
     return this.store.transaction(async ({ settings }) => {
       const current = await settings.get()
@@ -24,6 +40,7 @@ export class SettingsService {
         uiLanguage: 'DE',
         learningDirection: 'TARGET_TO_ORIGIN',
         theme: 'LIGHT',
+        ...initial,
         ...current,
         targetLanguage: target,
         originLanguages: [...new Set([...(current?.originLanguages ?? []), ...origins])]

@@ -1,6 +1,6 @@
 # Entwicklungsplan für das Vokabelkarten-MVP
 
-**Stand** — AP 02 bis AP 05 abgeschlossen. Als Nächstes folgt AP 06. Bei AP 01 bleiben die Abrechnung und die mobilen Testumgebungen offen.
+**Stand** — AP 02 bis AP 06 abgeschlossen. Als Nächstes folgt AP 07. Bei AP 01 bleiben die Abrechnung und die mobilen Testumgebungen offen.
 
 Die [Anforderungen](requirements.md) definieren die Akzeptanzkriterien (AK). Die [Architektur](architecture.md) beschreibt die Datenmodelle, Speicherregeln und Tests. Die Reihenfolge unten ist ein Vorschlag. Zuerst entsteht eine im Browser nutzbare Lernanwendung, dann folgen die mobilen Apps mit derselben Geschäftslogik.
 
@@ -18,6 +18,7 @@ Die [Anforderungen](requirements.md) definieren die Akzeptanzkriterien (AK). Die
 - AP 03: Typprüfung und Produktionsbuild bestanden. Vier Speichertests und der bestehende Komponententest bestanden. Die Tests prüfen beide Kartenseiten, getrennten Lernfortschritt, Bearbeiten, Löschen mit Bewertungshistorie und isolierte Einstellungen. Der Testspeicher ist flüchtig.
 - AP 04: Vier IndexedDB-Tests mit fake-indexeddb und alle sechs bestehenden Tests bestanden. Typprüfung und Produktionsbuild bestanden. Zusätzlich im Chromium-Testprofil über die Repository-Klassen geprüft, dass Karte und Einstellungen nach Browserneustart erhalten bleiben und ein Abbruch auch Positionsänderungen zurückrollt.
 - AP 05: AK-01 im Chromium-Profil geprüft. Spanisch bleibt nach einem Neustart festgelegt, Deutsch und nachträglich hinzugefügtes Hebräisch bleiben aktiv. Die Oberfläche wurde bei 1100 und 360 Pixeln Breite geprüft. Alle 13 Tests und der Produktionsbuild bestanden.
+- AP 06: AK-08 mit Chromium bei 1100 und 360 Pixeln geprüft. Die hebräische Oberfläche und der Dunkelmodus bleiben nach dem Neustart erhalten. Das spanische Wort und die hebräische Übersetzung haben jeweils die passende Schreibrichtung. Alle 18 Tests und der Produktionsbuild bestanden.
 
 ## 1. Grundlage und Einrichtung
 
@@ -26,7 +27,7 @@ Die [Anforderungen](requirements.md) definieren die Akzeptanzkriterien (AK). Die
 - [x] **AP 03 – Domänenmodelle und Speicherzugriff definieren.** Modelle aus Architekturabschnitt 5, Repository-Interfaces und eine einfache In-Memory-Implementierung für Tests erstellen. **Prüfung:** Eine Karte mit zwei Seiten speichern und laden. Ihre beiden Fortschrittseinträge lassen sich unabhängig ändern.
 - [x] **AP 04 – IndexedDB anbinden.** Lokale Datenbestände und gemeinsame Transaktionen für zusammengehörige Änderungen einrichten. **Prüfung:** Testkarte und Einstellungen bleiben nach erneutem Öffnen erhalten. Ein absichtlich abgebrochener Schreibvorgang hinterlässt keine Teiländerungen.
 - [x] **AP 05 – Ersteinrichtung umsetzen.** Zielsprache einmalig festlegen, Orgssprachen hinzufügen und Einstellungen lokal speichern. **Prüfung:** Spanisch wählen, Deutsch und Hebräisch hinzufügen, neu öffnen und die feste Zielsprache prüfen (AK-01).
-- [ ] **AP 06 – Oberfläche lokalisieren.** Deutsch, Englisch, Spanisch und Hebräisch, automatische Sprachwahl, manuelle Auswahl, Hell- und Dunkelmodus sowie Schreibrichtung je Text unterstützen. **Prüfung:** Hebräische Oberfläche mit spanischem Zielwort auf schmalem und breitem Bildschirm testen. Darstellung und Auswahl überstehen einen Neustart (AK-08).
+- [x] **AP 06 – Oberfläche lokalisieren.** Deutsch, Englisch, Spanisch und Hebräisch, automatische Sprachwahl, manuelle Auswahl, Hell- und Dunkelmodus sowie Schreibrichtung je Text unterstützen. **Prüfung:** Hebräische Oberfläche mit spanischem Zielwort auf schmalem und breitem Bildschirm testen. Darstellung und Auswahl überstehen einen Neustart (AK-08).
 
 ## 2. Karten verwalten
 
