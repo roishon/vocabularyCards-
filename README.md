@@ -4,6 +4,12 @@ Beim ersten Start wählst du eine Zielsprache und die Sprachen für deine Übers
 
 Wähle mindestens eine Übersetzungssprache, um über „+ Neue Karte“ eine Vokabel zu speichern. Gib das Zielwort und die Übersetzung ein. Artikel und Wortart sind optional. Die Daten bleiben im aktuellen Browserprofil in IndexedDB.
 
+## Spanisch lernen mit deutschen Übersetzungen
+
+Wenn Spanisch als Zielsprache und Deutsch als Übersetzungssprache eingerichtet sind, liest die App beim Start und beim Speichern der Sprachen die [Seed-Datei](src/data/spanish-german.json). Unter „Karten“ siehst du den ganzen Stapel. „Lernen“ zeigt jeweils eine Karte. Drehe sie um und bewerte deine Antwort, um die nächste Karte zu sehen.
+
+Neue Einträge stehen in Dateireihenfolge vorne. Bereits vorhandene Wortpaare werden übersprungen. Die App merkt sich verarbeitete IDs auch nach dem Löschen einer Karte. Bearbeitete Karten und bisherige Bewertungen bleiben erhalten. Bei Erweiterungen der Datei benötigen neue Karten jeweils eine neue, eindeutige ID.
+
 ## Karten und Lernen
 
 - **Karten** zeigt den Stapel. Die Suche findet Wörter, Übersetzungen und zusätzliche Verbformen. Bei einem doppelten Zielwort kannst du die Karte trotzdem speichern. Beim Löschen entfallen auch die zugehörigen Bewertungen.

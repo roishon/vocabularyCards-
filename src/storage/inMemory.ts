@@ -10,6 +10,7 @@ import type {
 
 // One database per test. Copy values on read and write to avoid shared mutable records.
 class InMemoryDatabase {
+  readonly seeds = new Set<string>()
   readonly cards = new Map<string, Card>()
   readonly progress: CardProgress[] = []
   readonly reviews = new Map<string, Review>()
@@ -18,6 +19,13 @@ class InMemoryDatabase {
 
 class InMemoryCardRepository implements CardRepository {
   constructor(private readonly db: InMemoryDatabase) {}
+
+  async processedSeedIds() { return [...this.db.seeds] }
+
+  async insertSeeds(additions: Card[], processedIds: string[]) {
+    for (const card of [...additions].reverse()) await this.save(card)
+    for (const id of processedIds) this.db.seeds.add(id)
+  }
 
   async get(id: string): Promise<Card | undefined> {
     return structuredClone(this.db.cards.get(id))

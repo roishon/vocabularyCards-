@@ -10,6 +10,7 @@ import type {
 } from './repositories'
 
 class VocabularyDatabase extends Dexie {
+  declare seeds: Table<{ id: string }, string>
   declare cards: Table<Card, string>
   declare progress: Table<CardProgress, [string, Direction]>
   declare reviews: Table<Review, string>
@@ -23,11 +24,30 @@ class VocabularyDatabase extends Dexie {
       reviews: 'id, cardId',
       settings: '', // The single settings object uses an external key.
     })
+    this.version(2).stores({ seeds: 'id' })
   }
 }
 
 class IndexedDbCardRepository implements CardRepository {
   constructor(private readonly db: VocabularyDatabase) {}
+
+  processedSeedIds() {
+    return this.db.seeds.toCollection().primaryKeys()
+  }
+
+  async insertSeeds(additions: Card[], processedIds: string[]) {
+    const { seeds, cards, progress } = this.db
+    await this.db.transaction('rw', seeds, cards, progress, async () => {
+      if (additions.length) {
+        await progress.toCollection().modify(entry => { entry.position += additions.length })
+        await cards.bulkAdd(additions)
+        await progress.bulkAdd(additions.flatMap((card, index) => directions.map(direction => ({
+          cardId: card.id, direction, position: index + 1, consecutiveSuccesses: 0 as const,
+        }))))
+      }
+      await seeds.bulkAdd(processedIds.map(id => ({ id })))
+    })
+  }
 
   async get(id: string): Promise<Card | undefined> {
     return this.db.cards.get(id)

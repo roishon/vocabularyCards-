@@ -1,6 +1,8 @@
 import type { Card, CardProgress, Direction, Review, Settings } from '../domain/models'
 
 export interface CardRepository {
+  processedSeedIds(): Promise<string[]>
+  insertSeeds(cards: Card[], processedIds: string[]): Promise<void>
   get(id: string): Promise<Card | undefined>
   list(): Promise<Card[]>
   save(card: Card): Promise<void>

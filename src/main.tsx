@@ -1,3 +1,5 @@
+import spanishGerman from './data/spanish-german.json'
+import type { SeedCard } from './services/seed'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Capacitor } from '@capacitor/core'
@@ -15,7 +17,7 @@ async function start() {
   const store = native ? await (await import('./storage/native')).nativeStore() : new IndexedDbRepositories()
   root.render(
     <StrictMode>
-      <App service={new SettingsService(store)} cardService={new CardService(store.cards, store.progress)}
+      <App service={new SettingsService(store, spanishGerman as SeedCard[])} cardService={new CardService(store.cards, store.progress)}
         learning={new LearningService(store)} />
     </StrictMode>,
   )
