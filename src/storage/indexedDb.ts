@@ -98,10 +98,10 @@ class IndexedDbCardProgressRepository implements CardProgressRepository {
     return this.db.progress.where('direction').equals(direction).sortBy('position')
   }
 
-  async shiftForward(direction: Direction, through: number): Promise<void> {
+  async shiftRange(direction: Direction, from: number, through: number, delta: 1 | -1): Promise<void> {
     await this.db.progress.where('direction').equals(direction)
-      .filter(entry => entry.position > 1 && entry.position <= through)
-      .modify(entry => { entry.position-- })
+      .filter(entry => entry.position >= from && entry.position <= through)
+      .modify(entry => { entry.position += delta })
   }
 
   async save(entry: CardProgress): Promise<void> {

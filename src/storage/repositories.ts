@@ -12,7 +12,7 @@ export interface CardRepository {
 export interface CardProgressRepository {
   get(cardId: string, direction: Direction): Promise<CardProgress | undefined>
   list(direction: Direction): Promise<CardProgress[]>
-  shiftForward(direction: Direction, through: number): Promise<void>
+  shiftRange(direction: Direction, from: number, through: number, delta: 1 | -1): Promise<void>
   save(progress: CardProgress): Promise<void>
 }
 

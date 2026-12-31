@@ -250,7 +250,17 @@ article, .stats dl {
   border-radius: 16px; border: 1px solid var(--border);
 }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.row > div:first-child { font-size: 1.15rem; font-weight: 600; }
+.search-status { color: var(--muted); margin-top: 12px; }
+.open-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  flex: 1 1 270px; min-width: 0; min-height: 48px; text-align: start;
+  background: transparent; color: inherit; border: 0; padding: 0;
+  font: inherit; font-size: 1.15rem; font-weight: 600; cursor: pointer;
+}
+.open-card:hover bdi { text-decoration: underline; }
+.open-label { color: var(--accent); font-size: .9rem; white-space: nowrap; }
+[dir="rtl"] .open-label span { display: inline-block; transform: scaleX(-1); }
+.matched-form { display: block; font-style: italic; }
 .row small { color: var(--muted); font-weight: 400; }
 .row .flag { width: 20px; vertical-align: middle; }
 .row .secondary { padding: 12px; }

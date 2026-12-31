@@ -159,6 +159,10 @@ export default function App({ service, cardService, learning }: {
                 onClick={() => void navigate(item)}>{t(item)}</button>)}
           </nav>}
           {page === 'library' && <Library cards={cards} service={cardService} edit={edit} busy={saving}
+            open={id => perform(async () => {
+              setCard(await learning.jumpTo(id, settings.learningDirection))
+              setPage('learn')
+            })}
             remove={id => perform(async () => {
               await cardService.remove(id)
               setCards(cards.filter(c => c.id !== id))
