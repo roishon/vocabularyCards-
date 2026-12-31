@@ -205,3 +205,46 @@ test('AK-02: Duplikat anzeigen, verwerfen, bewusst speichern und beide Sprachen 
   fireEvent.change(search, { target: { value: 'mesa' } })
   expect(screen.getAllByText('Bearbeiten')).toHaveLength(2)
 })
+
+test('AK-18: Synonyme zählen nur auf der Übersetzungsseite und bleiben editierbar', async () => {
+  const services = createServices()
+  await services.service.saveLanguages('ES', ['DE'])
+  render(<App {...services} />)
+  fireEvent.click(await screen.findByText(/Neue Karte/))
+  fireEvent.change(screen.getByLabelText('Zielwort'), { target: { value: 'gracioso' } })
+  fireEvent.change(screen.getByLabelText(/Synonyme/), { target: { value: 'cómico / chistoso / CÓMICO / ' } })
+  fireEvent.change(screen.getByLabelText('Übersetzung'), { target: { value: 'lustig / witzig' } })
+  fireEvent.click(screen.getByText('Karte speichern'))
+  const words = 'gracioso / cómico / chistoso'
+  await screen.findByText(words)
+  expect(screen.queryByLabelText(/gesuchte Zielwörter/)).toBeNull()
+  expect(await services.cardService.duplicates('Chistoso')).toHaveLength(1)
+  fireEvent.click(screen.getByLabelText('Richtung wechseln'))
+  expect((await screen.findByLabelText('3 gesuchte Zielwörter')).children).toHaveLength(3)
+  expect(screen.queryByText(words)).toBeNull()
+  fireEvent.click(screen.getByText('lustig / witzig'))
+  expect(screen.getByText(words)).toBeDefined()
+  expect(screen.queryByLabelText(/gesuchte Zielwörter/)).toBeNull()
+
+  fireEvent.click(screen.getByText('Karten'))
+  fireEvent.click(await screen.findByText('Bearbeiten'))
+  expect(screen.getByDisplayValue('gracioso')).toBeDefined()
+  fireEvent.change(screen.getByDisplayValue('cómico / chistoso'), { target: { value: '' } })
+  fireEvent.click(screen.getByText('Karte speichern'))
+  await screen.findByText('gracioso')
+  fireEvent.click(screen.getByText('Lernen'))
+  await screen.findByText('lustig / witzig')
+  expect(screen.queryByLabelText(/gesuchte Zielwörter/)).toBeNull()
+})
+
+test('Vorhandene Zielwörter mit Schrägstrich zählen unabhängig von den Verbformen', async () => {
+  const services = createServices()
+  const settings = await services.service.saveLanguages('ES', ['DE'])
+  await services.cardService.create(settings, {
+    word: 'doblar / plegar', article: '', translation: 'falten', translationArticle: '', origin: 'DE',
+    wordType: 'VERB', targetForms: ['dobla / pliega', 'dobló / plegó', 'doble / pliegue'],
+  })
+  render(<App {...services} />)
+  fireEvent.click(await screen.findByText('doblar / plegar'))
+  expect(screen.getByLabelText('2 gesuchte Zielwörter').children).toHaveLength(2)
+})

@@ -30,6 +30,18 @@ function normalize(text: string) {
   return text.normalize().trim().toLowerCase()
 }
 
+// Existing cards use slashes for alternatives. Only parse the target word,
+// never the article, translations or conjugations.
+export function targetWords(word: string) {
+  const seen = new Set<string>()
+  return word.split('/').map(value => value.trim()).filter(value => {
+    const key = normalize(value)
+    if (!key || seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
 export class CardService {
   constructor(
     private readonly cards: CardRepository,
@@ -50,7 +62,9 @@ export class CardService {
   }
 
   async duplicates(word: string, except?: string) {
-    return (await this.list()).filter(c => c.id !== except && normalize(c.targetSide.word) === normalize(word))
+    const requested = new Set(targetWords(word).map(normalize))
+    return (await this.list()).filter(c => c.id !== except &&
+      targetWords(c.targetSide.word).some(value => requested.has(normalize(value))))
   }
 
   async create(settings: Settings, input: NewCard, existing?: Card): Promise<Card> {
