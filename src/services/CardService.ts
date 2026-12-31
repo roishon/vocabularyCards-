@@ -30,6 +30,15 @@ function normalize(text: string) {
   return text.normalize().trim().toLowerCase()
 }
 
+// Treat punctuation and synonym separators as word boundaries in every script.
+function searchable(text: string) {
+  return normalize(text).replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim()
+}
+
+function startsWord(text: string, prefix: string) {
+  return (' ' + searchable(text)).includes(' ' + prefix)
+}
+
 // Existing cards use slashes for alternatives. Only parse the target word,
 // never the article, translations or conjugations.
 export function targetWords(word: string) {
@@ -56,9 +65,23 @@ export class CardService {
   list() { return this.cards.list() }
   remove(id: string) { return this.cards.remove(id) }
 
+  searchMatch(card: Card, query: string) {
+    if (!query.trim()) return { card }
+    const prefix = searchable(query)
+    if (!prefix) return
+    const sides = [card.targetSide, card.originSide]
+    // A single letter such as D should not match every German noun via its article.
+    if (sides.some(side => startsWord(prefix.includes(' ') ? phrase(side) : side.word, prefix))) {
+      return { card }
+    }
+    for (const side of sides) {
+      const form = side.verbForms?.find(value => startsWord(value, prefix))
+      if (form) return { card, form }
+    }
+  }
+
   matches(card: Card, query: string) {
-    return [card.targetSide, card.originSide].some(s =>
-      [phrase(s), ...(s.verbForms ?? [])].some(text => normalize(text).includes(normalize(query))))
+    return !!this.searchMatch(card, query)
   }
 
   async duplicates(word: string, except?: string) {

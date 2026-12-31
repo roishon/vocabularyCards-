@@ -248,3 +248,31 @@ test('Vorhandene Zielwörter mit Schrägstrich zählen unabhängig von den Verbf
   fireEvent.click(await screen.findByText('doblar / plegar'))
   expect(screen.getByLabelText('2 gesuchte Zielwörter').children).toHaveLength(2)
 })
+
+test('AK-19: Wortanfänge auf beiden Seiten, Synonyme und direkter Sprung zur Lernkarte', async () => {
+  const services = createServices()
+  const settings = await services.service.saveLanguages('ES', ['DE', 'HE'])
+  for (const [word, translation, origin] of [
+    ['doblar / plegar', 'falten', 'DE'], ['doler', 'wehtun', 'DE'],
+    ['día', 'יום', 'HE'], ['adobe', 'Lehmziegel', 'DE'],
+  ] as const) {
+    await services.cardService.create(settings, {
+      word, translation, origin, article: '', translationArticle: word === 'adobe' ? 'der' : '',
+    })
+  }
+  render(<App {...services} />)
+  fireEvent.click(await screen.findByText('Karten'))
+  const search = await screen.findByRole('searchbox')
+  for (const [value, count] of [['D', 3], ['do', 2], ['dOB', 1], ['oble', 0], ['יו', 1],
+    ['DER LEH', 1], ['pleG', 1], ['Fal', 1]] as const) {
+    fireEvent.change(search, { target: { value } })
+    expect(screen.queryAllByRole('article')).toHaveLength(count)
+  }
+  fireEvent.click(screen.getByText('falten'))
+  const flip = await screen.findByRole('button', { name: /Karte umdrehen/ })
+  expect(flip.textContent).toContain('doblar / plegar')
+  fireEvent.click(flip)
+  fireEvent.click(screen.getByText('4'))
+  await screen.findByText('adobe')
+  expect(await services.learning.history()).toHaveLength(1)
+})

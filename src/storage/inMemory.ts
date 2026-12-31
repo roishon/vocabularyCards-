@@ -74,9 +74,9 @@ class InMemoryCardProgressRepository implements CardProgressRepository {
     return structuredClone(entries.sort((a, b) => a.position - b.position))
   }
 
-  async shiftForward(direction: Direction, through: number): Promise<void> {
+  async shiftRange(direction: Direction, from: number, through: number, delta: 1 | -1): Promise<void> {
     for (const entry of this.db.progress) {
-      if (entry.direction === direction && entry.position > 1 && entry.position <= through) entry.position--
+      if (entry.direction === direction && entry.position >= from && entry.position <= through) entry.position += delta
     }
   }
 

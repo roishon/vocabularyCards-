@@ -35,7 +35,7 @@ Die Anwendung hilft beim Lernen fremdsprachiger Vokabeln. Wer eine Vokabel noch 
 | FA-07 | Der Benutzer trägt Zielwort und Übersetzung selbst ein. Die Auswahl im Dropdown „Wortart“ ist freiwillig. Der Benutzer kann die Karte ohne Angabe der Wortart speichern. Zur Auswahl stehen Nomen (Substantiv), Verb, Adjektiv, Adverb, Pronomen, Präposition, Konjunktion, Artikel und Sonstiges. |
 | FA-23 | Bei der Wortart „Verb“ enthält das Wortfeld die Grundform. Pro Kartenseite sind unabhängig voneinander bis zu drei zusätzliche Verbformen möglich, insgesamt also höchstens vier Formen einschließlich der Grundform. Der Benutzer wählt Person, Zeitform und Modus frei. Die Grundform steht oben, darunter folgt jede Zusatzform in Eingabereihenfolge auf einer eigenen Zeile. |
 | FA-08 | Beim Erstellen einer Karte mit bereits vorhandenem Zielwort zeigt die Anwendung eine Warnung und die vorhandenen Übersetzungen. Der Benutzer kann trotzdem speichern oder abbrechen. |
-| FA-09 | Die Kartenliste zeigt alle Karten. Die Suche berücksichtigt Zielwörter und Übersetzungen in sämtlichen verwendeten Orgssprachen. |
+| FA-09 | Die Kartenliste zeigt alle Karten. Die Suche filtert nach jedem Zeichen anhand von Wortanfängen auf beiden Seiten in allen Sprachen. Sie berücksichtigt Synonyme und Verbformen und ignoriert Groß- und Kleinschreibung. Ein ausgewählter Treffer öffnet die Karte zum Lernen und setzt sie in der aktiven Richtung nach vorn. |
 | FA-10 | Neue Karten stehen in beiden Spielrichtungen an erster Stelle. Änderungen gelten für beide Richtungen und erhalten die jeweilige Position, die bisherigen Bewertungen und die Statistiken. |
 | FA-11 | Erst nach ausdrücklicher Bestätigung löscht die Anwendung die Karte, ihren Lernfortschritt in beiden Richtungen und alle zugehörigen Bewertungen. Auch Statistiken für frühere Zeiträume berücksichtigen diese Bewertungen anschließend nicht mehr. Bei Abbruch bleiben alle Daten erhalten. |
 
@@ -113,6 +113,7 @@ Vor der Wiederholung erscheinen mindestens zwei andere Karten, sofern vorhanden.
 | AK-16 | Eine Karte erhält in derselben Spielrichtung die Bewertungen 1, 2, 3, 4 und 5. Die Übersicht zählt genau drei Fehlversuche für diese Karte. | FA-22 |
 | AK-17 | Für eine einzige Karte liegen heute zwei Bewertungen vor, eine 2 für Zielsprache → Orgsprache und eine 4 für die Gegenrichtung. Gemeinsam beträgt der Durchschnitt 3, gefiltert jeweils 2 oder 4. In allen drei Ansichten zählt die Karte heute einmal. | FA-21, FA-24 |
 | AK-18 | Für „falten“ erscheinen zwei Punkte, wenn „doblar / plegar“ hinterlegt ist. Für „lustig“ mit „gracioso / cómico / chistoso“ erscheinen drei. Nach dem Umdrehen sind alle Zielwörter und keine Punkte sichtbar. | FA-25 |
+| AK-19 | Die Eingabe „D“, „Do“, „dOB“ grenzt die Auswahl schrittweise ein. „doblar / plegar“ ist auch über „pleg“ und „FAL“ (falten) erreichbar. Nach der Auswahl kann der Benutzer die Karte aufdecken und bewerten. Die Gegenrichtung bleibt unverändert. | FA-09 |
 
 ## Abgrenzung und Ausblick
 

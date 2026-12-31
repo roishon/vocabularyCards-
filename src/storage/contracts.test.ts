@@ -221,6 +221,22 @@ describe.each(['SQLite', 'IndexedDB'])('%s', backend => {
     expect((await store.progress.get(card.id, directions[0]))?.position).toBe(1)
   })
 
+  test('AK-19: Direktsprung hält beide Stapel konsistent und erlaubt die nächste Bewertung', async () => {
+    const learning = new LearningService(store)
+    for (const id of ['a', 'b', 'c', 'd']) await store.cards.save({ ...card, id })
+    const reverse = await store.progress.list(directions[1])
+    await learning.rate('d', directions[0], 4)
+    const previous = await store.progress.get('d', directions[0])
+    expect((await learning.jumpTo('d', directions[0])).id).toBe('d')
+    await learning.jumpTo('d', directions[0])
+    expect(await store.progress.get('d', directions[0])).toEqual({ ...previous, position: 1 })
+    expect((await store.progress.list(directions[0])).map(p => [p.cardId, p.position]))
+      .toEqual([['d', 1], ['c', 2], ['b', 3], ['a', 4]])
+    expect(await learning.history()).toHaveLength(1)
+    expect((await learning.rate('d', directions[0], 1))?.id).toBe('c')
+    expect(await store.progress.list(directions[1])).toEqual(reverse)
+  })
+
   test('AK-10–12: Formen sind unabhängig und auf drei begrenzt', async () => {
     const service = new CardService(store.cards, store.progress)
     const settings = await new SettingsService(store).saveLanguages('ES', ['DE'])

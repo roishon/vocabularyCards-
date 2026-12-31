@@ -29,6 +29,19 @@ export class LearningService {
     })
   }
 
+  async jumpTo(cardId: string, direction: Direction) {
+    return this.store.transaction(async ({ cards, progress }) => {
+      const card = await cards.get(cardId)
+      const entry = await progress.get(cardId, direction)
+      if (!card || !entry) throw new Error('Missing card or learning progress')
+      if (entry.position > 1) {
+        await progress.shiftRange(direction, 1, entry.position - 1, 1)
+        await progress.save({ ...entry, position: 1 })
+      }
+      return card
+    })
+  }
+
   async rate(cardId: string, direction: Direction, rating: Rating) {
     return this.store.transaction(async ({ progress, reviews, cards }) => {
       const queue = await progress.list(direction)
@@ -36,7 +49,7 @@ export class LearningService {
       const reviewedAt = new Date()
       const next = nextProgress(queue[0], queue.length, rating, reviewedAt)
       await reviews.add({ id: crypto.randomUUID(), cardId, direction, rating, reviewedAt })
-      await progress.shiftForward(direction, next.position)
+      await progress.shiftRange(direction, 2, next.position, -1)
       await progress.save(next)
       return cards.get(queue[1]?.cardId ?? cardId)
     })

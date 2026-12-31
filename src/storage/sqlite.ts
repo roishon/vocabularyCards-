@@ -168,10 +168,10 @@ class SqlProgress implements CardProgressRepository {
     })
   }
 
-  async shiftForward(direction: Direction, through: number): Promise<void> {
+  async shiftRange(direction: Direction, from: number, through: number, delta: 1 | -1): Promise<void> {
     await this.run(db => db.run(
-      'UPDATE card_progress SET position=position-1 WHERE direction=? AND position BETWEEN 2 AND ?',
-      [direction, through],
+      'UPDATE card_progress SET position=position+? WHERE direction=? AND position BETWEEN ? AND ?',
+      [delta, direction, from, through],
     ))
   }
 
