@@ -91,6 +91,12 @@ class InMemoryCardProgressRepository implements CardProgressRepository {
 class InMemoryReviewRepository implements ReviewRepository {
   constructor(private readonly db: InMemoryDatabase) {}
 
+  async move(fromId: string, toId: string) {
+    for (const review of this.db.reviews.values()) {
+      if (review.cardId === fromId) review.cardId = toId
+    }
+  }
+
   async add(review: Review): Promise<void> {
     if (!this.db.cards.has(review.cardId)) throw new Error('Unbekannte Karte')
     if (this.db.reviews.has(review.id)) throw new Error('Bewertung existiert bereits')

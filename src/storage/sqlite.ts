@@ -190,6 +190,10 @@ class SqlProgress implements CardProgressRepository {
 class SqlReviews implements ReviewRepository {
   constructor(private readonly run: Run) {}
 
+  move(fromId: string, toId: string) {
+    return this.run(db => db.run('UPDATE reviews SET card_id=? WHERE card_id=?', [toId, fromId]))
+  }
+
   add(review: Review) {
     return this.run(db => db.run('INSERT INTO reviews VALUES (?,?,?,?,?)',
       [review.id, review.cardId, review.direction, review.rating, review.reviewedAt.toISOString()]))

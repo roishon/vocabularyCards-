@@ -48,10 +48,10 @@
     "originSide": { "language": "DE", "word": "schnell" }
   },
   {
-    "id": "es-de-aliviar",
+    "id": "es-de-aliviar-calmar",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "aliviar", "verbForms": ["alivia", "alivió", "alivie"] },
-    "originSide": { "language": "DE", "word": "lindern" }
+    "targetSide": { "language": "ES", "word": "aliviar / calmar", "verbForms": ["alivia / calma", "alivió / calmó", "alivie / calme"] },
+    "originSide": { "language": "DE", "word": "lindern (Schmerzen)" }
   },
   {
     "id": "es-de-arrugas",
@@ -120,16 +120,10 @@
     "originSide": { "language": "DE", "word": "ich entscheide mich für" }
   },
   {
-    "id": "es-de-enganchado",
+    "id": "es-de-enganchado-adicto",
     "wordType": "ADJECTIVE",
-    "targetSide": { "language": "ES", "word": "enganchado" },
-    "originSide": { "language": "DE", "word": "süchtig / gefesselt" }
-  },
-  {
-    "id": "es-de-adicto",
-    "wordType": "ADJECTIVE",
-    "targetSide": { "language": "ES", "word": "adicto" },
-    "originSide": { "language": "DE", "word": "abhängig / süchtig" }
+    "targetSide": { "language": "ES", "word": "enganchado / adicto" },
+    "originSide": { "language": "DE", "word": "süchtig" }
   },
   {
     "id": "es-de-aleatorio-casualmente",
@@ -162,22 +156,16 @@
     "originSide": { "language": "DE", "word": "abholen / aufsammeln" }
   },
   {
-    "id": "es-de-junta",
+    "id": "es-de-junta-reunion",
     "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "junta", "article": "la" },
-    "originSide": { "language": "DE", "word": "Sitzung / Versammlung", "article": "die" }
+    "targetSide": { "language": "ES", "word": "junta / reunión", "article": "la" },
+    "originSide": { "language": "DE", "word": "Versammlung / die Besprechung", "article": "die" }
   },
   {
-    "id": "es-de-empleo",
+    "id": "es-de-empleo-puesto-de-trabajo",
     "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "empleo", "article": "el" },
-    "originSide": { "language": "DE", "word": "Beschäftigung / Anstellung", "article": "die" }
-  },
-  {
-    "id": "es-de-puesto-de-trabajo",
-    "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "puesto de trabajo", "article": "el" },
-    "originSide": { "language": "DE", "word": "Arbeitsplatz", "article": "der" }
+    "targetSide": { "language": "ES", "word": "empleo / puesto de trabajo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Arbeitsstelle", "article": "die" }
   },
   {
     "id": "es-de-bostezar",
@@ -210,10 +198,10 @@
     "originSide": { "language": "DE", "word": "Großfamilie", "article": "die" }
   },
   {
-    "id": "es-de-plegar",
+    "id": "es-de-doblar-plegar",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "plegar", "verbForms": ["pliega", "plegó", "pliegue"] },
-    "originSide": { "language": "DE", "word": "falten / zusammenklappen" }
+    "targetSide": { "language": "ES", "word": "doblar / plegar", "verbForms": ["dobla / pliega", "dobló / plegó", "doble / pliegue"] },
+    "originSide": { "language": "DE", "word": "falten" }
   },
   {
     "id": "es-de-silla-plegable",
@@ -232,12 +220,6 @@
     "wordType": "NOUN",
     "targetSide": { "language": "ES", "word": "planeta", "article": "el" },
     "originSide": { "language": "DE", "word": "Planet", "article": "der" }
-  },
-  {
-    "id": "es-de-reunion",
-    "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "reunión", "article": "la" },
-    "originSide": { "language": "DE", "word": "Treffen / die Besprechung", "article": "das" }
   },
   {
     "id": "es-de-de-hecho",
@@ -288,10 +270,10 @@
     "originSide": { "language": "DE", "word": "Lagerfeuer / das Freudenfeuer", "article": "das" }
   },
   {
-    "id": "es-de-repugnante",
+    "id": "es-de-repugnante-asqueroso",
     "wordType": "ADJECTIVE",
-    "targetSide": { "language": "ES", "word": "repugnante" },
-    "originSide": { "language": "DE", "word": "widerlich / ekelhaft" }
+    "targetSide": { "language": "ES", "word": "repugnante / asqueroso" },
+    "originSide": { "language": "DE", "word": "ekelhaft / widerlich" }
   },
   {
     "id": "es-de-papel",
@@ -702,10 +684,10 @@
     "originSide": { "language": "DE", "word": "an die Tür klopfen" }
   },
   {
-    "id": "es-de-comprobar",
+    "id": "es-de-comprobar-chequear",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "comprobar", "verbForms": ["comprueba", "comprobó", "compruebe"] },
-    "originSide": { "language": "DE", "word": "überprüfen / feststellen" }
+    "targetSide": { "language": "ES", "word": "comprobar / chequear", "verbForms": ["comprueba / chequea", "comprobó / chequeó", "compruebe / chequee"] },
+    "originSide": { "language": "DE", "word": "überprüfen" }
   },
   {
     "id": "es-de-hongos",
@@ -756,10 +738,10 @@
     "originSide": { "language": "DE", "word": "Zigaretten", "article": "die" }
   },
   {
-    "id": "es-de-por-desgracia",
+    "id": "es-de-por-desgracia-lamentablemente",
     "wordType": "ADVERB",
-    "targetSide": { "language": "ES", "word": "por desgracia" },
-    "originSide": { "language": "DE", "word": "leider / unglücklicherweise" }
+    "targetSide": { "language": "ES", "word": "por desgracia / lamentablemente" },
+    "originSide": { "language": "DE", "word": "leider" }
   },
   {
     "id": "es-de-marearse",
@@ -906,9 +888,9 @@
     "originSide": { "language": "DE", "word": "anziehen / anlocken" }
   },
   {
-    "id": "es-de-por-otra-parte",
+    "id": "es-de-por-otra-parte-por-otro-lado",
     "wordType": "ADVERB",
-    "targetSide": { "language": "ES", "word": "por otra parte" },
+    "targetSide": { "language": "ES", "word": "por otra parte / por otro lado" },
     "originSide": { "language": "DE", "word": "andererseits" }
   },
   {
@@ -922,12 +904,6 @@
     "wordType": "ADJECTIVE",
     "targetSide": { "language": "ES", "word": "enlatado" },
     "originSide": { "language": "DE", "word": "in Dosen konserviert" }
-  },
-  {
-    "id": "es-de-calmar",
-    "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "calmar", "verbForms": ["calma", "calmó", "calme"] },
-    "originSide": { "language": "DE", "word": "beruhigen / lindern" }
   },
   {
     "id": "es-de-bendicion",
@@ -1032,10 +1008,10 @@
     "originSide": { "language": "DE", "word": "neu terminieren / umplanen" }
   },
   {
-    "id": "es-de-sepultar",
+    "id": "es-de-sepultar-enterrar",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "sepultar", "verbForms": ["sepulta", "sepultó", "sepulte"] },
-    "originSide": { "language": "DE", "word": "begraben / beerdigen" }
+    "targetSide": { "language": "ES", "word": "sepultar / enterrar", "verbForms": ["sepulta / entierra", "sepultó / enterró", "sepulte / entierre"] },
+    "originSide": { "language": "DE", "word": "begraben" }
   },
   {
     "id": "es-de-origen",
@@ -1044,10 +1020,10 @@
     "originSide": { "language": "DE", "word": "Herkunft / der Ursprung", "article": "die" }
   },
   {
-    "id": "es-de-pico",
+    "id": "es-de-el-pico-la-cumbre",
     "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "pico", "article": "el" },
-    "originSide": { "language": "DE", "word": "Gipfel / der Schnabel / die Spitze", "article": "der" }
+    "targetSide": { "language": "ES", "word": "el pico / la cumbre" },
+    "originSide": { "language": "DE", "word": "Berggipfel", "article": "der" }
   },
   {
     "id": "es-de-entereza",
@@ -1074,16 +1050,10 @@
     "originSide": { "language": "DE", "word": "unvorstellbar" }
   },
   {
-    "id": "es-de-convencer",
+    "id": "es-de-convencer-persuadir",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "convencer", "verbForms": ["convence", "convenció", "convenza"] },
+    "targetSide": { "language": "ES", "word": "convencer / persuadir", "verbForms": ["convence / persuade", "convenció / persuadió", "convenza / persuada"] },
     "originSide": { "language": "DE", "word": "überzeugen" }
-  },
-  {
-    "id": "es-de-persuadir",
-    "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "persuadir", "verbForms": ["persuade", "persuadió", "persuada"] },
-    "originSide": { "language": "DE", "word": "überreden / überzeugen" }
   },
   {
     "id": "es-de-otorgar",
@@ -1170,9 +1140,9 @@
     "originSide": { "language": "DE", "word": "Folge / die Konsequenz", "article": "die" }
   },
   {
-    "id": "es-de-tomar-en-cuenta",
+    "id": "es-de-tomar-en-cuenta-considerar",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "tomar en cuenta", "verbForms": ["toma en cuenta", "tomó en cuenta", "tome en cuenta"] },
+    "targetSide": { "language": "ES", "word": "tomar en cuenta / considerar", "verbForms": ["toma en cuenta / considera", "tomó en cuenta / consideró", "tome en cuenta / considere"] },
     "originSide": { "language": "DE", "word": "berücksichtigen" }
   },
   {
@@ -1188,16 +1158,10 @@
     "originSide": { "language": "DE", "word": "gründen" }
   },
   {
-    "id": "es-de-romper",
+    "id": "es-de-romper-quebrar",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "romper", "verbForms": ["rompe", "rompió", "rompa"] },
-    "originSide": { "language": "DE", "word": "brechen / kaputtmachen" }
-  },
-  {
-    "id": "es-de-quebrar",
-    "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "quebrar", "verbForms": ["quiebra", "quebró", "quiebre"] },
-    "originSide": { "language": "DE", "word": "zerbrechen / bankrottgehen" }
+    "targetSide": { "language": "ES", "word": "romper / quebrar", "verbForms": ["rompe / quiebra", "rompió / quebró", "rompa / quiebre"] },
+    "originSide": { "language": "DE", "word": "zerbrechen" }
   },
   {
     "id": "es-de-soplar",
@@ -1308,12 +1272,6 @@
     "originSide": { "language": "DE", "word": "bereit / gewillt" }
   },
   {
-    "id": "es-de-considerar",
-    "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "considerar", "verbForms": ["considera", "consideró", "considere"] },
-    "originSide": { "language": "DE", "word": "berücksichtigen / in Betracht ziehen" }
-  },
-  {
     "id": "es-de-dificultades",
     "wordType": "NOUN",
     "targetSide": { "language": "ES", "word": "dificultades", "article": "las" },
@@ -1330,12 +1288,6 @@
     "wordType": "NOUN",
     "targetSide": { "language": "ES", "word": "atentado terrorista", "article": "el" },
     "originSide": { "language": "DE", "word": "Terroranschlag", "article": "der" }
-  },
-  {
-    "id": "es-de-cumbre",
-    "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "cumbre", "article": "la" },
-    "originSide": { "language": "DE", "word": "Gipfel / das Gipfeltreffen", "article": "der" }
   },
   {
     "id": "es-de-ocultar",
@@ -1482,10 +1434,10 @@
     "originSide": { "language": "DE", "word": "aufbauen / reiten / montieren" }
   },
   {
-    "id": "es-de-jaleo",
+    "id": "es-de-desmadre-jaleo",
     "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "jaleo", "article": "el" },
-    "originSide": { "language": "DE", "word": "Trubel / das Durcheinander", "article": "der" }
+    "targetSide": { "language": "ES", "word": "desmadre / jaleo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Durcheinander (umgangssprachlich)", "article": "das" }
   },
   {
     "id": "es-de-cientifico",
@@ -1590,10 +1542,10 @@
     "originSide": { "language": "DE", "word": "ich sehe das genauso" }
   },
   {
-    "id": "es-de-perjudicar",
+    "id": "es-de-danar-perjudicar",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "perjudicar", "verbForms": ["perjudica", "perjudicó", "perjudique"] },
-    "originSide": { "language": "DE", "word": "schaden / benachteiligen" }
+    "targetSide": { "language": "ES", "word": "dañar / perjudicar", "verbForms": ["daña / perjudica", "dañó / perjudicó", "dañe / perjudique"] },
+    "originSide": { "language": "DE", "word": "schaden" }
   },
   {
     "id": "es-de-estar-presente",
@@ -1620,9 +1572,9 @@
     "originSide": { "language": "DE", "word": "Abwesenheit", "article": "die" }
   },
   {
-    "id": "es-de-rumor",
+    "id": "es-de-rumor-chisme",
     "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "rumor", "article": "el" },
+    "targetSide": { "language": "ES", "word": "rumor / chisme", "article": "el" },
     "originSide": { "language": "DE", "word": "Gerücht", "article": "das" }
   },
   {
@@ -1638,21 +1590,15 @@
     "originSide": { "language": "DE", "word": "schmeicheln / loben" }
   },
   {
-    "id": "es-de-piropo",
+    "id": "es-de-halago-piropo",
     "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "piropo", "article": "el" },
-    "originSide": { "language": "DE", "word": "Kompliment / der Flirtspruch", "article": "das" }
+    "targetSide": { "language": "ES", "word": "halago / piropo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Kompliment", "article": "das" }
   },
   {
-    "id": "es-de-halago",
-    "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "halago", "article": "el" },
-    "originSide": { "language": "DE", "word": "Lob / die Schmeichelei", "article": "das" }
-  },
-  {
-    "id": "es-de-suplicar",
+    "id": "es-de-suplicar-rogar",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "suplicar", "verbForms": ["suplica", "suplicó", "suplique"] },
+    "targetSide": { "language": "ES", "word": "suplicar / rogar", "verbForms": ["suplica / ruega", "suplicó / rogó", "suplique / ruegue"] },
     "originSide": { "language": "DE", "word": "flehen / inständig bitten" }
   },
   {
@@ -1668,10 +1614,10 @@
     "originSide": { "language": "DE", "word": "Held", "article": "der" }
   },
   {
-    "id": "es-de-a-todas-luces",
+    "id": "es-de-obviamente-a-todas-luces",
     "wordType": "ADVERB",
-    "targetSide": { "language": "ES", "word": "a todas luces" },
-    "originSide": { "language": "DE", "word": "offensichtlich / eindeutig" }
+    "targetSide": { "language": "ES", "word": "obviamente / a todas luces" },
+    "originSide": { "language": "DE", "word": "offensichtlich" }
   },
   {
     "id": "es-de-abusar-de",
@@ -1708,12 +1654,6 @@
     "wordType": "NOUN",
     "targetSide": { "language": "ES", "word": "escombros", "article": "los" },
     "originSide": { "language": "DE", "word": "Trümmer / der Schutt", "article": "die" }
-  },
-  {
-    "id": "es-de-enterrar",
-    "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "enterrar", "verbForms": ["entierra", "enterró", "entierre"] },
-    "originSide": { "language": "DE", "word": "begraben / vergraben" }
   },
   {
     "id": "es-de-terremoto",
@@ -1920,16 +1860,10 @@
     "originSide": { "language": "DE", "word": "Knöchel", "article": "der" }
   },
   {
-    "id": "es-de-insulso",
+    "id": "es-de-insipido-insulso-soso",
     "wordType": "ADJECTIVE",
-    "targetSide": { "language": "ES", "word": "insulso" },
-    "originSide": { "language": "DE", "word": "fade / geschmacklos / langweilig" }
-  },
-  {
-    "id": "es-de-soso",
-    "wordType": "ADJECTIVE",
-    "targetSide": { "language": "ES", "word": "soso" },
-    "originSide": { "language": "DE", "word": "fade / ungesalzen / langweilig" }
+    "targetSide": { "language": "ES", "word": "insípido / insulso / soso" },
+    "originSide": { "language": "DE", "word": "fade (Geschmack)" }
   },
   {
     "id": "es-de-alentar",
@@ -2004,22 +1938,16 @@
     "originSide": { "language": "DE", "word": "Make-up / die Schminke", "article": "das" }
   },
   {
-    "id": "es-de-cavar",
+    "id": "es-de-cavar-excavar",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "cavar", "verbForms": ["cava", "cavó", "cave"] },
+    "targetSide": { "language": "ES", "word": "cavar / excavar", "verbForms": ["cava / excava", "cavó / excavó", "cave / excave"] },
     "originSide": { "language": "DE", "word": "graben" }
   },
   {
-    "id": "es-de-excavar",
-    "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "excavar", "verbForms": ["excava", "excavó", "excave"] },
-    "originSide": { "language": "DE", "word": "ausgraben / ausschachten" }
-  },
-  {
-    "id": "es-de-afin",
+    "id": "es-de-parecido-semejante-similar-afin",
     "wordType": "ADJECTIVE",
-    "targetSide": { "language": "ES", "word": "afín" },
-    "originSide": { "language": "DE", "word": "ähnlich / verwandt" }
+    "targetSide": { "language": "ES", "word": "parecido / semejante / similar / afín" },
+    "originSide": { "language": "DE", "word": "ähnlich" }
   },
   {
     "id": "es-de-criterio",
@@ -2028,9 +1956,9 @@
     "originSide": { "language": "DE", "word": "Kriterium / das Urteilsvermögen", "article": "das" }
   },
   {
-    "id": "es-de-proponer",
+    "id": "es-de-proponer-sugerir",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "proponer", "verbForms": ["propone", "propuso", "proponga"] },
+    "targetSide": { "language": "ES", "word": "proponer / sugerir", "verbForms": ["propone / sugiere", "propuso / sugirió", "proponga / sugiera"] },
     "originSide": { "language": "DE", "word": "vorschlagen" }
   },
   {
@@ -2256,16 +2184,10 @@
     "originSide": { "language": "DE", "word": "diszipliniert" }
   },
   {
-    "id": "es-de-aparato",
+    "id": "es-de-aparato-dispositivo",
     "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "aparato", "article": "el" },
-    "originSide": { "language": "DE", "word": "Gerät / der Apparat", "article": "das" }
-  },
-  {
-    "id": "es-de-dispositivo",
-    "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "dispositivo", "article": "el" },
-    "originSide": { "language": "DE", "word": "Gerät / die Vorrichtung", "article": "das" }
+    "targetSide": { "language": "ES", "word": "aparato / dispositivo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Gerät", "article": "das" }
   },
   {
     "id": "es-de-maquina",
@@ -2322,9 +2244,9 @@
     "originSide": { "language": "DE", "word": "Wie oft? / In welchen Abständen?" }
   },
   {
-    "id": "es-de-exagerar",
+    "id": "es-de-exagerar-magnificar",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "exagerar", "verbForms": ["exagera", "exageró", "exagere"] },
+    "targetSide": { "language": "ES", "word": "exagerar / magnificar", "verbForms": ["exagera / magnifica", "exageró / magnificó", "exagere / magnifique"] },
     "originSide": { "language": "DE", "word": "übertreiben" }
   },
   {
@@ -2340,22 +2262,16 @@
     "originSide": { "language": "DE", "word": "Zeit verschwenden" }
   },
   {
-    "id": "es-de-mesero",
+    "id": "es-de-mesero-camarero",
     "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "mesero", "article": "el" },
-    "originSide": { "language": "DE", "word": "Kellner (Lateinamerika)", "article": "der" }
+    "targetSide": { "language": "ES", "word": "mesero / camarero", "article": "el" },
+    "originSide": { "language": "DE", "word": "Kellner", "article": "der" }
   },
   {
-    "id": "es-de-camarero",
-    "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "camarero", "article": "el" },
-    "originSide": { "language": "DE", "word": "Kellner (Spanien)", "article": "der" }
-  },
-  {
-    "id": "es-de-sustituir",
+    "id": "es-de-sustituir-reemplazar",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "sustituir", "verbForms": ["sustituye", "sustituyó", "sustituya"] },
-    "originSide": { "language": "DE", "word": "ersetzen / vertreten" }
+    "targetSide": { "language": "ES", "word": "sustituir / reemplazar", "verbForms": ["sustituye / reemplaza", "sustituyó / reemplazó", "sustituya / reemplace"] },
+    "originSide": { "language": "DE", "word": "ersetzen" }
   },
   {
     "id": "es-de-contador",
@@ -2418,12 +2334,6 @@
     "originSide": { "language": "DE", "word": "einbeziehen / verwickeln" }
   },
   {
-    "id": "es-de-lamentablemente",
-    "wordType": "ADVERB",
-    "targetSide": { "language": "ES", "word": "lamentablemente" },
-    "originSide": { "language": "DE", "word": "leider / bedauerlicherweise" }
-  },
-  {
     "id": "es-de-ambito",
     "wordType": "NOUN",
     "targetSide": { "language": "ES", "word": "ámbito", "article": "el" },
@@ -2460,10 +2370,10 @@
     "originSide": { "language": "DE", "word": "abziehen / subtrahieren" }
   },
   {
-    "id": "es-de-fingir",
+    "id": "es-de-fingir-aparentar",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "fingir", "verbForms": ["finge", "fingió", "finja"] },
-    "originSide": { "language": "DE", "word": "vortäuschen / so tun, als ob" }
+    "targetSide": { "language": "ES", "word": "fingir / aparentar", "verbForms": ["finge / aparenta", "fingió / aparentó", "finja / aparente"] },
+    "originSide": { "language": "DE", "word": "vortäuschen" }
   },
   {
     "id": "es-de-calido",
@@ -2568,10 +2478,10 @@
     "originSide": { "language": "DE", "word": "im Voraus / frühzeitig" }
   },
   {
-    "id": "es-de-renta",
+    "id": "es-de-la-renta-el-alquiler",
     "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "renta", "article": "la" },
-    "originSide": { "language": "DE", "word": "Miete / das Einkommen", "article": "die" }
+    "targetSide": { "language": "ES", "word": "la renta / el alquiler" },
+    "originSide": { "language": "DE", "word": "Miete (Wohnung)", "article": "die" }
   },
   {
     "id": "es-de-emprendimiento",
@@ -2586,10 +2496,10 @@
     "originSide": { "language": "DE", "word": "Ersparnisse", "article": "die" }
   },
   {
-    "id": "es-de-retiro",
+    "id": "es-de-el-retiro-la-jubilacion",
     "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "retiro", "article": "el" },
-    "originSide": { "language": "DE", "word": "Rückzug / der Ruhestand / die Geldabhebung", "article": "der" }
+    "targetSide": { "language": "ES", "word": "el retiro / la jubilación" },
+    "originSide": { "language": "DE", "word": "Ruhestand", "article": "der" }
   },
   {
     "id": "es-de-afectado",
@@ -2610,10 +2520,10 @@
     "originSide": { "language": "DE", "word": "kritisieren" }
   },
   {
-    "id": "es-de-agarrar",
+    "id": "es-de-agarrar-capturar",
     "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "agarrar", "verbForms": ["agarra", "agarró", "agarre"] },
-    "originSide": { "language": "DE", "word": "greifen / packen / festhalten" }
+    "targetSide": { "language": "ES", "word": "agarrar / capturar", "verbForms": ["agarra / captura", "agarró / capturó", "agarre / capture"] },
+    "originSide": { "language": "DE", "word": "fangen (jemanden)" }
   },
   {
     "id": "es-de-esceptico",
@@ -2632,12 +2542,6 @@
     "wordType": "VERB",
     "targetSide": { "language": "ES", "word": "sacrificar", "verbForms": ["sacrifica", "sacrificó", "sacrifique"] },
     "originSide": { "language": "DE", "word": "opfern" }
-  },
-  {
-    "id": "es-de-desmadre",
-    "wordType": "NOUN",
-    "targetSide": { "language": "ES", "word": "desmadre", "article": "el" },
-    "originSide": { "language": "DE", "word": "Chaos / das Durcheinander (umgangssprachlich)", "article": "das" }
   },
   {
     "id": "es-de-tragedia",
@@ -2694,12 +2598,6 @@
     "originSide": { "language": "DE", "word": "Zahl / die Ziffer", "article": "die" }
   },
   {
-    "id": "es-de-sugerir",
-    "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "sugerir", "verbForms": ["sugiere", "sugirió", "sugiera"] },
-    "originSide": { "language": "DE", "word": "vorschlagen / andeuten" }
-  },
-  {
     "id": "es-de-pero-no-manches",
     "wordType": "OTHER",
     "targetSide": { "language": "ES", "word": "¡Pero no manches!" },
@@ -2752,12 +2650,6 @@
     "wordType": "NOUN",
     "targetSide": { "language": "ES", "word": "cierre", "article": "el" },
     "originSide": { "language": "DE", "word": "Schließung / der Abschluss", "article": "die" }
-  },
-  {
-    "id": "es-de-capturar",
-    "wordType": "VERB",
-    "targetSide": { "language": "ES", "word": "capturar", "verbForms": ["captura", "capturó", "capture"] },
-    "originSide": { "language": "DE", "word": "fangen / festnehmen / erfassen" }
   },
   {
     "id": "es-de-desfile",
@@ -2890,5 +2782,2543 @@
     "wordType": "OTHER",
     "targetSide": { "language": "ES", "word": "va de la mano" },
     "originSide": { "language": "DE", "word": "geht Hand in Hand" }
+  },
+  {
+    "id": "es-de-asumir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "asumir", "verbForms": ["asume", "asumió", "asuma"] },
+    "originSide": { "language": "DE", "word": "übernehmen / annehmen" }
+  },
+  {
+    "id": "es-de-signo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "signo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Zeichen", "article": "das" }
+  },
+  {
+    "id": "es-de-menton",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "mentón", "article": "el" },
+    "originSide": { "language": "DE", "word": "Kinn", "article": "das" }
+  },
+  {
+    "id": "es-de-congelarse",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "congelarse", "verbForms": ["se congela", "se congeló", "se congele"] },
+    "originSide": { "language": "DE", "word": "einfrieren / erstarren" }
+  },
+  {
+    "id": "es-de-habilidad",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "habilidad", "article": "la" },
+    "originSide": { "language": "DE", "word": "Fähigkeit / die Geschicklichkeit", "article": "die" }
+  },
+  {
+    "id": "es-de-apariencia",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "apariencia", "article": "la" },
+    "originSide": { "language": "DE", "word": "Aussehen / der Anschein", "article": "das" }
+  },
+  {
+    "id": "es-de-inyectar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "inyectar", "verbForms": ["inyecta", "inyectó", "inyecte"] },
+    "originSide": { "language": "DE", "word": "spritzen / injizieren" }
+  },
+  {
+    "id": "es-de-aguja",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "aguja", "article": "la" },
+    "originSide": { "language": "DE", "word": "Nadel", "article": "die" }
+  },
+  {
+    "id": "es-de-registro",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "registro", "article": "el" },
+    "originSide": { "language": "DE", "word": "Register / die Aufzeichnung", "article": "das" }
+  },
+  {
+    "id": "es-de-registrar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "registrar", "verbForms": ["registra", "registró", "registre"] },
+    "originSide": { "language": "DE", "word": "registrieren / erfassen / durchsuchen" }
+  },
+  {
+    "id": "es-de-sonrisa",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "sonrisa", "article": "la" },
+    "originSide": { "language": "DE", "word": "Lächeln", "article": "das" }
+  },
+  {
+    "id": "es-de-surgir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "surgir", "verbForms": ["surge", "surgió", "surja"] },
+    "originSide": { "language": "DE", "word": "entstehen / auftauchen" }
+  },
+  {
+    "id": "es-de-surgimiento",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "surgimiento", "article": "el" },
+    "originSide": { "language": "DE", "word": "Entstehung / das Aufkommen", "article": "die" }
+  },
+  {
+    "id": "es-de-amenaza",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "amenaza", "article": "la" },
+    "originSide": { "language": "DE", "word": "Drohung / die Bedrohung", "article": "die" }
+  },
+  {
+    "id": "es-de-amenazar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "amenazar", "verbForms": ["amenaza", "amenazó", "amenace"] },
+    "originSide": { "language": "DE", "word": "drohen / bedrohen" }
+  },
+  {
+    "id": "es-de-invertir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "invertir", "verbForms": ["invierte", "invirtió", "invierta"] },
+    "originSide": { "language": "DE", "word": "investieren / umkehren" }
+  },
+  {
+    "id": "es-de-mediante",
+    "wordType": "PREPOSITION",
+    "targetSide": { "language": "ES", "word": "mediante" },
+    "originSide": { "language": "DE", "word": "mittels / durch" }
+  },
+  {
+    "id": "es-de-inteligencia-artificial",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "inteligencia artificial", "article": "la" },
+    "originSide": { "language": "DE", "word": "künstliche Intelligenz", "article": "die" }
+  },
+  {
+    "id": "es-de-frustrante",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "frustrante" },
+    "originSide": { "language": "DE", "word": "frustrierend" }
+  },
+  {
+    "id": "es-de-frustrado",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "frustrado" },
+    "originSide": { "language": "DE", "word": "frustriert" }
+  },
+  {
+    "id": "es-de-expresar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "expresar", "verbForms": ["expresa", "expresó", "exprese"] },
+    "originSide": { "language": "DE", "word": "ausdrücken / äußern" }
+  },
+  {
+    "id": "es-de-butaca",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "butaca", "article": "la" },
+    "originSide": { "language": "DE", "word": "Sessel / der Kinositz", "article": "der" }
+  },
+  {
+    "id": "es-de-oriente-medio",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "Oriente Medio" },
+    "originSide": { "language": "DE", "word": "Nahe Osten", "article": "der" }
+  },
+  {
+    "id": "es-de-mamiferos",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "mamíferos", "article": "los" },
+    "originSide": { "language": "DE", "word": "Säugetiere", "article": "die" }
+  },
+  {
+    "id": "es-de-malentendido",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "malentendido", "article": "el" },
+    "originSide": { "language": "DE", "word": "Missverständnis", "article": "das" }
+  },
+  {
+    "id": "es-de-morder",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "morder", "verbForms": ["muerde", "mordió", "muerda"] },
+    "originSide": { "language": "DE", "word": "beißen" }
+  },
+  {
+    "id": "es-de-picar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "picar", "verbForms": ["pica", "picó", "pique"] },
+    "originSide": { "language": "DE", "word": "stechen / picken / jucken" }
+  },
+  {
+    "id": "es-de-expectativa",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "expectativa", "article": "la" },
+    "originSide": { "language": "DE", "word": "Erwartung", "article": "die" }
+  },
+  {
+    "id": "es-de-lograr",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "lograr", "verbForms": ["logra", "logró", "logre"] },
+    "originSide": { "language": "DE", "word": "erreichen / schaffen" }
+  },
+  {
+    "id": "es-de-ajustar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "ajustar", "verbForms": ["ajusta", "ajustó", "ajuste"] },
+    "originSide": { "language": "DE", "word": "anpassen / einstellen / festziehen" }
+  },
+  {
+    "id": "es-de-estoy-a-favor",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "estoy a favor" },
+    "originSide": { "language": "DE", "word": "ich bin dafür" }
+  },
+  {
+    "id": "es-de-estoy-en-contra",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "estoy en contra" },
+    "originSide": { "language": "DE", "word": "ich bin dagegen" }
+  },
+  {
+    "id": "es-de-calefactor",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "calefactor", "article": "el" },
+    "originSide": { "language": "DE", "word": "Heizgerät", "article": "das" }
+  },
+  {
+    "id": "es-de-calefaccion",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "calefacción", "article": "la" },
+    "originSide": { "language": "DE", "word": "Heizung", "article": "die" }
+  },
+  {
+    "id": "es-de-grabar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "grabar", "verbForms": ["graba", "grabó", "grabe"] },
+    "originSide": { "language": "DE", "word": "aufnehmen / aufzeichnen / gravieren" }
+  },
+  {
+    "id": "es-de-laboral",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "laboral" },
+    "originSide": { "language": "DE", "word": "beruflich / arbeitsbezogen" }
+  },
+  {
+    "id": "es-de-burro",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "burro", "article": "el" },
+    "originSide": { "language": "DE", "word": "Esel", "article": "der" }
+  },
+  {
+    "id": "es-de-pato",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "pato", "article": "el" },
+    "originSide": { "language": "DE", "word": "Ente", "article": "die" }
+  },
+  {
+    "id": "es-de-cisne",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cisne", "article": "el" },
+    "originSide": { "language": "DE", "word": "Schwan", "article": "der" }
+  },
+  {
+    "id": "es-de-casco",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "casco", "article": "el" },
+    "originSide": { "language": "DE", "word": "Helm", "article": "der" }
+  },
+  {
+    "id": "es-de-prestamo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "préstamo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Darlehen / der Kredit", "article": "das" }
+  },
+  {
+    "id": "es-de-himno",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "himno", "article": "el" },
+    "originSide": { "language": "DE", "word": "Hymne", "article": "die" }
+  },
+  {
+    "id": "es-de-retirar-dinero",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "retirar dinero", "verbForms": ["retira dinero", "retiró dinero", "retire dinero"] },
+    "originSide": { "language": "DE", "word": "Geld abheben" }
+  },
+  {
+    "id": "es-de-coles",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "coles", "article": "las" },
+    "originSide": { "language": "DE", "word": "Kohlköpfe / die Kohlsorten", "article": "die" }
+  },
+  {
+    "id": "es-de-zanahoria",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "zanahoria", "article": "la" },
+    "originSide": { "language": "DE", "word": "Karotte", "article": "die" }
+  },
+  {
+    "id": "es-de-berenjena",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "berenjena", "article": "la" },
+    "originSide": { "language": "DE", "word": "Aubergine", "article": "die" }
+  },
+  {
+    "id": "es-de-tiburon",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "tiburón", "article": "el" },
+    "originSide": { "language": "DE", "word": "Hai", "article": "der" }
+  },
+  {
+    "id": "es-de-chucrut",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "chucrut", "article": "el" },
+    "originSide": { "language": "DE", "word": "Sauerkraut", "article": "das" }
+  },
+  {
+    "id": "es-de-broncear",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "broncear", "verbForms": ["broncea", "bronceó", "broncee"] },
+    "originSide": { "language": "DE", "word": "bräunen" }
+  },
+  {
+    "id": "es-de-mechero-encendedor",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "mechero / encendedor", "article": "el" },
+    "originSide": { "language": "DE", "word": "Feuerzeug", "article": "das" }
+  },
+  {
+    "id": "es-de-el-cerro-la-colina",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "el cerro / la colina" },
+    "originSide": { "language": "DE", "word": "Hügel", "article": "der" }
+  },
+  {
+    "id": "es-de-pastor",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "pastor", "article": "el" },
+    "originSide": { "language": "DE", "word": "Hirte / der Pastor", "article": "der" }
+  },
+  {
+    "id": "es-de-rugoso",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "rugoso" },
+    "originSide": { "language": "DE", "word": "rau / runzelig" }
+  },
+  {
+    "id": "es-de-liso",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "liso" },
+    "originSide": { "language": "DE", "word": "glatt" }
+  },
+  {
+    "id": "es-de-despedir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "despedir", "verbForms": ["despide", "despidió", "despida"] },
+    "originSide": { "language": "DE", "word": "verabschieden / entlassen" }
+  },
+  {
+    "id": "es-de-senalizar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "señalizar", "verbForms": ["señaliza", "señalizó", "señalice"] },
+    "originSide": { "language": "DE", "word": "kennzeichnen / ausschildern" }
+  },
+  {
+    "id": "es-de-envenenada",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "envenenada" },
+    "originSide": { "language": "DE", "word": "vergiftet" }
+  },
+  {
+    "id": "es-de-pulmones",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "pulmones", "article": "los" },
+    "originSide": { "language": "DE", "word": "Lungen", "article": "die" }
+  },
+  {
+    "id": "es-de-entre-mas",
+    "wordType": "CONJUNCTION",
+    "targetSide": { "language": "ES", "word": "entre más" },
+    "originSide": { "language": "DE", "word": "je mehr (Lateinamerika)" }
+  },
+  {
+    "id": "es-de-mensual",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "mensual" },
+    "originSide": { "language": "DE", "word": "monatlich" }
+  },
+  {
+    "id": "es-de-mejilla",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "mejilla", "article": "la" },
+    "originSide": { "language": "DE", "word": "Wange", "article": "die" }
+  },
+  {
+    "id": "es-de-amigable",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "amigable" },
+    "originSide": { "language": "DE", "word": "freundlich / sympathisch" }
+  },
+  {
+    "id": "es-de-rascar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "rascar", "verbForms": ["rasca", "rascó", "rasque"] },
+    "originSide": { "language": "DE", "word": "kratzen" }
+  },
+  {
+    "id": "es-de-acariciar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "acariciar", "verbForms": ["acaricia", "acarició", "acaricie"] },
+    "originSide": { "language": "DE", "word": "streicheln" }
+  },
+  {
+    "id": "es-de-gracioso-comico-chistoso-divertido",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "gracioso / cómico / chistoso / divertido" },
+    "originSide": { "language": "DE", "word": "lustig" }
+  },
+  {
+    "id": "es-de-desilusionado",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "desilusionado" },
+    "originSide": { "language": "DE", "word": "enttäuscht / ernüchtert" }
+  },
+  {
+    "id": "es-de-rizos",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "rizos", "article": "los" },
+    "originSide": { "language": "DE", "word": "Locken", "article": "die" }
+  },
+  {
+    "id": "es-de-rizado",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "rizado" },
+    "originSide": { "language": "DE", "word": "lockig" }
+  },
+  {
+    "id": "es-de-pelo-liso",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "pelo liso", "article": "el" },
+    "originSide": { "language": "DE", "word": "glatte Haar", "article": "das" }
+  },
+  {
+    "id": "es-de-germenes",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "gérmenes", "article": "los" },
+    "originSide": { "language": "DE", "word": "Keime", "article": "die" }
+  },
+  {
+    "id": "es-de-venta",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "venta", "article": "la" },
+    "originSide": { "language": "DE", "word": "Verkauf", "article": "der" }
+  },
+  {
+    "id": "es-de-violar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "violar", "verbForms": ["viola", "violó", "viole"] },
+    "originSide": { "language": "DE", "word": "vergewaltigen / verletzen (ein Gesetz)" }
+  },
+  {
+    "id": "es-de-violacion",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "violación", "article": "la" },
+    "originSide": { "language": "DE", "word": "Vergewaltigung / die Verletzung (einer Vorschrift)", "article": "die" }
+  },
+  {
+    "id": "es-de-atun",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "atún", "article": "el" },
+    "originSide": { "language": "DE", "word": "Thunfisch", "article": "der" }
+  },
+  {
+    "id": "es-de-estoy-jodido",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "estoy jodido" },
+    "originSide": { "language": "DE", "word": "ich bin am Arsch (vulgär)" }
+  },
+  {
+    "id": "es-de-oso",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "oso", "article": "el" },
+    "originSide": { "language": "DE", "word": "Bär", "article": "der" }
+  },
+  {
+    "id": "es-de-serio",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "serio" },
+    "originSide": { "language": "DE", "word": "ernst / seriös" }
+  },
+  {
+    "id": "es-de-recuperar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "recuperar", "verbForms": ["recupera", "recuperó", "recupere"] },
+    "originSide": { "language": "DE", "word": "zurückgewinnen / wiederherstellen" }
+  },
+  {
+    "id": "es-de-cenar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "cenar", "verbForms": ["cena", "cenó", "cene"] },
+    "originSide": { "language": "DE", "word": "zu Abend essen" }
+  },
+  {
+    "id": "es-de-buho",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "búho", "article": "el" },
+    "originSide": { "language": "DE", "word": "Eule / der Uhu", "article": "die" }
+  },
+  {
+    "id": "es-de-ala",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "ala", "article": "el" },
+    "originSide": { "language": "DE", "word": "Flügel", "article": "der" }
+  },
+  {
+    "id": "es-de-falta",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "falta", "article": "la" },
+    "originSide": { "language": "DE", "word": "Mangel / das Fehlen / das Foul", "article": "der" }
+  },
+  {
+    "id": "es-de-cargoso",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "cargoso" },
+    "originSide": { "language": "DE", "word": "lästig / aufdringlich" }
+  },
+  {
+    "id": "es-de-herido",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "herido" },
+    "originSide": { "language": "DE", "word": "verletzt / verwundet" }
+  },
+  {
+    "id": "es-de-adivinar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "adivinar", "verbForms": ["adivina", "adivinó", "adivine"] },
+    "originSide": { "language": "DE", "word": "erraten / vorhersagen" }
+  },
+  {
+    "id": "es-de-agujero",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "agujero", "article": "el" },
+    "originSide": { "language": "DE", "word": "Loch", "article": "das" }
+  },
+  {
+    "id": "es-de-pollo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "pollo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Huhn / das Hähnchen", "article": "das" }
+  },
+  {
+    "id": "es-de-pendejo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "pendejo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Idiot / der Depp (vulgär)", "article": "der" }
+  },
+  {
+    "id": "es-de-resfriar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "resfriar", "verbForms": ["resfría", "resfrió", "resfríe"] },
+    "originSide": { "language": "DE", "word": "abkühlen / kalt machen" }
+  },
+  {
+    "id": "es-de-sosten",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "sostén", "article": "el" },
+    "originSide": { "language": "DE", "word": "BH / die Stütze", "article": "der" }
+  },
+  {
+    "id": "es-de-venganza",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "venganza", "article": "la" },
+    "originSide": { "language": "DE", "word": "Rache", "article": "die" }
+  },
+  {
+    "id": "es-de-delito",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "delito", "article": "el" },
+    "originSide": { "language": "DE", "word": "Straftat / das Vergehen", "article": "die" }
+  },
+  {
+    "id": "es-de-grueso",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "grueso" },
+    "originSide": { "language": "DE", "word": "dick / grob" }
+  },
+  {
+    "id": "es-de-carcel-prision",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cárcel / prisión", "article": "la" },
+    "originSide": { "language": "DE", "word": "Gefängnis", "article": "das" }
+  },
+  {
+    "id": "es-de-tuberia",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "tubería", "article": "la" },
+    "originSide": { "language": "DE", "word": "Rohrleitung", "article": "die" }
+  },
+  {
+    "id": "es-de-plomero",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "plomero", "article": "el" },
+    "originSide": { "language": "DE", "word": "Klempner / der Installateur", "article": "der" }
+  },
+  {
+    "id": "es-de-galleta",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "galleta", "article": "la" },
+    "originSide": { "language": "DE", "word": "Keks", "article": "der" }
+  },
+  {
+    "id": "es-de-descuento",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "descuento", "article": "el" },
+    "originSide": { "language": "DE", "word": "Rabatt", "article": "der" }
+  },
+  {
+    "id": "es-de-oler",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "oler", "verbForms": ["huele", "olió", "huela"] },
+    "originSide": { "language": "DE", "word": "riechen" }
+  },
+  {
+    "id": "es-de-olor",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "olor", "article": "el" },
+    "originSide": { "language": "DE", "word": "Geruch", "article": "der" }
+  },
+  {
+    "id": "es-de-entre-comillas",
+    "wordType": "ADVERB",
+    "targetSide": { "language": "ES", "word": "entre comillas" },
+    "originSide": { "language": "DE", "word": "in Anführungszeichen" }
+  },
+  {
+    "id": "es-de-tapa",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "tapa", "article": "la" },
+    "originSide": { "language": "DE", "word": "Deckel / der Verschluss", "article": "der" }
+  },
+  {
+    "id": "es-de-regatear",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "regatear", "verbForms": ["regatea", "regateó", "regatee"] },
+    "originSide": { "language": "DE", "word": "feilschen / handeln" }
+  },
+  {
+    "id": "es-de-ganga",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "ganga", "article": "la" },
+    "originSide": { "language": "DE", "word": "Schnäppchen", "article": "das" }
+  },
+  {
+    "id": "es-de-estar-consciente",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "estar consciente", "verbForms": ["está consciente", "estuvo consciente", "esté consciente"] },
+    "originSide": { "language": "DE", "word": "bei Bewusstsein sein" }
+  },
+  {
+    "id": "es-de-aprovechar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "aprovechar", "verbForms": ["aprovecha", "aprovechó", "aproveche"] },
+    "originSide": { "language": "DE", "word": "nutzen / ausnutzen" }
+  },
+  {
+    "id": "es-de-mear",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "mear", "verbForms": ["mea", "meó", "mee"] },
+    "originSide": { "language": "DE", "word": "pinkeln (vulgär)" }
+  },
+  {
+    "id": "es-de-cagar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "cagar", "verbForms": ["caga", "cagó", "cague"] },
+    "originSide": { "language": "DE", "word": "scheißen (vulgär)" }
+  },
+  {
+    "id": "es-de-desvestirse",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "desvestirse", "verbForms": ["se desviste", "se desvistió", "se desvista"] },
+    "originSide": { "language": "DE", "word": "sich ausziehen" }
+  },
+  {
+    "id": "es-de-escupir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "escupir", "verbForms": ["escupe", "escupió", "escupa"] },
+    "originSide": { "language": "DE", "word": "spucken" }
+  },
+  {
+    "id": "es-de-cascara",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cáscara", "article": "la" },
+    "originSide": { "language": "DE", "word": "Schale", "article": "die" }
+  },
+  {
+    "id": "es-de-muneca",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "muñeca", "article": "la" },
+    "originSide": { "language": "DE", "word": "Handgelenk / die Puppe", "article": "das" }
+  },
+  {
+    "id": "es-de-percha",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "percha", "article": "la" },
+    "originSide": { "language": "DE", "word": "Kleiderbügel", "article": "der" }
+  },
+  {
+    "id": "es-de-caseta",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "caseta", "article": "la" },
+    "originSide": { "language": "DE", "word": "kleine Hütte / das Häuschen", "article": "die" }
+  },
+  {
+    "id": "es-de-recibo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "recibo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Quittung", "article": "die" }
+  },
+  {
+    "id": "es-de-un-monton-de",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "un montón de" },
+    "originSide": { "language": "DE", "word": "eine Menge / jede Menge" }
+  },
+  {
+    "id": "es-de-el-rumbo-la-direccion",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "el rumbo / la dirección" },
+    "originSide": { "language": "DE", "word": "Richtung (Weg)", "article": "die" }
+  },
+  {
+    "id": "es-de-linea",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "línea", "article": "la" },
+    "originSide": { "language": "DE", "word": "Linie / die Zeile", "article": "die" }
+  },
+  {
+    "id": "es-de-entrenamiento",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "entrenamiento", "article": "el" },
+    "originSide": { "language": "DE", "word": "Training", "article": "das" }
+  },
+  {
+    "id": "es-de-orar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "orar", "verbForms": ["ora", "oró", "ore"] },
+    "originSide": { "language": "DE", "word": "beten" }
+  },
+  {
+    "id": "es-de-tijeras",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "tijeras", "article": "las" },
+    "originSide": { "language": "DE", "word": "Schere", "article": "die" }
+  },
+  {
+    "id": "es-de-vista",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "vista", "article": "la" },
+    "originSide": { "language": "DE", "word": "Aussicht / das Sehvermögen", "article": "die" }
+  },
+  {
+    "id": "es-de-cancelar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "cancelar", "verbForms": ["cancela", "canceló", "cancele"] },
+    "originSide": { "language": "DE", "word": "stornieren / absagen" }
+  },
+  {
+    "id": "es-de-huespedes",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "huéspedes", "article": "los" },
+    "originSide": { "language": "DE", "word": "Gäste", "article": "die" }
+  },
+  {
+    "id": "es-de-azotea",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "azotea", "article": "la" },
+    "originSide": { "language": "DE", "word": "Dachterrasse / das Flachdach", "article": "die" }
+  },
+  {
+    "id": "es-de-terraza",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "terraza", "article": "la" },
+    "originSide": { "language": "DE", "word": "Terrasse", "article": "die" }
+  },
+  {
+    "id": "es-de-disponible",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "disponible" },
+    "originSide": { "language": "DE", "word": "verfügbar" }
+  },
+  {
+    "id": "es-de-frazada",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "frazada", "article": "la" },
+    "originSide": { "language": "DE", "word": "Decke / die Wolldecke", "article": "die" }
+  },
+  {
+    "id": "es-de-cubrecama",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cubrecama", "article": "el" },
+    "originSide": { "language": "DE", "word": "Tagesdecke", "article": "die" }
+  },
+  {
+    "id": "es-de-persiana",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "persiana", "article": "la" },
+    "originSide": { "language": "DE", "word": "Jalousie / der Rollladen", "article": "die" }
+  },
+  {
+    "id": "es-de-tina",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "tina", "article": "la" },
+    "originSide": { "language": "DE", "word": "Badewanne", "article": "die" }
+  },
+  {
+    "id": "es-de-papel-higienico",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "papel higiénico", "article": "el" },
+    "originSide": { "language": "DE", "word": "Toilettenpapier", "article": "das" }
+  },
+  {
+    "id": "es-de-factura",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "factura", "article": "la" },
+    "originSide": { "language": "DE", "word": "Rechnung", "article": "die" }
+  },
+  {
+    "id": "es-de-marcar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "marcar", "verbForms": ["marca", "marcó", "marque"] },
+    "originSide": { "language": "DE", "word": "markieren / wählen (Telefonnummer)" }
+  },
+  {
+    "id": "es-de-describir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "describir", "verbForms": ["describe", "describió", "describa"] },
+    "originSide": { "language": "DE", "word": "beschreiben" }
+  },
+  {
+    "id": "es-de-publicar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "publicar", "verbForms": ["publica", "publicó", "publique"] },
+    "originSide": { "language": "DE", "word": "veröffentlichen" }
+  },
+  {
+    "id": "es-de-carta",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "carta", "article": "la" },
+    "originSide": { "language": "DE", "word": "Brief / die Speisekarte", "article": "der" }
+  },
+  {
+    "id": "es-de-pasajero",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "pasajero", "article": "el" },
+    "originSide": { "language": "DE", "word": "Passagier / der Fahrgast", "article": "der" }
+  },
+  {
+    "id": "es-de-horario",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "horario", "article": "el" },
+    "originSide": { "language": "DE", "word": "Zeitplan / der Fahrplan / die Öffnungszeiten", "article": "der" }
+  },
+  {
+    "id": "es-de-datos-personales",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "datos personales", "article": "los" },
+    "originSide": { "language": "DE", "word": "persönlichen Daten", "article": "die" }
+  },
+  {
+    "id": "es-de-cuarto",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cuarto", "article": "el" },
+    "originSide": { "language": "DE", "word": "Zimmer / das Viertel", "article": "das" }
+  },
+  {
+    "id": "es-de-cargo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cargo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Amt / die Position / die Gebühr", "article": "das" }
+  },
+  {
+    "id": "es-de-sabana",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "sábana", "article": "la" },
+    "originSide": { "language": "DE", "word": "Bettlaken", "article": "das" }
+  },
+  {
+    "id": "es-de-grifo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "grifo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Wasserhahn", "article": "der" }
+  },
+  {
+    "id": "es-de-champu",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "champú", "article": "el" },
+    "originSide": { "language": "DE", "word": "Shampoo", "article": "das" }
+  },
+  {
+    "id": "es-de-vestibulo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "vestíbulo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Eingangshalle / das Foyer", "article": "die" }
+  },
+  {
+    "id": "es-de-aprender-de-memoria",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "aprender de memoria", "verbForms": ["aprende de memoria", "aprendió de memoria", "aprenda de memoria"] },
+    "originSide": { "language": "DE", "word": "auswendig lernen" }
+  },
+  {
+    "id": "es-de-cordero",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cordero", "article": "el" },
+    "originSide": { "language": "DE", "word": "Lamm", "article": "das" }
+  },
+  {
+    "id": "es-de-artesanal",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "artesanal" },
+    "originSide": { "language": "DE", "word": "handwerklich / handgemacht" }
+  },
+  {
+    "id": "es-de-gratinado",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "gratinado" },
+    "originSide": { "language": "DE", "word": "überbacken / gratiniert" }
+  },
+  {
+    "id": "es-de-cubito-de-hielo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cubito de hielo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Eiswürfel", "article": "der" }
+  },
+  {
+    "id": "es-de-ahumada",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "ahumada" },
+    "originSide": { "language": "DE", "word": "geräuchert" }
+  },
+  {
+    "id": "es-de-cereza",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cereza", "article": "la" },
+    "originSide": { "language": "DE", "word": "Kirsche", "article": "die" }
+  },
+  {
+    "id": "es-de-pantalla",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "pantalla", "article": "la" },
+    "originSide": { "language": "DE", "word": "Bildschirm / die Leinwand", "article": "der" }
+  },
+  {
+    "id": "es-de-aburrido",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "aburrido" },
+    "originSide": { "language": "DE", "word": "langweilig / gelangweilt" }
+  },
+  {
+    "id": "es-de-calzador",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "calzador", "article": "el" },
+    "originSide": { "language": "DE", "word": "Schuhlöffel", "article": "der" }
+  },
+  {
+    "id": "es-de-fecha-limite",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "fecha límite", "article": "la" },
+    "originSide": { "language": "DE", "word": "Frist / der Abgabetermin", "article": "die" }
+  },
+  {
+    "id": "es-de-sobrino",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "sobrino", "article": "el" },
+    "originSide": { "language": "DE", "word": "Neffe", "article": "der" }
+  },
+  {
+    "id": "es-de-borracho",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "borracho" },
+    "originSide": { "language": "DE", "word": "betrunken" }
+  },
+  {
+    "id": "es-de-por-un-lado",
+    "wordType": "ADVERB",
+    "targetSide": { "language": "ES", "word": "por un lado" },
+    "originSide": { "language": "DE", "word": "einerseits" }
+  },
+  {
+    "id": "es-de-rutina-matutina",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "rutina matutina", "article": "la" },
+    "originSide": { "language": "DE", "word": "Morgenroutine", "article": "die" }
+  },
+  {
+    "id": "es-de-imagen",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "imagen", "article": "la" },
+    "originSide": { "language": "DE", "word": "Bild / das Erscheinungsbild", "article": "das" }
+  },
+  {
+    "id": "es-de-batalla-lucha",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "batalla / lucha", "article": "la" },
+    "originSide": { "language": "DE", "word": "Kampf", "article": "der" }
+  },
+  {
+    "id": "es-de-asegurar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "asegurar", "verbForms": ["asegura", "aseguró", "asegure"] },
+    "originSide": { "language": "DE", "word": "versichern / sicherstellen" }
+  },
+  {
+    "id": "es-de-al-cabo",
+    "wordType": "ADVERB",
+    "targetSide": { "language": "ES", "word": "al cabo" },
+    "originSide": { "language": "DE", "word": "schließlich / am Ende" }
+  },
+  {
+    "id": "es-de-alejado",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "alejado" },
+    "originSide": { "language": "DE", "word": "entfernt / abgelegen" }
+  },
+  {
+    "id": "es-de-riesgos",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "riesgos", "article": "los" },
+    "originSide": { "language": "DE", "word": "Risiken", "article": "die" }
+  },
+  {
+    "id": "es-de-barba",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "barba", "article": "la" },
+    "originSide": { "language": "DE", "word": "Bart", "article": "der" }
+  },
+  {
+    "id": "es-de-bigote",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "bigote", "article": "el" },
+    "originSide": { "language": "DE", "word": "Schnurrbart", "article": "der" }
+  },
+  {
+    "id": "es-de-el-sol-sale",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "el sol sale" },
+    "originSide": { "language": "DE", "word": "die Sonne geht auf" }
+  },
+  {
+    "id": "es-de-el-sol-se-pone",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "el sol se pone" },
+    "originSide": { "language": "DE", "word": "die Sonne geht unter" }
+  },
+  {
+    "id": "es-de-rayas",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "rayas", "article": "las" },
+    "originSide": { "language": "DE", "word": "Streifen / die Striche", "article": "die" }
+  },
+  {
+    "id": "es-de-capitulo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "capítulo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Kapitel", "article": "das" }
+  },
+  {
+    "id": "es-de-fijo",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "fijo" },
+    "originSide": { "language": "DE", "word": "fest / dauerhaft" }
+  },
+  {
+    "id": "es-de-yogur",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "yogur", "article": "el" },
+    "originSide": { "language": "DE", "word": "Joghurt", "article": "der" }
+  },
+  {
+    "id": "es-de-servilleta",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "servilleta", "article": "la" },
+    "originSide": { "language": "DE", "word": "Serviette", "article": "die" }
+  },
+  {
+    "id": "es-de-copiar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "copiar", "verbForms": ["copia", "copió", "copie"] },
+    "originSide": { "language": "DE", "word": "kopieren / abschreiben" }
+  },
+  {
+    "id": "es-de-porton",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "portón", "article": "el" },
+    "originSide": { "language": "DE", "word": "große Tor / das Hoftor", "article": "das" }
+  },
+  {
+    "id": "es-de-cerdo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cerdo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Schwein", "article": "das" }
+  },
+  {
+    "id": "es-de-flaco-delgado",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "flaco / delgado" },
+    "originSide": { "language": "DE", "word": "dünn (Körperbau)" }
+  },
+  {
+    "id": "es-de-distraer",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "distraer", "verbForms": ["distrae", "distrajo", "distraiga"] },
+    "originSide": { "language": "DE", "word": "ablenken / unterhalten" }
+  },
+  {
+    "id": "es-de-abejas",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "abejas", "article": "las" },
+    "originSide": { "language": "DE", "word": "Bienen", "article": "die" }
+  },
+  {
+    "id": "es-de-de-promedio",
+    "wordType": "ADVERB",
+    "targetSide": { "language": "ES", "word": "de promedio" },
+    "originSide": { "language": "DE", "word": "im Durchschnitt" }
+  },
+  {
+    "id": "es-de-bromear",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "bromear", "verbForms": ["bromea", "bromeó", "bromee"] },
+    "originSide": { "language": "DE", "word": "scherzen / Witze machen" }
+  },
+  {
+    "id": "es-de-tronco",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "tronco", "article": "el" },
+    "originSide": { "language": "DE", "word": "Baumstamm / der Rumpf", "article": "der" }
+  },
+  {
+    "id": "es-de-pincel",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "pincel", "article": "el" },
+    "originSide": { "language": "DE", "word": "Pinsel", "article": "der" }
+  },
+  {
+    "id": "es-de-hombro",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "hombro", "article": "el" },
+    "originSide": { "language": "DE", "word": "Schulter", "article": "die" }
+  },
+  {
+    "id": "es-de-adiccion",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "adicción", "article": "la" },
+    "originSide": { "language": "DE", "word": "Sucht / die Abhängigkeit", "article": "die" }
+  },
+  {
+    "id": "es-de-la-rabia-la-furia-el-enojo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "la rabia / la furia / el enojo" },
+    "originSide": { "language": "DE", "word": "Wut", "article": "die" }
+  },
+  {
+    "id": "es-de-avisar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "avisar", "verbForms": ["avisa", "avisó", "avise"] },
+    "originSide": { "language": "DE", "word": "Bescheid geben / benachrichtigen" }
+  },
+  {
+    "id": "es-de-advertir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "advertir", "verbForms": ["advierte", "advirtió", "advierta"] },
+    "originSide": { "language": "DE", "word": "warnen / bemerken" }
+  },
+  {
+    "id": "es-de-la-vivienda-el-piso",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "la vivienda / el piso" },
+    "originSide": { "language": "DE", "word": "Wohnung", "article": "die" }
+  },
+  {
+    "id": "es-de-alza-de-precios",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "alza de precios", "article": "el" },
+    "originSide": { "language": "DE", "word": "Preisanstieg", "article": "der" }
+  },
+  {
+    "id": "es-de-lazos-familiares",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "lazos familiares", "article": "los" },
+    "originSide": { "language": "DE", "word": "familiären Bindungen", "article": "die" }
+  },
+  {
+    "id": "es-de-parcharse",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "parcharse", "verbForms": ["se parcha", "se parchó", "se parche"] },
+    "originSide": { "language": "DE", "word": "abhängen / gemütlich Zeit verbringen (Kolumbien)" }
+  },
+  {
+    "id": "es-de-sorprenderse",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "sorprenderse", "verbForms": ["se sorprende", "se sorprendió", "se sorprenda"] },
+    "originSide": { "language": "DE", "word": "überrascht sein / sich wundern" }
+  },
+  {
+    "id": "es-de-plato-hondo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "plato hondo", "article": "el" },
+    "originSide": { "language": "DE", "word": "tiefe Teller / der Suppenteller", "article": "der" }
+  },
+  {
+    "id": "es-de-maldecir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "maldecir", "verbForms": ["maldice", "maldijo", "maldiga"] },
+    "originSide": { "language": "DE", "word": "verfluchen / fluchen" }
+  },
+  {
+    "id": "es-de-desencanto",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "desencanto", "article": "el" },
+    "originSide": { "language": "DE", "word": "Enttäuschung / die Ernüchterung", "article": "die" }
+  },
+  {
+    "id": "es-de-ofender-insultar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "ofender / insultar", "verbForms": ["ofende / insulta", "ofendió / insultó", "ofenda / insulte"] },
+    "originSide": { "language": "DE", "word": "beleidigen" }
+  },
+  {
+    "id": "es-de-averiguar-indagar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "averiguar / indagar", "verbForms": ["averigua / indaga", "averiguó / indagó", "averigüe / indague"] },
+    "originSide": { "language": "DE", "word": "ermitteln / nachforschen" }
+  },
+  {
+    "id": "es-de-aplicar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "aplicar", "verbForms": ["aplica", "aplicó", "aplique"] },
+    "originSide": { "language": "DE", "word": "anwenden / auftragen" }
+  },
+  {
+    "id": "es-de-descubrir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "descubrir", "verbForms": ["descubre", "descubrió", "descubra"] },
+    "originSide": { "language": "DE", "word": "entdecken / aufdecken" }
+  },
+  {
+    "id": "es-de-aclarar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "aclarar", "verbForms": ["aclara", "aclaró", "aclare"] },
+    "originSide": { "language": "DE", "word": "klären / aufhellen" }
+  },
+  {
+    "id": "es-de-tendencia",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "tendencia", "article": "la" },
+    "originSide": { "language": "DE", "word": "Tendenz / der Trend", "article": "die" }
+  },
+  {
+    "id": "es-de-mitad",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "mitad", "article": "la" },
+    "originSide": { "language": "DE", "word": "Hälfte", "article": "die" }
+  },
+  {
+    "id": "es-de-recargar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "recargar", "verbForms": ["recarga", "recargó", "recargue"] },
+    "originSide": { "language": "DE", "word": "aufladen / nachladen" }
+  },
+  {
+    "id": "es-de-barbacoa",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "barbacoa", "article": "la" },
+    "originSide": { "language": "DE", "word": "Grill / das Grillfest", "article": "der" }
+  },
+  {
+    "id": "es-de-concurso",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "concurso", "article": "el" },
+    "originSide": { "language": "DE", "word": "Wettbewerb", "article": "der" }
+  },
+  {
+    "id": "es-de-tengo-sueno",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "tengo sueño" },
+    "originSide": { "language": "DE", "word": "ich bin müde / ich bin schläfrig" }
+  },
+  {
+    "id": "es-de-etapa",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "etapa", "article": "la" },
+    "originSide": { "language": "DE", "word": "Phase / die Etappe", "article": "die" }
+  },
+  {
+    "id": "es-de-enemigo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "enemigo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Feind", "article": "der" }
+  },
+  {
+    "id": "es-de-mandar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "mandar", "verbForms": ["manda", "mandó", "mande"] },
+    "originSide": { "language": "DE", "word": "schicken / befehlen" }
+  },
+  {
+    "id": "es-de-arruncharse",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "arruncharse", "verbForms": ["se arruncha", "se arrunchó", "se arrunche"] },
+    "originSide": { "language": "DE", "word": "sich einkuscheln / sich zum Schlafen zusammenrollen (Kolumbien)" }
+  },
+  {
+    "id": "es-de-unas",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "uñas", "article": "las" },
+    "originSide": { "language": "DE", "word": "Nägel / die Fingernägel", "article": "die" }
+  },
+  {
+    "id": "es-de-timbre",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "timbre", "article": "el" },
+    "originSide": { "language": "DE", "word": "Klingel / der Klang", "article": "die" }
+  },
+  {
+    "id": "es-de-demorarse",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "demorarse", "verbForms": ["se demora", "se demoró", "se demore"] },
+    "originSide": { "language": "DE", "word": "sich verspäten / lange brauchen" }
+  },
+  {
+    "id": "es-de-crudo",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "crudo" },
+    "originSide": { "language": "DE", "word": "roh / ungekocht" }
+  },
+  {
+    "id": "es-de-salado",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "salado" },
+    "originSide": { "language": "DE", "word": "salzig" }
+  },
+  {
+    "id": "es-de-vinculo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "vínculo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Verbindung / die Bindung", "article": "die" }
+  },
+  {
+    "id": "es-de-leer",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "leer", "verbForms": ["lee", "leyó", "lea"] },
+    "originSide": { "language": "DE", "word": "lesen" }
+  },
+  {
+    "id": "es-de-echar-chisme",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "echar chisme", "verbForms": ["echa chisme", "echó chisme", "eche chisme"] },
+    "originSide": { "language": "DE", "word": "tratschen / klatschen" }
+  },
+  {
+    "id": "es-de-en-la-tierra",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "en la tierra" },
+    "originSide": { "language": "DE", "word": "auf der Erde / auf dem Boden" }
+  },
+  {
+    "id": "es-de-cualquiera",
+    "wordType": "PRONOUN",
+    "targetSide": { "language": "ES", "word": "cualquiera" },
+    "originSide": { "language": "DE", "word": "irgendeiner / jeder Beliebige" }
+  },
+  {
+    "id": "es-de-tiene-sentido",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "tiene sentido" },
+    "originSide": { "language": "DE", "word": "das ergibt Sinn" }
+  },
+  {
+    "id": "es-de-encajar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "encajar", "verbForms": ["encaja", "encajó", "encaje"] },
+    "originSide": { "language": "DE", "word": "hineinpassen / zusammenpassen" }
+  },
+  {
+    "id": "es-de-envidiar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "envidiar", "verbForms": ["envidia", "envidió", "envidie"] },
+    "originSide": { "language": "DE", "word": "beneiden" }
+  },
+  {
+    "id": "es-de-juntar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "juntar", "verbForms": ["junta", "juntó", "junte"] },
+    "originSide": { "language": "DE", "word": "sammeln / zusammenbringen" }
+  },
+  {
+    "id": "es-de-bufanda",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "bufanda", "article": "la" },
+    "originSide": { "language": "DE", "word": "Schal", "article": "der" }
+  },
+  {
+    "id": "es-de-satisfecho",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "satisfecho" },
+    "originSide": { "language": "DE", "word": "zufrieden / satt" }
+  },
+  {
+    "id": "es-de-sensato",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "sensato" },
+    "originSide": { "language": "DE", "word": "vernünftig / besonnen" }
+  },
+  {
+    "id": "es-de-vago",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "vago" },
+    "originSide": { "language": "DE", "word": "faul / unklar / vage" }
+  },
+  {
+    "id": "es-de-maduro",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "maduro" },
+    "originSide": { "language": "DE", "word": "reif" }
+  },
+  {
+    "id": "es-de-inocente",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "inocente" },
+    "originSide": { "language": "DE", "word": "unschuldig / naiv" }
+  },
+  {
+    "id": "es-de-culpable",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "culpable" },
+    "originSide": { "language": "DE", "word": "schuldig" }
+  },
+  {
+    "id": "es-de-edad-media",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "Edad Media", "article": "la" },
+    "originSide": { "language": "DE", "word": "Mittelalter", "article": "das" }
+  },
+  {
+    "id": "es-de-agrio",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "agrio" },
+    "originSide": { "language": "DE", "word": "sauer / säuerlich" }
+  },
+  {
+    "id": "es-de-posterior",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "posterior" },
+    "originSide": { "language": "DE", "word": "später / nachfolgend / hinterer" }
+  },
+  {
+    "id": "es-de-anterior",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "anterior" },
+    "originSide": { "language": "DE", "word": "vorherig / früher / vorderer" }
+  },
+  {
+    "id": "es-de-borroso",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "borroso" },
+    "originSide": { "language": "DE", "word": "verschwommen / unscharf" }
+  },
+  {
+    "id": "es-de-vinagre",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "vinagre", "article": "el" },
+    "originSide": { "language": "DE", "word": "Essig", "article": "der" }
+  },
+  {
+    "id": "es-de-genero",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "género", "article": "el" },
+    "originSide": { "language": "DE", "word": "Geschlecht / die Gattung / das Genre", "article": "das" }
+  },
+  {
+    "id": "es-de-liebre",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "liebre", "article": "la" },
+    "originSide": { "language": "DE", "word": "Hase", "article": "der" }
+  },
+  {
+    "id": "es-de-apuntes",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "apuntes", "article": "los" },
+    "originSide": { "language": "DE", "word": "Notizen / die Mitschriften", "article": "die" }
+  },
+  {
+    "id": "es-de-banador",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "bañador", "article": "el" },
+    "originSide": { "language": "DE", "word": "Badehose / der Badeanzug", "article": "die" }
+  },
+  {
+    "id": "es-de-torcido",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "torcido" },
+    "originSide": { "language": "DE", "word": "schief / verdreht / krumm" }
+  },
+  {
+    "id": "es-de-puntual",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "puntual" },
+    "originSide": { "language": "DE", "word": "pünktlich" }
+  },
+  {
+    "id": "es-de-ruidoso",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "ruidoso" },
+    "originSide": { "language": "DE", "word": "laut / lärmend" }
+  },
+  {
+    "id": "es-de-silencioso",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "silencioso" },
+    "originSide": { "language": "DE", "word": "leise / still" }
+  },
+  {
+    "id": "es-de-sabroso",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "sabroso" },
+    "originSide": { "language": "DE", "word": "lecker / schmackhaft" }
+  },
+  {
+    "id": "es-de-saludable",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "saludable" },
+    "originSide": { "language": "DE", "word": "gesund" }
+  },
+  {
+    "id": "es-de-salvaje",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "salvaje" },
+    "originSide": { "language": "DE", "word": "wild" }
+  },
+  {
+    "id": "es-de-cola",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cola", "article": "la" },
+    "originSide": { "language": "DE", "word": "Schwanz / die Warteschlange / der Klebstoff", "article": "der" }
+  },
+  {
+    "id": "es-de-escuela",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "escuela", "article": "la" },
+    "originSide": { "language": "DE", "word": "Schule", "article": "die" }
+  },
+  {
+    "id": "es-de-lamer",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "lamer", "verbForms": ["lame", "lamió", "lama"] },
+    "originSide": { "language": "DE", "word": "lecken" }
+  },
+  {
+    "id": "es-de-chupar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "chupar", "verbForms": ["chupa", "chupó", "chupe"] },
+    "originSide": { "language": "DE", "word": "saugen / lutschen" }
+  },
+  {
+    "id": "es-de-patinar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "patinar", "verbForms": ["patina", "patinó", "patine"] },
+    "originSide": { "language": "DE", "word": "Schlittschuh laufen / skaten / ausrutschen" }
+  },
+  {
+    "id": "es-de-educado",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "educado" },
+    "originSide": { "language": "DE", "word": "höflich / gut erzogen" }
+  },
+  {
+    "id": "es-de-maleducado",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "maleducado" },
+    "originSide": { "language": "DE", "word": "unhöflich / schlecht erzogen" }
+  },
+  {
+    "id": "es-de-hacer-reir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "hacer reír", "verbForms": ["hace reír", "hizo reír", "haga reír"] },
+    "originSide": { "language": "DE", "word": "zum Lachen bringen" }
+  },
+  {
+    "id": "es-de-redondo",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "redondo" },
+    "originSide": { "language": "DE", "word": "rund" }
+  },
+  {
+    "id": "es-de-cuadrado",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "cuadrado" },
+    "originSide": { "language": "DE", "word": "quadratisch" }
+  },
+  {
+    "id": "es-de-egoista",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "egoísta" },
+    "originSide": { "language": "DE", "word": "egoistisch" }
+  },
+  {
+    "id": "es-de-colorido",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "colorido" },
+    "originSide": { "language": "DE", "word": "bunt / farbenfroh" }
+  },
+  {
+    "id": "es-de-taburete",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "taburete", "article": "el" },
+    "originSide": { "language": "DE", "word": "Hocker", "article": "der" }
+  },
+  {
+    "id": "es-de-jabon",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "jabón", "article": "el" },
+    "originSide": { "language": "DE", "word": "Seife", "article": "die" }
+  },
+  {
+    "id": "es-de-tonto",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "tonto" },
+    "originSide": { "language": "DE", "word": "dumm / albern" }
+  },
+  {
+    "id": "es-de-atropellar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "atropellar", "verbForms": ["atropella", "atropelló", "atropelle"] },
+    "originSide": { "language": "DE", "word": "überfahren / anfahren" }
+  },
+  {
+    "id": "es-de-calvo",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "calvo" },
+    "originSide": { "language": "DE", "word": "kahl / glatzköpfig" }
+  },
+  {
+    "id": "es-de-jubilar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "jubilar", "verbForms": ["jubila", "jubiló", "jubile"] },
+    "originSide": { "language": "DE", "word": "in den Ruhestand versetzen" }
+  },
+  {
+    "id": "es-de-jubilarse",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "jubilarse", "verbForms": ["se jubila", "se jubiló", "se jubile"] },
+    "originSide": { "language": "DE", "word": "in Rente gehen" }
+  },
+  {
+    "id": "es-de-extrano",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "extraño" },
+    "originSide": { "language": "DE", "word": "seltsam / fremd" }
+  },
+  {
+    "id": "es-de-sapo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "sapo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Kröte", "article": "die" }
+  },
+  {
+    "id": "es-de-monte",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "monte", "article": "el" },
+    "originSide": { "language": "DE", "word": "Berg / die Anhöhe", "article": "der" }
+  },
+  {
+    "id": "es-de-enfadar-enojar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "enfadar / enojar", "verbForms": ["enfada / enoja", "enfadó / enojó", "enfade / enoje"] },
+    "originSide": { "language": "DE", "word": "verärgern / wütend machen" }
+  },
+  {
+    "id": "es-de-rincon",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "rincón", "article": "el" },
+    "originSide": { "language": "DE", "word": "Ecke / der Winkel", "article": "die" }
+  },
+  {
+    "id": "es-de-harto",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "harto" },
+    "originSide": { "language": "DE", "word": "satt / überdrüssig" }
+  },
+  {
+    "id": "es-de-rutinario",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "rutinario" },
+    "originSide": { "language": "DE", "word": "routinemäßig / alltäglich" }
+  },
+  {
+    "id": "es-de-jarron",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "jarrón", "article": "el" },
+    "originSide": { "language": "DE", "word": "Vase", "article": "die" }
+  },
+  {
+    "id": "es-de-barandilla",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "barandilla", "article": "la" },
+    "originSide": { "language": "DE", "word": "Geländer", "article": "das" }
+  },
+  {
+    "id": "es-de-apoyarse-en",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "apoyarse en", "verbForms": ["se apoya en", "se apoyó en", "se apoye en"] },
+    "originSide": { "language": "DE", "word": "sich stützen auf / sich verlassen auf" }
+  },
+  {
+    "id": "es-de-coser",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "coser", "verbForms": ["cose", "cosió", "cosa"] },
+    "originSide": { "language": "DE", "word": "nähen" }
+  },
+  {
+    "id": "es-de-oraciones",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "oraciones", "article": "las" },
+    "originSide": { "language": "DE", "word": "Sätze / die Gebete", "article": "die" }
+  },
+  {
+    "id": "es-de-trotar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "trotar", "verbForms": ["trota", "trotó", "trote"] },
+    "originSide": { "language": "DE", "word": "joggen / traben" }
+  },
+  {
+    "id": "es-de-deseosa",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "deseosa" },
+    "originSide": { "language": "DE", "word": "begierig / erwartungsvoll" }
+  },
+  {
+    "id": "es-de-estantes",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "estantes", "article": "los" },
+    "originSide": { "language": "DE", "word": "Regale / die Regalböden", "article": "die" }
+  },
+  {
+    "id": "es-de-a-largo-plazo",
+    "wordType": "ADVERB",
+    "targetSide": { "language": "ES", "word": "a largo plazo" },
+    "originSide": { "language": "DE", "word": "langfristig" }
+  },
+  {
+    "id": "es-de-incognito",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "incógnito" },
+    "originSide": { "language": "DE", "word": "unbekannt / inkognito" }
+  },
+  {
+    "id": "es-de-infraestructura",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "infraestructura", "article": "la" },
+    "originSide": { "language": "DE", "word": "Infrastruktur", "article": "die" }
+  },
+  {
+    "id": "es-de-me-alegro",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "me alegro" },
+    "originSide": { "language": "DE", "word": "ich freue mich" }
+  },
+  {
+    "id": "es-de-emocionarse",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "emocionarse", "verbForms": ["se emociona", "se emocionó", "se emocione"] },
+    "originSide": { "language": "DE", "word": "gerührt sein / sich begeistern" }
+  },
+  {
+    "id": "es-de-abrumador",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "abrumador" },
+    "originSide": { "language": "DE", "word": "überwältigend / erdrückend" }
+  },
+  {
+    "id": "es-de-impotente",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "impotente" },
+    "originSide": { "language": "DE", "word": "machtlos / hilflos / impotent" }
+  },
+  {
+    "id": "es-de-vale-la-pena",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "vale la pena" },
+    "originSide": { "language": "DE", "word": "es lohnt sich" }
+  },
+  {
+    "id": "es-de-estornudos",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "estornudos", "article": "los" },
+    "originSide": { "language": "DE", "word": "Nieser", "article": "die" }
+  },
+  {
+    "id": "es-de-pandilla",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "pandilla", "article": "la" },
+    "originSide": { "language": "DE", "word": "Bande / die Clique", "article": "die" }
+  },
+  {
+    "id": "es-de-aprobacion",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "aprobación", "article": "la" },
+    "originSide": { "language": "DE", "word": "Zustimmung / die Genehmigung", "article": "die" }
+  },
+  {
+    "id": "es-de-atreverse",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "atreverse", "verbForms": ["se atreve", "se atrevió", "se atreva"] },
+    "originSide": { "language": "DE", "word": "sich trauen / wagen" }
+  },
+  {
+    "id": "es-de-avispa",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "avispa", "article": "la" },
+    "originSide": { "language": "DE", "word": "Wespe", "article": "die" }
+  },
+  {
+    "id": "es-de-inventar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "inventar", "verbForms": ["inventa", "inventó", "invente"] },
+    "originSide": { "language": "DE", "word": "erfinden" }
+  },
+  {
+    "id": "es-de-incertidumbre",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "incertidumbre", "article": "la" },
+    "originSide": { "language": "DE", "word": "Ungewissheit / die Unsicherheit", "article": "die" }
+  },
+  {
+    "id": "es-de-rigidez",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "rigidez", "article": "la" },
+    "originSide": { "language": "DE", "word": "Steifheit / die Starrheit", "article": "die" }
+  },
+  {
+    "id": "es-de-entorno",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "entorno", "article": "el" },
+    "originSide": { "language": "DE", "word": "Umgebung / das Umfeld", "article": "die" }
+  },
+  {
+    "id": "es-de-vidrio",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "vidrio", "article": "el" },
+    "originSide": { "language": "DE", "word": "Glas (Material)", "article": "das" }
+  },
+  {
+    "id": "es-de-disparar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "disparar", "verbForms": ["dispara", "disparó", "dispare"] },
+    "originSide": { "language": "DE", "word": "schießen / abfeuern" }
+  },
+  {
+    "id": "es-de-pistola",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "pistola", "article": "la" },
+    "originSide": { "language": "DE", "word": "Pistole", "article": "die" }
+  },
+  {
+    "id": "es-de-secuestrar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "secuestrar", "verbForms": ["secuestra", "secuestró", "secuestre"] },
+    "originSide": { "language": "DE", "word": "entführen" }
+  },
+  {
+    "id": "es-de-secuestro",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "secuestro", "article": "el" },
+    "originSide": { "language": "DE", "word": "Entführung", "article": "die" }
+  },
+  {
+    "id": "es-de-respecto-al-asunto",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "respecto al asunto" },
+    "originSide": { "language": "DE", "word": "bezüglich der Angelegenheit" }
+  },
+  {
+    "id": "es-de-acoso",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "acoso", "article": "el" },
+    "originSide": { "language": "DE", "word": "Belästigung / das Mobbing", "article": "die" }
+  },
+  {
+    "id": "es-de-dentro-de-todo",
+    "wordType": "ADVERB",
+    "targetSide": { "language": "ES", "word": "dentro de todo" },
+    "originSide": { "language": "DE", "word": "alles in allem" }
+  },
+  {
+    "id": "es-de-sobrevivir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "sobrevivir", "verbForms": ["sobrevive", "sobrevivió", "sobreviva"] },
+    "originSide": { "language": "DE", "word": "überleben" }
+  },
+  {
+    "id": "es-de-crucero",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "crucero", "article": "el" },
+    "originSide": { "language": "DE", "word": "Kreuzfahrt / der Kreuzer", "article": "die" }
+  },
+  {
+    "id": "es-de-gastar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "gastar", "verbForms": ["gasta", "gastó", "gaste"] },
+    "originSide": { "language": "DE", "word": "ausgeben / verbrauchen" }
+  },
+  {
+    "id": "es-de-semaforo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "semáforo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Ampel", "article": "die" }
+  },
+  {
+    "id": "es-de-amplio",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "amplio" },
+    "originSide": { "language": "DE", "word": "breit / geräumig / umfangreich" }
+  },
+  {
+    "id": "es-de-aguila",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "águila", "article": "el" },
+    "originSide": { "language": "DE", "word": "Adler", "article": "der" }
+  },
+  {
+    "id": "es-de-autopista",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "autopista", "article": "la" },
+    "originSide": { "language": "DE", "word": "Autobahn", "article": "die" }
+  },
+  {
+    "id": "es-de-sed-de-algo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "sed de algo", "article": "la" },
+    "originSide": { "language": "DE", "word": "Durst nach etwas / das Verlangen nach etwas", "article": "der" }
+  },
+  {
+    "id": "es-de-manga",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "manga", "article": "la" },
+    "originSide": { "language": "DE", "word": "Ärmel", "article": "der" }
+  },
+  {
+    "id": "es-de-voltear",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "voltear", "verbForms": ["voltea", "volteó", "voltee"] },
+    "originSide": { "language": "DE", "word": "umdrehen / wenden" }
+  },
+  {
+    "id": "es-de-jugoso",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "jugoso" },
+    "originSide": { "language": "DE", "word": "saftig" }
+  },
+  {
+    "id": "es-de-asunto",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "asunto", "article": "el" },
+    "originSide": { "language": "DE", "word": "Angelegenheit / das Thema", "article": "die" }
+  },
+  {
+    "id": "es-de-obra",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "obra", "article": "la" },
+    "originSide": { "language": "DE", "word": "Werk / das Bauwerk / das Theaterstück", "article": "das" }
+  },
+  {
+    "id": "es-de-desamor",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "desamor", "article": "el" },
+    "originSide": { "language": "DE", "word": "Liebeskummer / die fehlende Liebe", "article": "der" }
+  },
+  {
+    "id": "es-de-sumergirse",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "sumergirse", "verbForms": ["se sumerge", "se sumergió", "se sumerja"] },
+    "originSide": { "language": "DE", "word": "eintauchen / untertauchen" }
+  },
+  {
+    "id": "es-de-suceso",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "suceso", "article": "el" },
+    "originSide": { "language": "DE", "word": "Ereignis / der Vorfall", "article": "das" }
+  },
+  {
+    "id": "es-de-cerradura",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cerradura", "article": "la" },
+    "originSide": { "language": "DE", "word": "Türschloss", "article": "das" }
+  },
+  {
+    "id": "es-de-imperdible",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "imperdible" },
+    "originSide": { "language": "DE", "word": "sehenswert / nicht zu verpassen" }
+  },
+  {
+    "id": "es-de-mocos",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "mocos", "article": "los" },
+    "originSide": { "language": "DE", "word": "Nasenschleim / der Rotz", "article": "der" }
+  },
+  {
+    "id": "es-de-dirigirse-a",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "dirigirse a", "verbForms": ["se dirige a", "se dirigió a", "se dirija a"] },
+    "originSide": { "language": "DE", "word": "sich wenden an / sich begeben nach" }
+  },
+  {
+    "id": "es-de-rumorear",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "rumorear", "verbForms": ["rumorea", "rumoreó", "rumoree"] },
+    "originSide": { "language": "DE", "word": "Gerüchte verbreiten / munkeln" }
+  },
+  {
+    "id": "es-de-ruptura",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "ruptura", "article": "la" },
+    "originSide": { "language": "DE", "word": "Bruch / die Trennung", "article": "der" }
+  },
+  {
+    "id": "es-de-vecindario",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "vecindario", "article": "el" },
+    "originSide": { "language": "DE", "word": "Nachbarschaft", "article": "die" }
+  },
+  {
+    "id": "es-de-barrera",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "barrera", "article": "la" },
+    "originSide": { "language": "DE", "word": "Barriere / die Schranke", "article": "die" }
+  },
+  {
+    "id": "es-de-acento",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "acento", "article": "el" },
+    "originSide": { "language": "DE", "word": "Akzent / die Betonung", "article": "der" }
+  },
+  {
+    "id": "es-de-mani",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "maní", "article": "el" },
+    "originSide": { "language": "DE", "word": "Erdnuss", "article": "die" }
+  },
+  {
+    "id": "es-de-insectos",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "insectos", "article": "los" },
+    "originSide": { "language": "DE", "word": "Insekten", "article": "die" }
+  },
+  {
+    "id": "es-de-hormigas",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "hormigas", "article": "las" },
+    "originSide": { "language": "DE", "word": "Ameisen", "article": "die" }
+  },
+  {
+    "id": "es-de-manjar",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "manjar", "article": "el" },
+    "originSide": { "language": "DE", "word": "Delikatesse / der Leckerbissen", "article": "die" }
+  },
+  {
+    "id": "es-de-miel",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "miel", "article": "la" },
+    "originSide": { "language": "DE", "word": "Honig", "article": "der" }
+  },
+  {
+    "id": "es-de-aumentar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "aumentar", "verbForms": ["aumenta", "aumentó", "aumente"] },
+    "originSide": { "language": "DE", "word": "erhöhen / zunehmen" }
+  },
+  {
+    "id": "es-de-crocante",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "crocante" },
+    "originSide": { "language": "DE", "word": "knusprig" }
+  },
+  {
+    "id": "es-de-sarten",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "sartén", "article": "la" },
+    "originSide": { "language": "DE", "word": "Bratpfanne", "article": "die" }
+  },
+  {
+    "id": "es-de-nube",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "nube", "article": "la" },
+    "originSide": { "language": "DE", "word": "Wolke", "article": "die" }
+  },
+  {
+    "id": "es-de-contenido",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "contenido", "article": "el" },
+    "originSide": { "language": "DE", "word": "Inhalt", "article": "der" }
+  },
+  {
+    "id": "es-de-pajaro",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "pájaro", "article": "el" },
+    "originSide": { "language": "DE", "word": "Vogel", "article": "der" }
+  },
+  {
+    "id": "es-de-colchon",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "colchón", "article": "el" },
+    "originSide": { "language": "DE", "word": "Matratze", "article": "die" }
+  },
+  {
+    "id": "es-de-esfuerzo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "esfuerzo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Anstrengung / die Mühe", "article": "die" }
+  },
+  {
+    "id": "es-de-esforzarse",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "esforzarse", "verbForms": ["se esfuerza", "se esforzó", "se esfuerce"] },
+    "originSide": { "language": "DE", "word": "sich anstrengen / sich bemühen" }
+  },
+  {
+    "id": "es-de-clase-media",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "clase media", "article": "la" },
+    "originSide": { "language": "DE", "word": "Mittelschicht", "article": "die" }
+  },
+  {
+    "id": "es-de-o-sea",
+    "wordType": "OTHER",
+    "targetSide": { "language": "ES", "word": "o sea" },
+    "originSide": { "language": "DE", "word": "das heißt / also" }
+  },
+  {
+    "id": "es-de-cordones",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cordones", "article": "los" },
+    "originSide": { "language": "DE", "word": "Schnürsenkel", "article": "die" }
+  },
+  {
+    "id": "es-de-apoyar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "apoyar", "verbForms": ["apoya", "apoyó", "apoye"] },
+    "originSide": { "language": "DE", "word": "unterstützen / stützen" }
+  },
+  {
+    "id": "es-de-suponer",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "suponer", "verbForms": ["supone", "supuso", "suponga"] },
+    "originSide": { "language": "DE", "word": "annehmen / vermuten" }
+  },
+  {
+    "id": "es-de-pesadilla",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "pesadilla", "article": "la" },
+    "originSide": { "language": "DE", "word": "Albtraum", "article": "der" }
+  },
+  {
+    "id": "es-de-golpear",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "golpear", "verbForms": ["golpea", "golpeó", "golpee"] },
+    "originSide": { "language": "DE", "word": "schlagen / stoßen" }
+  },
+  {
+    "id": "es-de-pisar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "pisar", "verbForms": ["pisa", "pisó", "pise"] },
+    "originSide": { "language": "DE", "word": "auf etwas treten / betreten" }
+  },
+  {
+    "id": "es-de-recalcar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "recalcar", "verbForms": ["recalca", "recalcó", "recalque"] },
+    "originSide": { "language": "DE", "word": "betonen / hervorheben" }
+  },
+  {
+    "id": "es-de-ahogar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "ahogar", "verbForms": ["ahoga", "ahogó", "ahogue"] },
+    "originSide": { "language": "DE", "word": "ertränken / ersticken" }
+  },
+  {
+    "id": "es-de-recurso",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "recurso", "article": "el" },
+    "originSide": { "language": "DE", "word": "Ressource / das Mittel", "article": "die" }
+  },
+  {
+    "id": "es-de-arreglar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "arreglar", "verbForms": ["arregla", "arregló", "arregle"] },
+    "originSide": { "language": "DE", "word": "reparieren / regeln / in Ordnung bringen" }
+  },
+  {
+    "id": "es-de-adelante",
+    "wordType": "ADVERB",
+    "targetSide": { "language": "ES", "word": "adelante" },
+    "originSide": { "language": "DE", "word": "vorwärts / nur zu / herein" }
+  },
+  {
+    "id": "es-de-guantes",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "guantes", "article": "los" },
+    "originSide": { "language": "DE", "word": "Handschuhe", "article": "die" }
+  },
+  {
+    "id": "es-de-pasta-de-dientes",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "pasta de dientes", "article": "la" },
+    "originSide": { "language": "DE", "word": "Zahnpasta", "article": "die" }
+  },
+  {
+    "id": "es-de-emblematica",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "emblemática" },
+    "originSide": { "language": "DE", "word": "symbolträchtig / emblematisch" }
+  },
+  {
+    "id": "es-de-acudir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "acudir", "verbForms": ["acude", "acudió", "acuda"] },
+    "originSide": { "language": "DE", "word": "hingehen / sich an jemanden wenden" }
+  },
+  {
+    "id": "es-de-resultado",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "resultado", "article": "el" },
+    "originSide": { "language": "DE", "word": "Ergebnis", "article": "das" }
+  },
+  {
+    "id": "es-de-criar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "criar", "verbForms": ["cría", "crio", "críe"] },
+    "originSide": { "language": "DE", "word": "aufziehen / erziehen / züchten" }
+  },
+  {
+    "id": "es-de-desechar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "desechar", "verbForms": ["desecha", "desechó", "deseche"] },
+    "originSide": { "language": "DE", "word": "wegwerfen / verwerfen" }
+  },
+  {
+    "id": "es-de-tangible",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "tangible" },
+    "originSide": { "language": "DE", "word": "greifbar / konkret" }
+  },
+  {
+    "id": "es-de-mencionar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "mencionar", "verbForms": ["menciona", "mencionó", "mencione"] },
+    "originSide": { "language": "DE", "word": "erwähnen" }
+  },
+  {
+    "id": "es-de-estandar",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "estándar" },
+    "originSide": { "language": "DE", "word": "standardmäßig / genormt" }
+  },
+  {
+    "id": "es-de-curiosidad",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "curiosidad", "article": "la" },
+    "originSide": { "language": "DE", "word": "Neugier", "article": "die" }
+  },
+  {
+    "id": "es-de-respiro",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "respiro", "article": "el" },
+    "originSide": { "language": "DE", "word": "Atempause / die Verschnaufpause", "article": "die" }
+  },
+  {
+    "id": "es-de-tras",
+    "wordType": "PREPOSITION",
+    "targetSide": { "language": "ES", "word": "tras" },
+    "originSide": { "language": "DE", "word": "hinter / nach" }
+  },
+  {
+    "id": "es-de-plantearse",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "plantearse", "verbForms": ["se plantea", "se planteó", "se plantee"] },
+    "originSide": { "language": "DE", "word": "sich etwas überlegen / in Betracht ziehen" }
+  },
+  {
+    "id": "es-de-paulatinamente",
+    "wordType": "ADVERB",
+    "targetSide": { "language": "ES", "word": "paulatinamente" },
+    "originSide": { "language": "DE", "word": "allmählich / nach und nach" }
+  },
+  {
+    "id": "es-de-estancia",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "estancia", "article": "la" },
+    "originSide": { "language": "DE", "word": "Aufenthalt", "article": "der" }
+  },
+  {
+    "id": "es-de-atento",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "atento" },
+    "originSide": { "language": "DE", "word": "aufmerksam / zuvorkommend" }
+  },
+  {
+    "id": "es-de-empoderar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "empoderar", "verbForms": ["empodera", "empoderó", "empodere"] },
+    "originSide": { "language": "DE", "word": "stärken / ermächtigen" }
+  },
+  {
+    "id": "es-de-cuento-de-hadas",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cuento de hadas", "article": "el" },
+    "originSide": { "language": "DE", "word": "Märchen", "article": "das" }
+  },
+  {
+    "id": "es-de-emisiones",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "emisiones", "article": "las" },
+    "originSide": { "language": "DE", "word": "Emissionen / die Sendungen", "article": "die" }
+  },
+  {
+    "id": "es-de-rechazar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "rechazar", "verbForms": ["rechaza", "rechazó", "rechace"] },
+    "originSide": { "language": "DE", "word": "ablehnen / zurückweisen" }
+  },
+  {
+    "id": "es-de-verdadero",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "verdadero" },
+    "originSide": { "language": "DE", "word": "wahr / echt" }
+  },
+  {
+    "id": "es-de-animo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "ánimo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Stimmung / der Mut", "article": "die" }
+  },
+  {
+    "id": "es-de-belleza",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "belleza", "article": "la" },
+    "originSide": { "language": "DE", "word": "Schönheit", "article": "die" }
+  },
+  {
+    "id": "es-de-enfrentar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "enfrentar", "verbForms": ["enfrenta", "enfrentó", "enfrente"] },
+    "originSide": { "language": "DE", "word": "sich stellen / konfrontieren" }
+  },
+  {
+    "id": "es-de-eficiente",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "eficiente" },
+    "originSide": { "language": "DE", "word": "effizient / leistungsfähig" }
+  },
+  {
+    "id": "es-de-en-aquel-entonces",
+    "wordType": "ADVERB",
+    "targetSide": { "language": "ES", "word": "en aquel entonces" },
+    "originSide": { "language": "DE", "word": "damals / zu jener Zeit" }
+  },
+  {
+    "id": "es-de-instante",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "instante", "article": "el" },
+    "originSide": { "language": "DE", "word": "Augenblick", "article": "der" }
+  },
+  {
+    "id": "es-de-cesped",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "césped", "article": "el" },
+    "originSide": { "language": "DE", "word": "Rasen", "article": "der" }
+  },
+  {
+    "id": "es-de-merendar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "merendar", "verbForms": ["merienda", "merendó", "meriende"] },
+    "originSide": { "language": "DE", "word": "eine Zwischenmahlzeit essen" }
+  },
+  {
+    "id": "es-de-arroyo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "arroyo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Bach", "article": "der" }
+  },
+  {
+    "id": "es-de-volcar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "volcar", "verbForms": ["vuelca", "volcó", "vuelque"] },
+    "originSide": { "language": "DE", "word": "umkippen / umstürzen / ausschütten" }
+  },
+  {
+    "id": "es-de-equilibrio",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "equilibrio", "article": "el" },
+    "originSide": { "language": "DE", "word": "Gleichgewicht", "article": "das" }
+  },
+  {
+    "id": "es-de-bote",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "bote", "article": "el" },
+    "originSide": { "language": "DE", "word": "Boot / die Dose", "article": "das" }
+  },
+  {
+    "id": "es-de-remar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "remar", "verbForms": ["rema", "remó", "reme"] },
+    "originSide": { "language": "DE", "word": "rudern" }
+  },
+  {
+    "id": "es-de-palacio",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "palacio", "article": "el" },
+    "originSide": { "language": "DE", "word": "Palast", "article": "der" }
+  },
+  {
+    "id": "es-de-economia",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "economía", "article": "la" },
+    "originSide": { "language": "DE", "word": "Wirtschaft", "article": "die" }
+  },
+  {
+    "id": "es-de-calidez",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "calidez", "article": "la" },
+    "originSide": { "language": "DE", "word": "Wärme / die Herzlichkeit", "article": "die" }
+  },
+  {
+    "id": "es-de-gobierno",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "gobierno", "article": "el" },
+    "originSide": { "language": "DE", "word": "Regierung", "article": "die" }
+  },
+  {
+    "id": "es-de-comportarse",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "comportarse", "verbForms": ["se comporta", "se comportó", "se comporte"] },
+    "originSide": { "language": "DE", "word": "sich benehmen / sich verhalten" }
+  },
+  {
+    "id": "es-de-cercania",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cercanía", "article": "la" },
+    "originSide": { "language": "DE", "word": "Nähe", "article": "die" }
+  },
+  {
+    "id": "es-de-costo-de-vida",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "costo de vida", "article": "el" },
+    "originSide": { "language": "DE", "word": "Lebenshaltungskosten", "article": "die" }
+  },
+  {
+    "id": "es-de-alcalde",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "alcalde", "article": "el" },
+    "originSide": { "language": "DE", "word": "Bürgermeister", "article": "der" }
+  },
+  {
+    "id": "es-de-desarrollo",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "desarrollo", "article": "el" },
+    "originSide": { "language": "DE", "word": "Entwicklung", "article": "die" }
+  },
+  {
+    "id": "es-de-tenida",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "tenida", "article": "la" },
+    "originSide": { "language": "DE", "word": "Kleidung / das Outfit", "article": "die" }
+  },
+  {
+    "id": "es-de-aceptar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "aceptar", "verbForms": ["acepta", "aceptó", "acepte"] },
+    "originSide": { "language": "DE", "word": "akzeptieren / annehmen" }
+  },
+  {
+    "id": "es-de-jornada",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "jornada", "article": "la" },
+    "originSide": { "language": "DE", "word": "Arbeitstag / der Tagesablauf", "article": "der" }
+  },
+  {
+    "id": "es-de-exigir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "exigir", "verbForms": ["exige", "exigió", "exija"] },
+    "originSide": { "language": "DE", "word": "verlangen / fordern" }
+  },
+  {
+    "id": "es-de-despreciar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "despreciar", "verbForms": ["desprecia", "despreció", "desprecie"] },
+    "originSide": { "language": "DE", "word": "verachten / geringschätzen" }
+  },
+  {
+    "id": "es-de-actitud",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "actitud", "article": "la" },
+    "originSide": { "language": "DE", "word": "Einstellung / die Haltung", "article": "die" }
+  },
+  {
+    "id": "es-de-retomar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "retomar", "verbForms": ["retoma", "retomó", "retome"] },
+    "originSide": { "language": "DE", "word": "wiederaufnehmen" }
+  },
+  {
+    "id": "es-de-regresar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "regresar", "verbForms": ["regresa", "regresó", "regrese"] },
+    "originSide": { "language": "DE", "word": "zurückkehren" }
+  },
+  {
+    "id": "es-de-lijar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "lijar", "verbForms": ["lija", "lijó", "lije"] },
+    "originSide": { "language": "DE", "word": "schleifen / abschmirgeln" }
+  },
+  {
+    "id": "es-de-al-menos",
+    "wordType": "ADVERB",
+    "targetSide": { "language": "ES", "word": "al menos" },
+    "originSide": { "language": "DE", "word": "zumindest / wenigstens" }
+  },
+  {
+    "id": "es-de-comprensible",
+    "wordType": "ADJECTIVE",
+    "targetSide": { "language": "ES", "word": "comprensible" },
+    "originSide": { "language": "DE", "word": "verständlich / nachvollziehbar" }
+  },
+  {
+    "id": "es-de-albergar",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "albergar", "verbForms": ["alberga", "albergó", "albergue"] },
+    "originSide": { "language": "DE", "word": "beherbergen / unterbringen" }
+  },
+  {
+    "id": "es-de-poseer",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "poseer", "verbForms": ["posee", "poseyó", "posea"] },
+    "originSide": { "language": "DE", "word": "besitzen" }
+  },
+  {
+    "id": "es-de-cremallera",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "cremallera", "article": "la" },
+    "originSide": { "language": "DE", "word": "Reißverschluss", "article": "der" }
+  },
+  {
+    "id": "es-de-influir",
+    "wordType": "VERB",
+    "targetSide": { "language": "ES", "word": "influir", "verbForms": ["influye", "influyó", "influya"] },
+    "originSide": { "language": "DE", "word": "beeinflussen / Einfluss nehmen" }
+  },
+  {
+    "id": "es-de-palmera",
+    "wordType": "NOUN",
+    "targetSide": { "language": "ES", "word": "palmera", "article": "la" },
+    "originSide": { "language": "DE", "word": "Palme", "article": "die" }
   }
 ]
