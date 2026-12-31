@@ -1,3 +1,5 @@
+import { BackupPanel } from './BackupPanel'
+import type { BackupStore } from './services/backup'
 import { Library } from './Library'
 import { Statistics } from './Statistics'
 import { ratings, type LearningService } from './services/LearningService'
@@ -25,7 +27,8 @@ function initialAppearance(): Appearance {
   }
 }
 
-export default function App({ service, cardService, learning }: {
+export default function App({ service, cardService, learning, backupStore }: {
+  backupStore?: BackupStore
   service: SettingsService
   cardService: CardService
   learning: LearningService
@@ -136,6 +139,8 @@ export default function App({ service, cardService, learning }: {
               </svg>
             </button>
           </div>
+          {backupStore && !saving && (status === 'ready' || (status === 'editing' && !settings)) &&
+            <BackupPanel store={backupStore} configured={!!settings} />}
         </header>
         {failed && <p role="alert">{t('saveError')}</p>}
         {status === 'loading' && <p role="status">{t('loading')}</p>}

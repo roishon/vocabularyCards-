@@ -1,10 +1,10 @@
+import type { Backup, BackupStore } from '../services/backup'
 import Dexie, { type Table } from 'dexie'
 import { directions, type Card, type CardProgress, type Direction, type Review, type Settings } from '../domain/models'
 import type {
   CardProgressRepository,
   CardRepository,
   Repositories,
-  TransactionalStore,
   ReviewRepository,
   SettingsRepository,
 } from './repositories'
@@ -145,7 +145,7 @@ class IndexedDbSettingsRepository implements SettingsRepository {
   }
 }
 
-export class IndexedDbRepositories implements TransactionalStore {
+export class IndexedDbRepositories implements BackupStore {
   private readonly db: VocabularyDatabase
   readonly cards: CardRepository
   readonly progress: CardProgressRepository
@@ -163,6 +163,18 @@ export class IndexedDbRepositories implements TransactionalStore {
   // Await only database work inside the callback, so IndexedDB keeps the transaction active.
   async transaction<T>(work: (repositories: Repositories) => Promise<T>): Promise<T> {
     return this.db.transaction('rw', this.db.tables, () => work(this))
+  }
+
+  async replaceAll(backup: Backup) {
+    const { cards, settings, seeds, progress, reviews } = this.db
+    await this.db.transaction('rw', this.db.tables, async () => {
+      for (const table of this.db.tables) await table.clear()
+      await settings.put(backup.settings, 1)
+      await cards.bulkAdd(backup.cards)
+      await seeds.bulkAdd(backup.seedIds.map(id => ({ id })))
+      await progress.bulkAdd(backup.progress)
+      await reviews.bulkAdd(backup.reviews)
+    })
   }
 
   close(): void {

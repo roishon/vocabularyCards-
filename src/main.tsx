@@ -1,4 +1,3 @@
-import spanishGerman from './data/spanish-german.json'
 import type { SeedCard } from './services/seed'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -14,10 +13,13 @@ import './styles.css'
 const root = createRoot(document.getElementById('root')!)
 async function start() {
   const native = Capacitor.isNativePlatform()
-  const store = native ? await (await import('./storage/native')).nativeStore() : new IndexedDbRepositories()
+  const [store, { default: spanishGerman }] = await Promise.all([
+    native ? import('./storage/native').then(module => module.nativeStore()) : new IndexedDbRepositories(),
+    import('./data/spanish-german.json'),
+  ])
   root.render(
     <StrictMode>
-      <App service={new SettingsService(store, spanishGerman as SeedCard[])} cardService={new CardService(store.cards, store.progress)}
+      <App backupStore={store instanceof IndexedDbRepositories ? store : undefined} service={new SettingsService(store, spanishGerman as SeedCard[])} cardService={new CardService(store.cards, store.progress)}
         learning={new LearningService(store)} />
     </StrictMode>,
   )

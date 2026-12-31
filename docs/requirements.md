@@ -115,10 +115,14 @@ Vor der Wiederholung erscheinen mindestens zwei andere Karten, sofern vorhanden.
 | AK-18 | Für „falten“ erscheinen zwei Punkte, wenn „doblar / plegar“ hinterlegt ist. Für „lustig“ mit „gracioso / cómico / chistoso“ erscheinen drei. Nach dem Umdrehen sind alle Zielwörter und keine Punkte sichtbar. | FA-25 |
 | AK-19 | Die Eingabe „D“, „Do“, „dOB“ grenzt die Auswahl schrittweise ein. „doblar / plegar“ ist auch über „pleg“ und „FAL“ (falten) erreichbar. Nach der Auswahl kann der Benutzer die Karte aufdecken und bewerten. Die Gegenrichtung bleibt unverändert. | FA-09 |
 
+## Produktionsversion für den Browser
+
+Die Web-App lässt sich auf dem iPhone zum Home-Bildschirm hinzufügen. Nach der ersten vollständigen Installation ist die lokale Nutzung offline möglich. Eine manuelle JSON-Sicherung überträgt Karten, Lernfortschritt, Bewertungen, Einstellungen und verarbeitete Vokabel-IDs zwischen Browserprofilen. Der Import prüft die Sicherung und ersetzt den lokalen Stand erst nach Bestätigung in einer Transaktion.
+
 ## Abgrenzung und Ausblick
 
 Sprachpakete, Offline-Wörterbücher, automatische Übersetzung, automatische Bewertung und Audioaussprache entfallen im MVP.
 
-Zum MVP gehören weder mehrere benutzerdefinierte Stapel noch Filter oder Sortierfunktionen für die Kartenliste, Import, Export oder eine eigene Datensicherung und Wiederherstellung. Bilder, Beispielsätze, persönliche Notizen, Lernserien und die tägliche Lernzeit sind ebenfalls nicht vorgesehen. Die mitgelieferte spanisch-deutsche Wortliste wird bei passender Sprachauswahl einmal pro Eintrag automatisch übernommen.
+Zum MVP gehören weder mehrere benutzerdefinierte Stapel noch Filter oder Sortierfunktionen für die Kartenliste. Bilder, Beispielsätze, persönliche Notizen, Lernserien und die tägliche Lernzeit sind ebenfalls nicht vorgesehen. Die mitgelieferte spanisch-deutsche Wortliste wird bei passender Sprachauswahl einmal pro Eintrag automatisch übernommen.
 
 Für eine spätere Version ist die Speicherung in der Cloud vorgesehen. Offen bleibt die Wahl zwischen einem Benutzerkonto mit Cloud-Speicherung und lokaler Speicherung mit optionaler Synchronisierung.
