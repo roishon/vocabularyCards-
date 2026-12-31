@@ -14,6 +14,15 @@ export function detectLanguage(preferences: readonly string[]): Language {
 }
 
 const de = {
+  backup: 'Datensicherung',
+  backupHint: 'Die JSON-Datei enthält deine Karten, Bewertungen und Einstellungen im Klartext. Bewahre sie sicher auf.',
+  exportBackup: 'Backup erstellen',
+  chooseBackup: 'Backup auswählen',
+  downloadBackup: 'JSON-Datei herunterladen',
+  backupError: 'Sicherung fehlgeschlagen. Prüfe die Datei und den freien Speicherplatz.',
+  backupSummary: '{{cards}} Karten · {{reviews}} Bewertungen',
+  replaceWarning: 'Das Wiederherstellen ersetzt alle lokalen Daten dieser App. Sichere vorher deine aktuellen Daten und schließe weitere Tabs der App.',
+  restoreBackup: 'Daten ersetzen',
   synonyms: 'Synonyme (mit / trennen)', answerCount: '{{count}} gesuchte Zielwörter',
   newCard: 'Neue Karte', word: 'Zielwort', translationLanguage: 'Übersetzungssprache',
   article: 'Artikel', wordType: 'Wortart', optional: 'Optional',
@@ -50,6 +59,15 @@ const de = {
 
 type Messages = typeof de
 const en: Messages = {
+  backup: 'Backup',
+  backupHint: 'The JSON file contains your cards, reviews and settings in plain text. Keep it safe.',
+  exportBackup: 'Create backup',
+  chooseBackup: 'Choose backup',
+  downloadBackup: 'Download JSON file',
+  backupError: 'Backup failed. Check the file and available storage.',
+  backupSummary: '{{cards}} cards · {{reviews}} reviews',
+  replaceWarning: 'Restoring replaces all local data in this app. Back up your current data first and close other tabs of this app.',
+  restoreBackup: 'Replace data',
   synonyms: 'Synonyms (separate with /)', answerCount: '{{count}} target words to guess',
   newCard: 'New card', word: 'Word', translationLanguage: 'Translation language',
   article: 'Article', wordType: 'Part of speech', optional: 'Optional',
@@ -85,6 +103,15 @@ const en: Messages = {
 }
 
 const es: Messages = {
+  backup: 'Copia de seguridad',
+  backupHint: 'El archivo JSON contiene tus tarjetas, valoraciones y ajustes en texto sin cifrar. Guárdalo en un lugar seguro.',
+  exportBackup: 'Crear copia',
+  chooseBackup: 'Elegir copia',
+  downloadBackup: 'Descargar archivo JSON',
+  backupError: 'Error de copia. Comprueba el archivo y el espacio disponible.',
+  backupSummary: '{{cards}} tarjetas · {{reviews}} valoraciones',
+  replaceWarning: 'Al restaurar se reemplazan todos los datos locales de la aplicación. Guarda una copia de los datos actuales y cierra las demás pestañas de la aplicación.',
+  restoreBackup: 'Reemplazar datos',
   synonyms: 'Sinónimos (separar con /)', answerCount: '{{count}} palabras por adivinar',
   newCard: 'Nueva tarjeta', word: 'Palabra', translationLanguage: 'Idioma de traducción',
   article: 'Artículo', wordType: 'Categoría gramatical', optional: 'Opcional',
@@ -120,6 +147,15 @@ const es: Messages = {
 }
 
 const he: Messages = {
+  backup: 'גיבוי',
+  backupHint: 'קובץ JSON מכיל כרטיסיות, דירוגים והגדרות ללא הצפנה. יש לשמור אותו במקום בטוח.',
+  exportBackup: 'יצירת גיבוי',
+  chooseBackup: 'בחירת גיבוי',
+  downloadBackup: 'הורדת קובץ JSON',
+  backupError: 'הגיבוי נכשל. יש לבדוק את הקובץ ואת שטח האחסון הפנוי.',
+  backupSummary: '{{cards}} כרטיסיות · {{reviews}} דירוגים',
+  replaceWarning: 'השחזור מחליף את כל הנתונים המקומיים של היישום. יש לגבות תחילה את הנתונים הנוכחיים ולסגור לשוניות נוספות של היישום.',
+  restoreBackup: 'החלפת הנתונים',
   synonyms: 'מילים נרדפות (להפריד באמצעות /)', answerCount: 'מספר המילים לניחוש {{count}}',
   newCard: 'כרטיסייה חדשה', word: 'מילה', translationLanguage: 'שפת התרגום',
   article: 'תווית יידוע', wordType: 'חלק דיבר', optional: 'לא חובה',

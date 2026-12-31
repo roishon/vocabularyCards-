@@ -291,3 +291,22 @@ progress { accent-color: var(--accent); width: 100%; }
 .trend div { text-align: center; flex-shrink: 0; }
 .trend i { display: block; width: 28px; border-radius: 6px 6px 0 0; background: var(--accent); margin: 4px auto; }
 .panel, .warning { overflow-wrap: anywhere; }
+
+.backup-trigger {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 12px; color: var(--accent); background: var(--surface);
+  border: 1px solid var(--border);
+}
+.backup-trigger:hover { background: var(--selected); }
+.backup {
+  width: min(94vw, 480px); max-height: 90svh; border: 0; border-radius: 20px;
+  background: var(--surface); color: var(--text); padding: 22px;
+}
+.backup::backdrop { background: #10162999; }
+.backup-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.backup h2 { font-size: 1.25rem; margin: 0; }
+.backup strong { font: 650 1rem system-ui; letter-spacing: normal; }
+.backup p { line-height: 1.5; }
+.backup .controls { flex-wrap: wrap; }
+.backup .controls .secondary { background: var(--selected); flex: 1 1 150px; }
+.backup .download { display: block; padding-block: 16px; color: var(--accent); }
