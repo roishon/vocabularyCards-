@@ -1,5 +1,6 @@
 import type { Card, Settings } from '../domain/models'
-import type { CardRepository } from '../storage/repositories'
+import { mergeSeeds, planMerge } from './seedMerges'
+import type { Repositories } from '../storage/repositories'
 
 export type SeedCard = Omit<Card, 'createdAt' | 'updatedAt'>
 
@@ -10,7 +11,8 @@ function key(card: SeedCard) {
 }
 
 // Run inside the same transaction as the import ledger and both learning queues.
-export async function importSeeds(cards: CardRepository, settings: Settings, seeds: readonly SeedCard[]) {
+export async function importSeeds(repositories: Repositories, settings: Settings, seeds: readonly SeedCard[]) {
+  const { cards } = repositories
   const relevant = seeds.filter(card =>
     card.targetSide.language === settings.targetLanguage &&
     settings.originLanguages.includes(card.originSide.language))
@@ -21,7 +23,8 @@ export async function importSeeds(cards: CardRepository, settings: Settings, see
   if (!pending.length) return
 
   const existing = await cards.list()
-  const ids = new Set(existing.map(card => card.id))
+  const byId = new Map(existing.map(card => [card.id, card]))
+  const ids = new Set(byId.keys())
   const pairs = new Set(existing.map(key))
   const now = new Date()
   // The original 37-card deck already contains this pair. Extend it in place
@@ -39,8 +42,15 @@ export async function importSeeds(cards: CardRepository, settings: Settings, see
   }
 
   const additions: Card[] = []
-  for (const seed of pending) {
-    if (!ids.has(seed.id) && !pairs.has(key(seed))) {
+  for (const candidate of pending) {
+    const { seed, sources } = planMerge(candidate, processed, byId)
+    if (!seed || ids.has(seed.id)) continue
+    if (sources.length) {
+      if (sources.length === 1 && sources[0].targetSide.word === seed.targetSide.word) continue
+      if (pairs.has(key(seed))) continue
+      await mergeSeeds(repositories, seed, sources)
+      pairs.add(key(seed))
+    } else if (!pairs.has(key(seed))) {
       additions.push({ ...seed, createdAt: now, updatedAt: now } as Card)
       ids.add(seed.id)
       pairs.add(key(seed))

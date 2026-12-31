@@ -111,6 +111,59 @@ describe.each(['SQLite', 'IndexedDB'])('%s', backend => {
     else expect(updated?.targetSide.word).toBe(state === 'edited' ? 'mi variante' : 'aleatorio / casualmente / al azar')
   })
 
+  test('Synonyme behalten Bewertungen und den letzten Lernstand je Richtung', async () => {
+    const initial: SeedCard[] = [
+      { id: 'es-de-mesero', wordType: 'NOUN', targetSide: { language: 'ES', word: 'mesero', article: 'el' },
+        originSide: { language: 'DE', word: 'Kellner (Lateinamerika)', article: 'der' } },
+      { id: 'es-de-camarero', wordType: 'NOUN', targetSide: { language: 'ES', word: 'camarero', article: 'el' },
+        originSide: { language: 'DE', word: 'Kellner (Spanien)', article: 'der' } },
+    ]
+    await new SettingsService(store, initial).saveLanguages('ES', ['DE'])
+    const learning = new LearningService(store)
+    await learning.rate(initial[0].id, directions[0], 5)
+    await learning.rate(initial[1].id, directions[0], 2)
+    await learning.rate(initial[0].id, directions[1], 4)
+    // Simulate simultaneous ratings in one direction, one rating in the other.
+    const first = (await store.progress.get(initial[0].id, directions[0]))!
+    const second = (await store.progress.get(initial[1].id, directions[0]))!
+    await store.progress.save({ ...first, lastReviewedAt: second.lastReviewedAt })
+    const group = spanishGerman.find(c => c.id === 'es-de-mesero-camarero') as SeedCard
+    const service = new SettingsService(store, [group])
+    await service.initialize()
+    await service.initialize()
+    const cards = await store.cards.list()
+    expect(cards.map(c => c.targetSide.word)).toEqual(['mesero / camarero'])
+    const reviews = await store.reviews.list()
+    expect(reviews.map(r => r.rating).sort()).toEqual([2, 4, 5])
+    expect(reviews.every(r => r.cardId === cards[0].id)).toBe(true)
+    for (const [i, direction] of directions.entries()) {
+      expect(await store.progress.list(direction)).toMatchObject([
+        { cardId: cards[0].id, position: 1, lastRating: [2, 4][i], consecutiveSuccesses: i },
+      ])
+    }
+  })
+
+  test.each(['deleted', 'edited'])('Synonymimport schützt eigene Änderungen (%s)', async state => {
+    const original: SeedCard = {
+      id: 'es-de-plegar', wordType: 'VERB',
+      targetSide: { language: 'ES', word: 'plegar', verbForms: ['pliega', 'plegó', 'pliegue'] },
+      originSide: { language: 'DE', word: 'falten / zusammenklappen' },
+    }
+    await new SettingsService(store, [original]).saveLanguages('ES', ['DE'])
+    const saved = (await store.cards.get(original.id))!
+    if (state === 'deleted') await store.cards.remove(original.id)
+    else await store.cards.save({ ...saved, originSide: { language: 'DE', word: 'eigene Übersetzung' } })
+    const group = spanishGerman.find(c => c.id === 'es-de-doblar-plegar') as SeedCard
+    const service = new SettingsService(store, [group])
+    await service.initialize()
+    await service.initialize()
+    expect((await store.cards.get(original.id))?.originSide.word)
+      .toBe(state === 'deleted' ? undefined : 'eigene Übersetzung')
+    expect((await store.cards.get(group.id))?.targetSide).toEqual({
+      language: 'ES', word: 'doblar', verbForms: ['dobla', 'dobló', 'doble'],
+    })
+  })
+
   test('Nur neue Seed-IDs ergänzen den Stapel', async () => {
     const seeds = spanishGerman as SeedCard[]
     const initial = seeds.slice(0, 8)
