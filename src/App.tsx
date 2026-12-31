@@ -3,7 +3,7 @@ import { Statistics } from './Statistics'
 import { ratings, type LearningService } from './services/LearningService'
 import type { Review, Rating } from './domain/models'
 import { CardForm } from './CardForm'
-import type { CardService } from './services/CardService'
+import { targetWords, type CardService } from './services/CardService'
 import { I18nextProvider, useTranslation } from 'react-i18next'
 import { createTranslations, detectLanguage, languageCodes, nativeNames } from './i18n'
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
@@ -198,6 +198,7 @@ function CardPreview({ settings, card, onCreate, onEdit, busy, onSwitch, onRate 
   const origin = card?.originSide.language ?? settings.originLanguages[0]
   const reverse = settings.learningDirection === 'ORIGIN_TO_TARGET'
   const side = revealed !== reverse ? card?.originSide : card?.targetSide
+  const answers = card && side === card.originSide ? targetWords(card.targetSide.word) : []
   const prompt = reverse ? origin : target
   const answer = reverse ? target : origin
   const visible = revealed ? answer : prompt
@@ -218,6 +219,11 @@ function CardPreview({ settings, card, onCreate, onEdit, busy, onSwitch, onRate 
             <strong lang={visible.toLowerCase()} dir="auto" aria-live="polite">
               {side ? [side.article, side.word].filter(Boolean).join(' ') : languages[visible].word}
               {side?.verbForms?.map((form, index) => <span className="verb-line" key={index}>{form}</span>)}
+              {answers.length > 1 && (
+                <span className="answer-dots" role="img" aria-label={t('answerCount', { count: answers.length })}>
+                  {answers.map(word => <span key={word} />)}
+                </span>
+              )}
             </strong>
             {card?.wordType && <span className="part">{t(card.wordType)}</span>}
             <span className="action">

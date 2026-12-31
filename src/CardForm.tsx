@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { wordTypes, type Card, type Language, type Settings } from './domain/models'
-import { phrase, type CardService } from './services/CardService'
+import { phrase, targetWords, type CardService } from './services/CardService'
 import { Flag } from './LanguageSetup'
 
 interface Props {
@@ -14,6 +14,7 @@ interface Props {
 
 export function CardForm({ existing, settings, service, onCancel, onSaved }: Props) {
   const { t } = useTranslation()
+  const [mainWord, ...synonyms] = targetWords(existing?.targetSide.word ?? '')
   const [origin, setOrigin] = useState(existing?.originSide.language ?? settings.originLanguages[0])
   const [verb, setVerb] = useState(existing?.wordType === 'VERB')
   const [duplicates, setDuplicates] = useState<Card[]>([])
@@ -23,9 +24,10 @@ export function CardForm({ existing, settings, service, onCancel, onSaved }: Pro
   async function submit(form: HTMLFormElement) {
     if (saving) return
     const data = new FormData(form)
-    const word = String(data.get('word')).trim()
+    const primary = String(data.get('word'))
+    const word = targetWords([primary, data.get('synonyms')].join(' / ')).join(' / ')
     const translation = String(data.get('translation')).trim()
-    if (!word || !translation) {
+    if (!targetWords(primary).length || !translation) {
       setError('requiredWords')
       return
     }
@@ -79,9 +81,13 @@ export function CardForm({ existing, settings, service, onCancel, onSaved }: Pro
                       lang={language.toLowerCase()} dir="auto" />
                   </label>
                   <label>{t(target ? 'word' : 'translation')}
-                    <input defaultValue={side?.word} name={target ? 'word' : 'translation'} required lang={language.toLowerCase()} dir="auto" />
+                    <input defaultValue={target ? mainWord : side?.word} name={target ? 'word' : 'translation'} required lang={language.toLowerCase()} dir="auto" />
                   </label>
                 </div>
+                {target && <label className="synonyms">{t('synonyms')}
+                  <input name="synonyms" defaultValue={synonyms.join(' / ')} placeholder={t('optional')}
+                    lang={language.toLowerCase()} dir="auto" />
+                </label>}
                 {verb && <div className="forms">
                   {t('forms')} · {t('optional')}
                   {[0, 1, 2].map(n => <input key={n} name={target ? 'targetForms' : 'originForms'}
@@ -100,7 +106,7 @@ export function CardForm({ existing, settings, service, onCancel, onSaved }: Pro
         </fieldset>
         {duplicates.length > 0 && <div className="warning" role="alert">
           {t('duplicate')}
-          {duplicates.map(card => <div key={card.id}><bdi>{phrase(card.originSide)}</bdi> · {t(card.originSide.language)}</div>)}
+          {duplicates.map(card => <div key={card.id}><bdi>{phrase(card.targetSide)}</bdi> · <bdi>{phrase(card.originSide)}</bdi> · {t(card.originSide.language)}</div>)}
         </div>}
         {error && <p role="alert">{t(error)}</p>}
         <div className="controls">

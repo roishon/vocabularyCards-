@@ -14,6 +14,7 @@ export function detectLanguage(preferences: readonly string[]): Language {
 }
 
 const de = {
+  synonyms: 'Synonyme (mit / trennen)', answerCount: '{{count}} gesuchte Zielwörter',
   newCard: 'Neue Karte', word: 'Zielwort', translationLanguage: 'Übersetzungssprache',
   article: 'Artikel', wordType: 'Wortart', optional: 'Optional',
   saveCard: 'Karte speichern', card: 'Karte', requiredWords: 'Bitte gib ein Wort und eine Übersetzung ein.',
@@ -48,6 +49,7 @@ const de = {
 
 type Messages = typeof de
 const en: Messages = {
+  synonyms: 'Synonyms (separate with /)', answerCount: '{{count}} target words to guess',
   newCard: 'New card', word: 'Word', translationLanguage: 'Translation language',
   article: 'Article', wordType: 'Part of speech', optional: 'Optional',
   saveCard: 'Save card', card: 'Card', requiredWords: 'Enter a word and a translation.',
@@ -81,6 +83,7 @@ const en: Messages = {
 }
 
 const es: Messages = {
+  synonyms: 'Sinónimos (separar con /)', answerCount: '{{count}} palabras por adivinar',
   newCard: 'Nueva tarjeta', word: 'Palabra', translationLanguage: 'Idioma de traducción',
   article: 'Artículo', wordType: 'Categoría gramatical', optional: 'Opcional',
   saveCard: 'Guardar tarjeta', card: 'Tarjeta', requiredWords: 'Escribe una palabra y su traducción.',
@@ -114,6 +117,7 @@ const es: Messages = {
 }
 
 const he: Messages = {
+  synonyms: 'מילים נרדפות (להפריד באמצעות /)', answerCount: 'מספר המילים לניחוש {{count}}',
   newCard: 'כרטיסייה חדשה', word: 'מילה', translationLanguage: 'שפת התרגום',
   article: 'תווית יידוע', wordType: 'חלק דיבר', optional: 'לא חובה',
   saveCard: 'שמירת כרטיסייה', card: 'כרטיסייה', requiredWords: 'יש להזין מילה ותרגום.',

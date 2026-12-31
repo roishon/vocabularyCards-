@@ -189,6 +189,8 @@ header { flex-wrap: wrap; }
 .card-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .card-actions .primary { flex: 0 0 auto; }
 .stack strong { overflow-wrap: anywhere; min-width: 0; padding-block: 20px; }
+.answer-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.answer-dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .part { margin-bottom: 16px; color: var(--muted); }
 .editor h2 { margin: 0 0 22px; font-size: clamp(1.8rem, 5vw, 2.4rem); }
 .editor fieldset { display: flex; flex-direction: column; }
@@ -199,6 +201,7 @@ header { flex-wrap: wrap; }
   background: var(--surface);
 }
 .side-heading { display: flex; align-items: center; gap: 12px; font-weight: 650; min-height: 44px; }
+.editor .synonyms { margin-top: 12px; }
 .editor .words { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; margin-top: 12px; }
 .editor label { display: grid; gap: 6px; color: var(--muted); font-weight: 600; font-size: .9rem; }
 .editor input, .editor select {
