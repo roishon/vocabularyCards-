@@ -116,6 +116,10 @@ class IndexedDbCardProgressRepository implements CardProgressRepository {
 class IndexedDbReviewRepository implements ReviewRepository {
   constructor(private readonly db: VocabularyDatabase) {}
 
+  async move(fromId: string, toId: string) {
+    await this.db.reviews.where('cardId').equals(fromId).modify({ cardId: toId })
+  }
+
   async add(review: Review): Promise<void> {
     const { cards, reviews } = this.db
     await this.db.transaction('rw', cards, reviews, async () => {

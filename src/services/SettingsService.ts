@@ -13,9 +13,10 @@ export class SettingsService {
   constructor(private readonly store: SettingsStore, private readonly seeds: readonly SeedCard[] = []) {}
 
   initialize(): Promise<Settings | undefined> {
-    return this.store.transaction(async ({ settings, cards }) => {
+    return this.store.transaction(async repositories => {
+      const { settings } = repositories
       const current = await settings.get()
-      if (current) await importSeeds(cards, current, this.seeds)
+      if (current) await importSeeds(repositories, current, this.seeds)
       return current
     })
   }
@@ -40,7 +41,8 @@ export class SettingsService {
 
   saveLanguages(target: Language, origins: Language[], initial?: Appearance): Promise<Settings> {
     // Read and write together so two open tabs cannot replace the first choice.
-    return this.store.transaction(async ({ settings, cards }) => {
+    return this.store.transaction(async repositories => {
+      const { settings } = repositories
       const current = await settings.get()
       if (current && current.targetLanguage !== target) {
         throw new Error('Die Zielsprache ist bereits festgelegt.')
@@ -56,7 +58,7 @@ export class SettingsService {
           .filter(language => language !== target),
       }
       await settings.save(updated)
-      await importSeeds(cards, updated, this.seeds)
+      await importSeeds(repositories, updated, this.seeds)
       return updated
     })
   }

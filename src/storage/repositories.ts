@@ -17,6 +17,7 @@ export interface CardProgressRepository {
 }
 
 export interface ReviewRepository {
+  move(fromId: string, toId: string): Promise<void>
   add(review: Review): Promise<void>
   list(): Promise<Review[]>
 }
