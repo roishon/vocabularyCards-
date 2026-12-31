@@ -89,6 +89,28 @@ describe.each(['SQLite', 'IndexedDB'])('%s', backend => {
     expect(await store.progress.list(directions[0])).toEqual(before)
   })
 
+  test.each(['original', 'edited', 'deleted'])('Synonymkarte beim Seed-Update (%s)', async state => {
+    const id = 'es-de-aleatorio-casualmente'
+    const seeds = spanishGerman as SeedCard[]
+    const initial = seeds.slice(0, 37).map(seed => seed.id === id
+      ? { ...seed, targetSide: { ...seed.targetSide, word: 'aleatorio / casualmente' } }
+      : seed)
+    await new SettingsService(store, initial).saveLanguages('ES', ['DE'])
+    const original = (await store.cards.get(id))!
+    if (state === 'edited') {
+      await store.cards.save({ ...original, targetSide: { language: 'ES', word: 'mi variante' } })
+    }
+    if (state === 'deleted') await store.cards.remove(id)
+
+    const service = new SettingsService(store, seeds)
+    await service.initialize()
+    await service.initialize()
+    expect(await store.cards.list()).toHaveLength(seeds.length - (state === 'deleted' ? 1 : 0))
+    const updated = await store.cards.get(id)
+    if (state === 'deleted') expect(updated).toBeUndefined()
+    else expect(updated?.targetSide.word).toBe(state === 'edited' ? 'mi variante' : 'aleatorio / casualmente / al azar')
+  })
+
   test('Nur neue Seed-IDs ergänzen den Stapel', async () => {
     const seeds = spanishGerman as SeedCard[]
     const initial = seeds.slice(0, 8)
